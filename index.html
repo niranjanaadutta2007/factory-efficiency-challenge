@@ -4,98 +4,529 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Factory Efficiency Challenge | Scientific Management</title>
+<title>Factory Efficiency Challenge | Management Lab</title>
 <style>
-:root{--navy:#14233b;--blue:#315efb;--cyan:#dff4f5;--ink:#1d2b3f;--muted:#66758a;--bg:#f3f6fb;--white:#fff;--green:#17845b;--amber:#b66a12;--red:#b83b45;--line:#e4eaf2;--shadow:0 12px 32px rgba(20,35,59,.09)}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;line-height:1.55}
-button{font:inherit;cursor:pointer}.shell{max-width:1120px;margin:auto;padding:24px}.topbar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:24px}.brand{display:flex;align-items:center;gap:12px;font-weight:800;color:var(--navy);letter-spacing:-.3px}.logo{width:42px;height:42px;border-radius:13px;background:var(--navy);color:white;display:grid;place-items:center;font-size:22px}.tag{font-size:12px;font-weight:700;color:#315efb;background:#e9efff;padding:7px 11px;border-radius:999px}
-.hero{background:linear-gradient(120deg,#14233b,#243e69 68%,#315efb);color:#fff;padding:34px;border-radius:24px;box-shadow:var(--shadow);position:relative;overflow:hidden}.hero:after{content:"";position:absolute;width:250px;height:250px;border:1px solid #ffffff25;border-radius:50%;right:-55px;top:-90px;box-shadow:0 0 0 35px #ffffff0b,0 0 0 70px #ffffff08}.eyebrow{text-transform:uppercase;letter-spacing:1.5px;font-size:11px;font-weight:800;color:#a9c5ff}.hero h1{font-size:clamp(28px,5vw,44px);line-height:1.12;margin:10px 0 12px;max-width:700px;letter-spacing:-1.2px}.hero p{color:#d8e2f3;max-width:650px;margin:0 0 22px}.btn{border:0;border-radius:12px;padding:12px 18px;font-weight:800;transition:.18s}.btn:hover{transform:translateY(-1px)}.primary{background:var(--blue);color:#fff}.hero .primary{background:#fff;color:#203b73}.secondary{background:#edf2fa;color:#243650}.quiet{background:transparent;color:var(--muted);border:1px solid var(--line)}
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:20px 0}.stat,.panel,.level-card,.scenario{background:var(--white);border:1px solid var(--line);border-radius:18px;box-shadow:0 5px 18px rgba(20,35,59,.035)}.stat{padding:16px}.stat small{display:block;color:var(--muted);font-weight:650}.stat strong{font-size:25px;color:var(--navy)}.layout{display:grid;grid-template-columns:1.35fr .85fr;gap:18px}.panel{padding:22px}.panel h2{margin:0 0 6px;font-size:20px;color:var(--navy)}.sub{color:var(--muted);font-size:14px;margin:0 0 16px}.level-list{display:grid;gap:10px}.level-card{display:flex;align-items:center;gap:13px;padding:13px 15px;box-shadow:none}.level-num{width:36px;height:36px;border-radius:11px;background:#edf2ff;color:var(--blue);font-weight:900;display:grid;place-items:center;flex-shrink:0}.level-card strong{display:block;font-size:14px}.level-card small{color:var(--muted)}.check{margin-left:auto;color:var(--green);font-weight:900}.principle{background:#f0f7fb;border-radius:14px;padding:14px;margin-top:14px;font-size:13px}.principle b{color:#1d5274}.footer-note{font-size:12px;color:var(--muted);margin-top:15px}
-.progress-wrap{height:8px;background:#e8edf5;border-radius:99px;overflow:hidden;margin:12px 0 20px}.progress{height:100%;background:linear-gradient(90deg,#315efb,#22a6a1);width:0%;transition:width .3s}
-.screen{display:none}.screen.active{display:block}.game-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px}.level-label{font-size:12px;font-weight:850;color:var(--blue);text-transform:uppercase;letter-spacing:1px}.scenario{padding:22px;margin:14px 0}.scenario h2{margin:0 0 8px;color:var(--navy);font-size:23px}.scenario p{margin:0;color:#53647a}.question{font-weight:800;font-size:17px;margin:22px 0 12px}.choices{display:grid;gap:10px}.choice{width:100%;text-align:left;background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:15px;display:flex;gap:12px;align-items:flex-start;color:var(--ink)}.choice:hover{border-color:#9db2ff;background:#f8faff}.choice .letter{width:28px;height:28px;display:grid;place-items:center;border-radius:9px;background:#edf2ff;color:var(--blue);font-weight:900;flex-shrink:0}.choice.selected{border-color:var(--blue);background:#f2f5ff}.choice:disabled{cursor:default;opacity:1}.feedback{display:none;padding:17px;border-radius:14px;margin-top:14px}.feedback.show{display:block}.feedback.good{background:#eaf7f1;border:1px solid #c9ead9}.feedback.ok{background:#fff6e8;border:1px solid #f3dfba}.feedback h3{margin:0 0 5px;font-size:16px}.feedback p{margin:0;font-size:14px}.action-row{display:flex;justify-content:space-between;gap:10px;margin-top:18px;flex-wrap:wrap}.pill{font-size:12px;font-weight:800;border-radius:99px;padding:6px 10px;background:#eef2f7;color:#4d5c70}.result{text-align:center;padding:28px}.result .big{font-size:54px}.result h2{font-size:30px;color:var(--navy);margin:5px}.result p{color:var(--muted);max-width:650px;margin:8px auto 20px}.result-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:20px 0}.result-grid .stat{background:#f8faff}.concept-list{text-align:left;max-width:680px;margin:20px auto;background:#f7f9fc;border-radius:16px;padding:18px}.concept-list li{margin:7px 0}.hidden{display:none!important}
-@media(max-width:760px){.shell{padding:15px}.stats{grid-template-columns:repeat(2,1fr)}.layout{grid-template-columns:1fr}.hero{padding:25px}.result-grid{grid-template-columns:1fr}.topbar{align-items:flex-start;flex-direction:column}}
+:root{
+  --navy:#101d3a;--navy2:#17294d;--blue:#4169f5;--blue2:#6687ff;
+  --bg:#f3f6fc;--white:#fff;--ink:#192844;--muted:#8190a8;
+  --line:#e6ebf4;--green:#15966a;--red:#d65361;--orange:#e69a37;
+  --shadow:0 8px 28px rgba(21,39,75,.07)
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);font-family:Inter,Arial,sans-serif;color:var(--ink)}
+button{font:inherit;cursor:pointer}
+.app{display:flex;min-height:100vh}
+.sidebar{width:245px;background:var(--navy);color:#fff;padding:25px 17px;display:flex;flex-direction:column;flex-shrink:0}
+.brand{display:flex;align-items:center;gap:12px;padding:0 8px 28px;border-bottom:1px solid #ffffff18}
+.logo{width:42px;height:42px;border-radius:13px;background:linear-gradient(135deg,#6687ff,#3156e7);display:grid;place-items:center;font-size:23px}
+.brand strong{font-size:14px;letter-spacing:1px}
+.brand small{display:block;color:#9aacca;font-size:10px;margin-top:4px;letter-spacing:1.5px}
+.nav-label{font-size:10px;letter-spacing:1.5px;color:#8193b4;font-weight:800;margin:27px 10px 10px}
+.nav button{display:flex;align-items:center;gap:12px;width:100%;border:0;background:transparent;color:#aab8d1;padding:12px;border-radius:10px;text-align:left;font-size:13px;font-weight:650;margin:3px 0}
+.nav button:hover,.nav button.active{background:#ffffff14;color:#fff}
+.nav button.active{box-shadow:inset 3px 0 #6f8dff}
+.nav-icon{width:20px;text-align:center;font-size:16px}
+.side-bottom{margin-top:auto;border-top:1px solid #ffffff18;padding:18px 8px 0;color:#9aacca;font-size:11px;line-height:1.7}
+.main{flex:1;min-width:0}
+.topbar{height:72px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 32px}
+.topbar-title{font-size:13px;color:var(--muted)}
+.topbar-title strong{color:var(--ink)}
+.status{background:#e9f8f1;color:#16845d;padding:7px 12px;border-radius:30px;font-size:11px;font-weight:800}
+.content{max-width:1350px;padding:30px 32px;margin:auto}
+.page{display:none}.page.active{display:block}
+.heading{display:flex;justify-content:space-between;align-items:flex-start;gap:15px;margin-bottom:22px}
+.heading h1{font-size:25px;margin:0 0 7px;letter-spacing:-.6px}
+.heading p{font-size:13px;color:var(--muted);margin:0}
+.eyebrow{font-size:10px;color:var(--blue);letter-spacing:1.7px;font-weight:900;margin-bottom:9px}
+.btn{border:0;border-radius:10px;padding:11px 16px;font-weight:750;font-size:12px}
+.primary{background:var(--blue);color:#fff}
+.primary:hover{background:#3155db}
+.secondary{background:#edf1ff;color:#3659d9}
+.ghost{background:#fff;border:1px solid var(--line);color:var(--ink)}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:15px;margin-bottom:18px}
+.card{background:#fff;border:1px solid var(--line);border-radius:15px;padding:18px;box-shadow:var(--shadow)}
+.card-label{font-size:11px;color:var(--muted);font-weight:700}
+.card-value{font-size:25px;font-weight:850;color:var(--navy);margin:9px 0 4px;letter-spacing:-.5px}
+.card-foot{font-size:10px;color:var(--muted)}
+.card-icon{float:right;width:34px;height:34px;border-radius:10px;background:#edf1ff;color:var(--blue);display:grid;place-items:center;font-size:17px}
+.green{color:var(--green)!important}.orange{color:var(--orange)!important}
+.grid2{display:grid;grid-template-columns:1.35fr .85fr;gap:17px;margin-bottom:18px}
+.panel{background:#fff;border:1px solid var(--line);border-radius:15px;padding:21px;box-shadow:var(--shadow);min-width:0}
+.panel-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:15px}
+.panel h3{margin:0;font-size:15px}
+.panel-sub{font-size:11px;color:var(--muted);margin-top:5px}
+.hero{background:linear-gradient(115deg,#14264b,#244b91 65%,#4169f5);color:#fff;border-radius:18px;padding:27px 29px;margin-bottom:19px;position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;width:210px;height:210px;border:1px solid #ffffff28;border-radius:50%;right:-35px;top:-105px;box-shadow:0 0 0 35px #ffffff0b,0 0 0 70px #ffffff08}
+.hero .eyebrow{color:#a9c1ff}
+.hero h1{font-size:27px;margin:0 0 9px;max-width:650px}
+.hero p{font-size:12px;color:#d6e1f7;max-width:620px;line-height:1.8;margin:0 0 18px}
+.hero .btn{background:#fff;color:#24458b}
+.mission-list{display:grid;gap:9px}
+.mission{display:flex;align-items:center;gap:12px;border:1px solid var(--line);border-radius:11px;padding:12px}
+.mission-number{width:32px;height:32px;border-radius:9px;background:#edf1ff;color:var(--blue);display:grid;place-items:center;font-weight:900;font-size:12px;flex-shrink:0}
+.mission strong{font-size:12px;display:block}
+.mission small{font-size:10px;color:var(--muted)}
+.mission-status{margin-left:auto;font-size:11px;color:var(--muted);font-weight:800}
+.progress-track{height:7px;background:#edf0f6;border-radius:20px;overflow:hidden;margin:13px 0}
+.progress-fill{height:100%;width:0;background:linear-gradient(90deg,var(--blue),#49b4d2);transition:.3s}
+.bar-row{margin:15px 0}
+.bar-info{display:flex;justify-content:space-between;font-size:11px;margin-bottom:7px}
+.bar{height:8px;background:#edf1f7;border-radius:20px;overflow:hidden}
+.bar span{display:block;height:100%;background:linear-gradient(90deg,#4169f5,#7b9aff);border-radius:20px}
+.insight{background:#f1f5ff;border:1px solid #e1e8ff;border-radius:12px;padding:14px;margin:10px 0;font-size:11px;line-height:1.7;color:#425575}
+.insight strong{color:#244b9d}
+.table{width:100%;border-collapse:collapse;font-size:11px}
+.table th{text-align:left;color:var(--muted);font-weight:700;padding:11px 8px;border-bottom:1px solid var(--line)}
+.table td{padding:12px 8px;border-bottom:1px solid #f0f2f7}
+.table tr:last-child td{border:0}
+.money{font-weight:800}
+.tag{font-size:10px;padding:5px 8px;border-radius:20px;background:#edf1ff;color:#4169d9;font-weight:800}
+.tag.good{background:#e9f8f1;color:#16845d}
+.tag.warn{background:#fff5e8;color:#b87821}
+.game-wrap{max-width:850px;margin:auto}
+.game-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:17px}
+.game-box{background:#fff;border:1px solid var(--line);border-radius:17px;padding:25px;box-shadow:var(--shadow)}
+.scenario{background:#f2f5ff;border:1px solid #e5eaff;border-radius:13px;padding:19px;margin:17px 0}
+.scenario h2{font-size:18px;margin:7px 0}
+.scenario p{font-size:12px;color:#53637d;line-height:1.8;margin:0}
+.question{font-weight:800;font-size:14px;margin:20px 0 12px}
+.choice{display:flex;align-items:flex-start;gap:12px;width:100%;background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px;text-align:left;margin:9px 0;font-size:12px;color:var(--ink);line-height:1.6}
+.choice:hover{border-color:#8da4ff;background:#f8faff}
+.choice.selected{border-color:var(--blue);background:#f1f4ff}
+.choice:disabled{cursor:default}
+.letter{width:25px;height:25px;background:#edf1ff;color:var(--blue);border-radius:7px;display:grid;place-items:center;font-weight:900;flex-shrink:0}
+.feedback{display:none;padding:15px;border-radius:12px;margin-top:14px;font-size:12px;line-height:1.7}
+.feedback.show{display:block}
+.feedback.good{background:#eaf8f1;color:#23674e}
+.feedback.neutral{background:#fff5e8;color:#865b20}
+.feedback strong{display:block;margin-bottom:5px}
+.game-actions{display:flex;justify-content:space-between;gap:10px;margin-top:18px}
+.result-score{font-size:45px;font-weight:900;color:var(--blue)}
+.result-banner{text-align:center;padding:25px;background:#f1f5ff;border-radius:14px;margin-bottom:17px}
+.result-banner h2{margin:5px 0;font-size:22px}
+.advisor-item{display:flex;gap:12px;padding:14px 0;border-bottom:1px solid var(--line)}
+.advisor-item:last-child{border:0}
+.advisor-icon{width:32px;height:32px;background:#edf1ff;color:var(--blue);border-radius:9px;display:grid;place-items:center;flex-shrink:0}
+.advisor-item strong{font-size:12px}
+.advisor-item p{font-size:11px;color:var(--muted);line-height:1.7;margin:5px 0 0}
+.note{font-size:10px;color:var(--muted);line-height:1.7;margin-top:15px}
+.hidden{display:none!important}
+@media(max-width:950px){.sidebar{width:205px}.cards{grid-template-columns:repeat(2,1fr)}.grid2{grid-template-columns:1fr}}
+@media(max-width:650px){.app{display:block}.sidebar{width:100%;padding:14px}.brand{padding-bottom:12px}.nav-label,.side-bottom{display:none}.nav{display:flex;overflow-x:auto;gap:5px;padding-top:10px}.nav button{white-space:nowrap;width:auto;padding:9px}.nav button span:last-child{display:none}.topbar{height:55px;padding:0 15px}.content{padding:18px 14px}.cards{grid-template-columns:repeat(2,1fr)}.heading h1{font-size:21px}.hero{padding:21px}.game-box{padding:16px}}
 </style>
 </head>
 <body>
-<div class="shell">
-<header class="topbar"><div class="brand"><div class="logo">⚙</div><div>MANAGEMENT LAB <div style="font-size:11px;color:#718096;font-weight:700;letter-spacing:1px">LEARN BY DECIDING</div></div></div><span class="tag">POM • INTERACTIVE SIMULATION</span></header>
+<div class="app">
 
-<section id="home" class="screen active">
+<aside class="sidebar">
+  <div class="brand">
+    <div class="logo">⚙</div>
+    <div><strong>MANAGEMENT LAB</strong><small>FACTORY SIMULATION</small></div>
+  </div>
+  <div class="nav-label">WORKSPACE</div>
+  <nav class="nav">
+    <button class="active" data-page="dashboard" onclick="navigate('dashboard')"><span class="nav-icon">▦</span><span>Executive Dashboard</span></button>
+    <button data-page="missions" onclick="navigate('missions')"><span class="nav-icon">◎</span><span>Management Missions</span></button>
+    <button data-page="production" onclick="navigate('production')"><span class="nav-icon">▤</span><span>Production Analytics</span></button>
+    <button data-page="finance" onclick="navigate('finance')"><span class="nav-icon">₹</span><span>Finance Overview</span></button>
+    <button data-page="workforce" onclick="navigate('workforce')"><span class="nav-icon">♙</span><span>Workforce</span></button>
+    <button data-page="inventory" onclick="navigate('inventory')"><span class="nav-icon">▣</span><span>Inventory</span></button>
+    <button data-page="advisor" onclick="navigate('advisor')"><span class="nav-icon">✧</span><span>Management Advisor</span></button>
+    <button data-page="report" onclick="navigate('report')"><span class="nav-icon">▧</span><span>Final Report</span></button>
+  </nav>
+  <div class="side-bottom">POM INTERACTIVE LEARNING<br>Based on Taylor's Scientific Management Theory<br><br>Version 2.0 • Management Lab</div>
+</aside>
+
+<main class="main">
+<header class="topbar">
+  <div class="topbar-title">Workspace / <strong id="crumb">Executive Dashboard</strong></div>
+  <div class="status">● SIMULATION ACTIVE</div>
+</header>
+
+<div class="content">
+
+<!-- DASHBOARD -->
+<section class="page active" id="dashboard">
   <div class="hero">
-    <div class="eyebrow">Your role: Factory Manager</div>
-    <h1>Factory Efficiency Challenge</h1>
-    <p>Can you improve a factory by applying Frederick Winslow Taylor’s Scientific Management Theory? Make decisions, learn from the outcomes, and build a more productive workplace—without forgetting the people behind the production.</p>
-    <button class="btn primary" onclick="startGame()">Start the challenge →</button>
+    <div class="eyebrow">FACTORY MANAGEMENT SIMULATOR</div>
+    <h1>Welcome, Factory Manager.</h1>
+    <p>Your factory is operating below its potential. Analyse performance, make strategic decisions, and apply Taylor's Scientific Management principles to improve productivity and workplace coordination.</p>
+    <button class="btn" onclick="startGame()">Launch management challenge →</button>
   </div>
-  <div class="stats">
-    <div class="stat"><small>Daily production</small><strong id="homeUnits">450 units</strong></div>
-    <div class="stat"><small>Material wastage</small><strong id="homeWaste">18%</strong></div>
-    <div class="stat"><small>Team size</small><strong>25 workers</strong></div>
-    <div class="stat"><small>Factory efficiency</small><strong id="homeEfficiency">52%</strong></div>
+
+  <div class="heading">
+    <div><h1>Executive Overview</h1><p>Your factory's current operational snapshot.</p></div>
+    <span class="tag">LIVE SIMULATION DATA</span>
   </div>
-  <div class="layout">
+
+  <div class="cards">
+    <div class="card"><span class="card-icon">▤</span><div class="card-label">Daily Production</div><div class="card-value" id="units">450</div><div class="card-foot">Units produced per day</div></div>
+    <div class="card"><span class="card-icon">◈</span><div class="card-label">Factory Efficiency</div><div class="card-value" id="efficiency">52%</div><div class="card-foot">Operational performance</div></div>
+    <div class="card"><span class="card-icon">⌁</span><div class="card-label">Material Wastage</div><div class="card-value" id="waste">18%</div><div class="card-foot">Lower is better</div></div>
+    <div class="card"><span class="card-icon">₹</span><div class="card-label">Available Cash</div><div class="card-value" id="cash">₹5.0L</div><div class="card-foot">Illustrative simulation balance</div></div>
+  </div>
+
+  <div class="grid2">
     <div class="panel">
-      <h2>Your five management missions</h2><p class="sub">Complete each mission to unlock the final factory challenge.</p>
-      <div class="level-list" id="levelPreview"></div>
+      <div class="panel-head"><div><h3>Management Missions</h3><div class="panel-sub">Your progress through Taylor's five principles.</div></div><span class="tag" id="missionCount">0 / 6</span></div>
+      <div class="progress-track"><div class="progress-fill" id="mainProgress"></div></div>
+      <div class="mission-list" id="dashboardMissions"></div>
+      <button class="btn primary" style="margin-top:16px" onclick="startGame()">Continue challenge →</button>
     </div>
-    <aside class="panel">
-      <h2>What you’ll learn</h2><p class="sub">Taylor’s five principles, applied to realistic workplace decisions.</p>
-      <div class="principle"><b>Frederick Winslow Taylor</b><br>Often called the Father of Scientific Management, Taylor emphasised systematic methods, cooperation, higher output, and worker development.</div>
-      <div class="footer-note">How to play: Read each situation, choose the best management decision, and review the feedback. Your score reflects how well you apply the theory.</div>
-    </aside>
+    <div class="panel">
+      <div class="panel-head"><div><h3>Operational Health</h3><div class="panel-sub">Current factory indicators.</div></div></div>
+      <div class="bar-row"><div class="bar-info"><span>Production efficiency</span><b id="effLabel">52%</b></div><div class="bar"><span id="effBar" style="width:52%"></span></div></div>
+      <div class="bar-row"><div class="bar-info"><span>Workforce coordination</span><b id="coordLabel">48%</b></div><div class="bar"><span id="coordBar" style="width:48%"></span></div></div>
+      <div class="bar-row"><div class="bar-info"><span>Quality performance</span><b id="qualityLabel">70%</b></div><div class="bar"><span id="qualityBar" style="width:70%"></span></div></div>
+      <div class="insight"><strong>Management insight</strong><br id="dashboardInsight">Standardised work methods and better team coordination can improve factory performance.</div>
+    </div>
   </div>
 </section>
 
-<section id="game" class="screen">
-  <div class="game-head"><div><div class="level-label" id="levelLabel">MISSION 1 OF 5</div><h2 id="gameTitle" style="margin:3px 0;color:var(--navy)">Science, not Rule of Thumb</h2></div><span class="pill" id="scorePill">Score: 0</span></div>
-  <div class="progress-wrap"><div class="progress" id="progress"></div></div>
-  <div class="scenario"><div class="eyebrow" style="color:#315efb">Factory situation</div><h2 id="scenarioTitle"></h2><p id="scenarioText"></p></div>
-  <div class="question" id="questionText"></div>
-  <div class="choices" id="choices"></div>
-  <div id="feedback" class="feedback"><h3 id="feedbackTitle"></h3><p id="feedbackText"></p></div>
-  <div class="action-row"><button class="btn quiet" onclick="goHome()">Exit to dashboard</button><button class="btn primary hidden" id="nextBtn" onclick="nextLevel()">Continue →</button></div>
-</section>
-
-<section id="final" class="screen">
-  <div class="panel result">
-    <div class="eyebrow" style="color:#315efb">Challenge completed</div><div class="big">🏭</div><h2>Factory Review</h2><p id="resultMessage"></p>
-    <div class="result-grid">
-      <div class="stat"><small>Your score</small><strong id="finalScore">0/60</strong></div>
-      <div class="stat"><small>Decisions made</small><strong>6</strong></div>
-      <div class="stat"><small>Manager rating</small><strong id="rating">—</strong></div>
-    </div>
-    <div class="concept-list"><b>Five principles you applied</b><ol>
-      <li><b>Science, not Rule of Thumb:</b> use systematic study to find the best way to perform a task.</li>
-      <li><b>Harmony, not Discord:</b> build mutual understanding between management and workers.</li>
-      <li><b>Cooperation, not Individualism:</b> encourage managers and workers to work together.</li>
-      <li><b>Maximum Output, not Restricted Output:</b> aim for higher productivity through better methods and fair conditions.</li>
-      <li><b>Development of Each Worker:</b> scientifically select, train, and develop workers for suitable roles.</li>
-    </ol><p style="font-size:13px;color:#66758a;margin-bottom:0">Related techniques include time study, motion study, standardisation, scientific selection and training, and differential piece-rate incentives. These techniques support the theory; they are not additional principles.</p></div>
-    <button class="btn primary" onclick="restartGame()">Play again ↻</button> <button class="btn secondary" onclick="goHome()">Dashboard</button>
+<!-- MISSIONS -->
+<section class="page" id="missions">
+  <div class="heading"><div><div class="eyebrow">THE MANAGEMENT CHALLENGE</div><h1>Management Missions</h1><p>Make six decisions using the principles of Scientific Management.</p></div></div>
+  <div class="panel">
+    <div class="panel-head"><div><h3>Your mission pathway</h3><div class="panel-sub">Five principles followed by one integrated factory challenge.</div></div><span class="tag" id="missionProgressTag">0 / 6 completed</span></div>
+    <div class="progress-track"><div class="progress-fill" id="missionProgressBar"></div></div>
+    <div class="mission-list" id="fullMissions"></div>
+    <button class="btn primary" style="margin-top:18px" onclick="startGame()">Start / Resume missions →</button>
   </div>
 </section>
+
+<!-- GAME -->
+<section class="page" id="game">
+  <div class="game-wrap">
+    <div class="game-top"><div><div class="eyebrow" id="levelLabel">MISSION 1 OF 5</div><h1 id="gameTitle" style="font-size:22px;margin:0">Scientific Management</h1></div><span class="tag" id="scorePill">Score: 0</span></div>
+    <div class="progress-track"><div class="progress-fill" id="gameProgress"></div></div>
+    <div class="game-box">
+      <div class="scenario"><div class="eyebrow">FACTORY SITUATION</div><h2 id="scenarioTitle"></h2><p id="scenarioText"></p></div>
+      <div class="question" id="questionText"></div>
+      <div id="choices"></div>
+      <div class="feedback" id="feedback"><strong id="feedbackTitle"></strong><span id="feedbackText"></span></div>
+      <div class="game-actions"><button class="btn ghost" onclick="navigate('missions')">Exit mission</button><button class="btn primary hidden" id="nextBtn" onclick="nextLevel()">Continue →</button></div>
+    </div>
+  </div>
+</section>
+
+<!-- PRODUCTION -->
+<section class="page" id="production">
+  <div class="heading"><div><div class="eyebrow">OPERATIONS</div><h1>Production Analytics</h1><p>Monitor production output, efficiency, and material usage.</p></div></div>
+  <div class="cards">
+    <div class="card"><div class="card-label">Daily Output</div><div class="card-value" id="prodUnits">450</div><div class="card-foot">Units per day</div></div>
+    <div class="card"><div class="card-label">Efficiency</div><div class="card-value" id="prodEff">52%</div><div class="card-foot">Factory efficiency</div></div>
+    <div class="card"><div class="card-label">Wastage</div><div class="card-value" id="prodWaste">18%</div><div class="card-foot">Material wastage</div></div>
+    <div class="card"><div class="card-label">Quality</div><div class="card-value" id="prodQuality">70%</div><div class="card-foot">Quality performance</div></div>
+  </div>
+  <div class="grid2">
+    <div class="panel"><h3>Factory performance</h3><div class="panel-sub">Current operational indicators</div>
+      <div class="bar-row"><div class="bar-info"><span>Production output index</span><b id="outputIndex">45%</b></div><div class="bar"><span id="outputBar" style="width:45%"></span></div></div>
+      <div class="bar-row"><div class="bar-info"><span>Efficiency</span><b id="prodEffLabel">52%</b></div><div class="bar"><span id="prodEffBar" style="width:52%"></span></div></div>
+      <div class="bar-row"><div class="bar-info"><span>Quality performance</span><b id="prodQualityLabel">70%</b></div><div class="bar"><span id="prodQualityBar" style="width:70%"></span></div></div>
+    </div>
+    <div class="panel"><h3>Production strategy</h3><div class="insight"><strong>Scientific approach</strong><br>Time study and motion study help identify inefficient steps and develop better work methods.</div><div class="insight"><strong>Standardisation</strong><br>Consistent procedures can reduce errors, delays and unnecessary material usage.</div></div>
+  </div>
+</section>
+
+<!-- FINANCE -->
+<section class="page" id="finance">
+  <div class="heading"><div><div class="eyebrow">BUSINESS PERFORMANCE</div><h1>Finance Overview</h1><p>Illustrative financial indicators linked to your management decisions.</p></div></div>
+  <div class="cards">
+    <div class="card"><div class="card-label">Starting Capital</div><div class="card-value">₹10.0L</div><div class="card-foot">Initial simulation capital</div></div>
+    <div class="card"><div class="card-label">Revenue</div><div class="card-value" id="revenue">₹4.5L</div><div class="card-foot">Illustrative sales revenue</div></div>
+    <div class="card"><div class="card-label">Expenses</div><div class="card-value" id="expenses">₹5.0L</div><div class="card-foot">Operating expenses</div></div>
+    <div class="card"><div class="card-label">Net Result</div><div class="card-value" id="profit">-₹0.5L</div><div class="card-foot">Revenue minus expenses</div></div>
+  </div>
+  <div class="grid2">
+    <div class="panel"><h3>Financial summary</h3><div class="panel-sub">Simulation estimates, not actual market accounts.</div>
+      <table class="table"><tr><td>Starting capital</td><td class="money">₹10,00,000</td></tr><tr><td>Estimated revenue</td><td class="money" id="revTable">₹4,50,000</td></tr><tr><td>Estimated expenses</td><td class="money" id="expTable">₹5,00,000</td></tr><tr><td><b>Net result</b></td><td class="money" id="profitTable">-₹50,000</td></tr><tr><td>Available cash</td><td class="money" id="cashTable">₹5,00,000</td></tr></table>
+    </div>
+    <div class="panel"><h3>Financial interpretation</h3><div class="insight"><strong>Why finance matters</strong><br>Production decisions affect operating costs, revenue potential and the resources available for future improvements.</div><div class="insight"><strong>Manager's responsibility</strong><br>Improve productivity without ignoring quality, fair working conditions or responsible spending.</div></div>
+  </div>
+</section>
+
+<!-- WORKFORCE -->
+<section class="page" id="workforce">
+  <div class="heading"><div><div class="eyebrow">PEOPLE & PERFORMANCE</div><h1>Workforce Management</h1><p>People, training, cooperation and workplace coordination.</p></div></div>
+  <div class="cards">
+    <div class="card"><div class="card-label">Total Workforce</div><div class="card-value">25</div><div class="card-foot">Factory employees</div></div>
+    <div class="card"><div class="card-label">Coordination</div><div class="card-value" id="workCoord">48%</div><div class="card-foot">Team coordination index</div></div>
+    <div class="card"><div class="card-label">Training</div><div class="card-value" id="training">40%</div><div class="card-foot">Training progress index</div></div>
+    <div class="card"><div class="card-label">Workplace morale</div><div class="card-value" id="morale">55%</div><div class="card-foot">Workplace climate index</div></div>
+  </div>
+  <div class="grid2">
+    <div class="panel"><h3>Workforce indicators</h3>
+      <div class="bar-row"><div class="bar-info"><span>Team coordination</span><b id="coordWorkLabel">48%</b></div><div class="bar"><span id="coordWorkBar" style="width:48%"></span></div></div>
+      <div class="bar-row"><div class="bar-info"><span>Training development</span><b id="trainingLabel">40%</b></div><div class="bar"><span id="trainingBar" style="width:40%"></span></div></div>
+      <div class="bar-row"><div class="bar-info"><span>Workplace morale</span><b id="moraleLabel">55%</b></div><div class="bar"><span id="moraleBar" style="width:55%"></span></div></div>
+    </div>
+    <div class="panel"><h3>Scientific Management in practice</h3><div class="insight"><strong>Scientific selection</strong><br>Assign workers to roles suited to their abilities and the requirements of the task.</div><div class="insight"><strong>Training and development</strong><br>Provide guidance and opportunities to develop skills instead of expecting workers to learn without support.</div></div>
+  </div>
+</section>
+
+<!-- INVENTORY -->
+<section class="page" id="inventory">
+  <div class="heading"><div><div class="eyebrow">MATERIAL CONTROL</div><h1>Inventory & Supply</h1><p>Understand how standardisation and material control affect factory performance.</p></div></div>
+  <div class="cards">
+    <div class="card"><div class="card-label">Material Availability</div><div class="card-value" id="material">82%</div><div class="card-foot">Illustrative stock index</div></div>
+    <div class="card"><div class="card-label">Material Wastage</div><div class="card-value" id="invWaste">18%</div><div class="card-foot">Lower is better</div></div>
+    <div class="card"><div class="card-label">Daily Production</div><div class="card-value" id="invUnits">450</div><div class="card-foot">Units per day</div></div>
+    <div class="card"><div class="card-label">Quality Index</div><div class="card-value" id="invQuality">70%</div><div class="card-foot">Production quality</div></div>
+  </div>
+  <div class="grid2">
+    <div class="panel"><h3>Inventory overview</h3><table class="table"><tr><td>Raw material availability</td><td><span class="tag" id="stockStatus">82%</span></td></tr><tr><td>Material wastage</td><td id="stockWaste">18%</td></tr><tr><td>Production requirement</td><td>Daily</td></tr><tr><td>Stock monitoring</td><td><span class="tag good">Active</span></td></tr></table></div>
+    <div class="panel"><h3>Inventory management insight</h3><div class="insight"><strong>Standardisation</strong><br>Consistent material specifications and processes help maintain quality.</div><div class="insight"><strong>Waste reduction</strong><br>Monitoring material use helps identify avoidable losses and improve cost efficiency.</div></div>
+  </div>
+</section>
+
+<!-- ADVISOR -->
+<section class="page" id="advisor">
+  <div class="heading"><div><div class="eyebrow">DECISION SUPPORT</div><h1>Management Advisor</h1><p>Suggestions generated from your current simulation indicators.</p></div><span class="tag">RULE-BASED INSIGHTS</span></div>
+  <div class="panel">
+    <div class="panel-head"><div><h3>Factory improvement recommendations</h3><div class="panel-sub">Review the areas that need management attention.</div></div><span class="tag good">UPDATED</span></div>
+    <div id="recommendations"></div>
+    <div class="note">These are automated, rule-based learning suggestions using the simulation's current figures. They are not live AI advice or real-world financial recommendations.</div>
+  </div>
+</section>
+
+<!-- REPORT -->
+<section class="page" id="report">
+  <div class="heading"><div><div class="eyebrow">MANAGEMENT REVIEW</div><h1>Final Performance Report</h1><p>Your overall results after completing the factory challenge.</p></div><button class="btn ghost" onclick="window.print()">Print report</button></div>
+  <div class="panel">
+    <div class="result-banner"><div class="eyebrow">YOUR MANAGEMENT SCORE</div><div class="result-score" id="reportScore">0/60</div><h2 id="reportRating">Challenge in progress</h2><p class="panel-sub" id="reportMessage">Complete all six decisions to generate your final report.</p></div>
+    <div class="cards">
+      <div class="card"><div class="card-label">Daily Production</div><div class="card-value" id="reportUnits">450</div><div class="card-foot">Units per day</div></div>
+      <div class="card"><div class="card-label">Efficiency</div><div class="card-value" id="reportEff">52%</div><div class="card-foot">Factory efficiency</div></div>
+      <div class="card"><div class="card-label">Material Wastage</div><div class="card-value" id="reportWaste">18%</div><div class="card-foot">Lower is better</div></div>
+      <div class="card"><div class="card-label">Net Financial Result</div><div class="card-value" id="reportProfit">-₹0.5L</div><div class="card-foot">Illustrative estimate</div></div>
+    </div>
+    <h3 style="font-size:14px;margin:25px 0 12px">Principles applied</h3>
+    <div id="principleResults"></div>
+    <div class="insight"><strong>Learning outcome</strong><br>Scientific Management is not simply about making workers work faster. It focuses on systematically improving methods, cooperation, productivity and worker development.</div>
+    <button class="btn primary" style="margin-top:15px" onclick="restartGame()">Replay challenge ↻</button>
+  </div>
+</section>
+
 </div>
+</main>
+</div>
+
 <script>
-const levels=[
-{title:"Science, not Rule of Thumb",short:"Find the best method",scenario:"Workers are packing products in different ways. Some methods are slow, and the factory has no standard process. Output varies from one shift to another.",question:"What should you do first?",choices:["Ask each worker to continue using whichever method they personally prefer.","Observe the task, measure the time and movements involved, and develop a tested standard method.","Increase the daily target immediately so everyone works faster."],correct:1,explain:"Correct! Taylor advocated replacing guesswork and personal habits with scientific study. Time study and motion study help identify an efficient method, which can then be standardised.",why:"A standard method improves consistency and makes it easier to train workers."},
-{title:"Harmony, not Discord",short:"Build mutual understanding",scenario:"Management introduces a new workflow, but workers feel their concerns were ignored. Tension is growing and cooperation is falling.",question:"How should you respond?",choices:["Tell workers that management decisions are final and discussion is unnecessary.","Listen to workers’ concerns, explain the purpose of the change, and work together on a fair implementation.","Cancel every improvement because change always creates conflict."],correct:1,explain:"Correct! Harmony, not Discord, means developing a positive relationship and mutual understanding between management and workers.",why:"Listening and communicating help reduce conflict and create trust during workplace changes."},
-{title:"Cooperation, not Individualism",short:"Work together",scenario:"The production and quality-control teams blame each other for delays. Each department focuses only on its own targets, so products get stuck between stages.",question:"Which action best reflects Taylor’s principle?",choices:["Set a shared production plan and encourage both teams to coordinate and solve problems together.","Reward only the fastest individual worker, regardless of the team’s result.","Keep the departments separate and let them solve the issue independently."],correct:0,explain:"Correct! Cooperation, not Individualism, calls for close collaboration between management and workers rather than isolated effort.",why:"Shared goals and coordination help work move smoothly across the factory."},
-{title:"Maximum Output, not Restricted Output",short:"Improve productivity responsibly",scenario:"The factory is producing below its capacity. A review shows that avoidable delays and poorly arranged workstations are slowing production.",question:"What is the most suitable improvement?",choices:["Pressure workers to skip breaks and ignore quality checks to increase output.","Keep the current process because higher output is never desirable.","Remove avoidable delays, improve the workflow, and set achievable output standards while protecting quality and worker welfare."],correct:2,explain:"Correct! Taylor’s principle encourages maximum output rather than deliberately restricted output. The aim is productive work through better methods—not unsafe pressure or careless shortcuts.",why:"A better workflow can increase output while maintaining product quality and fair working conditions."},
-{title:"Development of Each Worker",short:"Select, train and develop",scenario:"A new production line needs workers with different skills. Some employees have not received training, and people are assigned tasks without considering their abilities.",question:"What should the manager do?",choices:["Assign tasks randomly so every worker gets a chance to try everything.","Select workers suited to each task, provide proper training, and support them in developing their skills.","Expect workers to learn everything on their own without guidance."],correct:1,explain:"Correct! Taylor emphasised scientific selection and training, placing people in suitable roles and helping them reach their greatest efficiency and prosperity.",why:"Training and suitable job placement benefit both employees and the organisation."}
+const missions=[
+{
+title:"Science, not Rule of Thumb",short:"Find the best method",
+scenario:"Workers are packing products in different ways. Some methods are slow, and the factory has no standard process. Output varies from one shift to another.",
+question:"What should you do first?",
+choices:[
+"Ask each worker to continue using whichever method they personally prefer.",
+"Observe the task, measure the time and movements involved, and develop a tested standard method.",
+"Increase the daily target immediately so everyone works faster."
+],correct:1,
+explain:"Taylor advocated replacing guesswork and personal habits with scientific study. Time study and motion study help identify an efficient method that can be standardised.",
+impact:{units:35,eff:9,waste:-3,coord:0,quality:3,training:4,morale:1,cost:25000,revenue:30000}
+},
+{
+title:"Harmony, not Discord",short:"Build mutual understanding",
+scenario:"Management introduces a new workflow, but workers feel their concerns were ignored. Tension is growing and cooperation is falling.",
+question:"How should you respond?",
+choices:[
+"Tell workers that management decisions are final and discussion is unnecessary.",
+"Listen to workers' concerns, explain the purpose of the change, and work together on a fair implementation.",
+"Cancel every improvement because change always creates conflict."
+],correct:1,
+explain:"Harmony, not Discord, means developing a positive relationship and mutual understanding between management and workers.",
+impact:{units:10,eff:5,waste:-1,coord:12,quality:2,training:0,morale:12,cost:18000,revenue:18000}
+},
+{
+title:"Cooperation, not Individualism",short:"Work together",
+scenario:"The production and quality-control teams blame each other for delays. Each department focuses only on its own targets, so products get stuck between stages.",
+question:"Which action best reflects Taylor's principle?",
+choices:[
+"Set a shared production plan and encourage both teams to coordinate and solve problems together.",
+"Reward only the fastest individual worker, regardless of the team's result.",
+"Keep the departments separate and let them solve the issue independently."
+],correct:0,
+explain:"Cooperation, not Individualism, calls for close collaboration between management and workers rather than isolated effort.",
+impact:{units:25,eff:7,waste:-2,coord:15,quality:4,training:0,morale:5,cost:15000,revenue:25000}
+},
+{
+title:"Maximum Output, not Restricted Output",short:"Improve productivity responsibly",
+scenario:"The factory is producing below its capacity. A review shows that avoidable delays and poorly arranged workstations are slowing production.",
+question:"What is the most suitable improvement?",
+choices:[
+"Pressure workers to skip breaks and ignore quality checks to increase output.",
+"Keep the current process because higher output is never desirable.",
+"Remove avoidable delays, improve workflow, and set achievable output standards while protecting quality and worker welfare."
+],correct:2,
+explain:"Taylor encouraged maximum output rather than deliberately restricted output. The aim is productive work through better methods, not unsafe pressure or careless shortcuts.",
+impact:{units:55,eff:11,waste:-2,coord:2,quality:3,training:0,morale:1,cost:35000,revenue:50000}
+},
+{
+title:"Development of Each Worker",short:"Select, train and develop",
+scenario:"A new production line needs workers with different skills. Some employees have not received training, and people are assigned tasks without considering their abilities.",
+question:"What should the manager do?",
+choices:[
+"Assign tasks randomly so every worker gets a chance to try everything.",
+"Select workers suited to each task, provide proper training, and support them in developing their skills.",
+"Expect workers to learn everything on their own without guidance."
+],correct:1,
+explain:"Taylor emphasised scientific selection and training, placing people in suitable roles and helping them develop their skills.",
+impact:{units:20,eff:8,waste:-2,coord:5,quality:7,training:18,morale:10,cost:30000,revenue:22000}
+},
+{
+title:"The Complete Factory Challenge",short:"Combine all five principles",
+scenario:"Your factory still faces a combination of inconsistent methods, team friction, and delays. The owner asks you to present one practical improvement plan that reflects Scientific Management as a whole.",
+question:"Which plan best combines Taylor's five principles?",
+choices:[
+"Study and standardise tasks; communicate with workers; coordinate teams; improve workflow and output responsibly; and select and train workers for suitable roles.",
+"Focus only on increasing daily targets and let each worker decide how to achieve them.",
+"Introduce new rules without consultation, reduce training time, and reward departments only for individual results."
+],correct:0,
+explain:"Excellent management! This plan combines systematic methods, harmony, cooperation, higher output, and worker development—the five principles of Taylor's Scientific Management Theory.",
+impact:{units:40,eff:8,waste:-2,coord:7,quality:4,training:5,morale:5,cost:20000,revenue:35000}
+}
 ];
-const finalChallenge={title:"The Complete Factory Challenge",scenario:"Your factory still faces a combination of inconsistent methods, team friction, and delays. The owner asks you to present one practical improvement plan that reflects Scientific Management as a whole.",question:"Which plan best combines Taylor’s five principles?",choices:["Study and standardise tasks; communicate with workers; coordinate teams; improve workflow and output responsibly; and select and train workers for suitable roles.","Focus only on increasing daily targets and let each worker decide how to achieve them.","Introduce new rules without consultation, reduce training time, and reward departments only for individual results."],correct:0,explain:"Excellent management! This plan combines systematic methods, harmony, cooperation, higher output, and worker development—the five principles of Taylor’s Scientific Management Theory.",why:"Scientific Management works as a coordinated approach: improve the task, the workplace relationship, teamwork, productivity, and worker capability."};
-let current=0,score=0,answered=false,answers=[];
-const names=["Science, not Rule of Thumb","Harmony, not Discord","Cooperation, not Individualism","Maximum Output, not Restricted Output","Development of Each Worker"];
-function show(id){document.querySelectorAll(".screen").forEach(s=>s.classList.remove("active"));document.getElementById(id).classList.add("active");window.scrollTo({top:0,behavior:"smooth"});}
-function renderPreview(){document.getElementById("levelPreview").innerHTML=levels.map((l,i)=>`<div class="level-card"><div class="level-num">${i+1}</div><div><strong>${l.title}</strong><small>${l.short}</small></div><span class="check">○</span></div>`).join("")+`<div class="level-card"><div class="level-num">★</div><div><strong>Final factory challenge</strong><small>Combine all five principles</small></div></div>`;}
-function startGame(){current=0;score=0;answers=[];loadLevel();show("game");}
-function loadLevel(){answered=false;let item=current<5?levels[current]:finalChallenge;document.getElementById("levelLabel").textContent=current<5?`MISSION ${current+1} OF 5`:"FINAL CHALLENGE";document.getElementById("gameTitle").textContent=item.title;document.getElementById("scenarioTitle").textContent=current<5?`Mission ${current+1}: ${item.short}`:"Put it all together";document.getElementById("scenarioText").textContent=item.scenario;document.getElementById("questionText").textContent=item.question;document.getElementById("scorePill").textContent=`Score: ${score}`;document.getElementById("progress").style.width=(current/6*100)+"%";document.getElementById("feedback").className="feedback";document.getElementById("nextBtn").classList.add("hidden");document.getElementById("nextBtn").textContent=current===5?"View results →":"Continue →";document.getElementById("choices").innerHTML=item.choices.map((c,i)=>`<button class="choice" onclick="choose(${i})"><span class="letter">${String.fromCharCode(65+i)}</span><span>${c}</span></button>`).join("");}
-function choose(index){if(answered)return;answered=true;let item=current<5?levels[current]:finalChallenge;let good=index===item.correct;if(good)score+=10;answers.push(good);document.querySelectorAll(".choice").forEach((b,i)=>{b.disabled=true;if(i===index)b.classList.add("selected");});let box=document.getElementById("feedback");box.className="feedback show "+(good?"good":"ok");document.getElementById("feedbackTitle").textContent=good?"Well done — +10 points":"Good attempt — let’s learn from it";document.getElementById("feedbackText").textContent=(good?item.explain:item.explain+" "+item.why);document.getElementById("scorePill").textContent=`Score: ${score}`;document.getElementById("nextBtn").classList.remove("hidden");}
-function nextLevel(){if(!answered)return;if(current<5){current++;loadLevel();}else{showResults();}}
-function showResults(){document.getElementById("progress").style.width="100%";document.getElementById("finalScore").textContent=score+"/60";let rating=score>=50?"Excellent":score>=30?"Good effort":"Keep learning";document.getElementById("rating").textContent=rating;document.getElementById("resultMessage").textContent=score>=50?"You made strong management decisions and applied the principles consistently.":score>=30?"You understand several key ideas. Review the feedback and try again to strengthen your decisions.":"Every manager learns through practice. Review the five principles and replay the challenge to improve your score.";show("final");}
-function restartGame(){startGame();}
-function goHome(){show("home");}
-renderPreview();
+
+let current=0,score=0,answered=false,completed=0;
+let data={
+ units:450,eff:52,waste:18,coord:48,quality:70,
+ training:40,morale:55,material:82,
+ revenue:450000,expenses:500000,cash:500000
+};
+let results=[];
+
+function money(n){return "₹"+Math.round(n).toLocaleString("en-IN")}
+function lakh(n){return (n<0?"-":"")+"₹"+(Math.abs(n)/100000).toFixed(1)+"L"}
+function clamp(n){return Math.max(0,Math.min(100,n))}
+function navigate(id){
+ document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+ document.getElementById(id).classList.add("active");
+ document.querySelectorAll(".nav button").forEach(b=>b.classList.toggle("active",b.dataset.page===id));
+ const names={dashboard:"Executive Dashboard",missions:"Management Missions",game:"Active Mission",production:"Production Analytics",finance:"Finance Overview",workforce:"Workforce Management",inventory:"Inventory & Supply",advisor:"Management Advisor",report:"Final Performance Report"};
+ document.getElementById("crumb").textContent=names[id]||id;
+ window.scrollTo({top:0,behavior:"smooth"});
+ if(id==="advisor")renderAdvisor();
+ if(id==="report")renderReport();
+}
+function renderMissionLists(){
+ const html=missions.map((m,i)=>`<div class="mission"><div class="mission-number">${i+1}</div><div><strong>${m.title}</strong><small>${m.short}</small></div><span class="mission-status">${results[i]!==undefined?(results[i]?"✓ +10":"✓ +0"):"○ Pending"}</span></div>`).join("");
+ document.getElementById("dashboardMissions").innerHTML=html;
+ document.getElementById("fullMissions").innerHTML=html;
+ document.getElementById("missionCount").textContent=completed+" / 6";
+ document.getElementById("missionProgressTag").textContent=completed+" / 6 completed";
+ document.getElementById("mainProgress").style.width=(completed/6*100)+"%";
+ document.getElementById("missionProgressBar").style.width=(completed/6*100)+"%";
+}
+function update(){
+ const ids={units:data.units,efficiency:data.eff+"%",waste:data.waste+"%",cash:lakh(data.cash),
+ prodUnits:data.units,prodEff:data.eff+"%",prodWaste:data.waste+"%",prodQuality:data.quality+"%",
+ workCoord:data.coord+"%",training:data.training+"%",morale:data.morale+"%",
+ material:data.material+"%",invWaste:data.waste+"%",invUnits:data.units,invQuality:data.quality+"%",
+ reportUnits:data.units,reportEff:data.eff+"%",reportWaste:data.waste+"%"};
+ for(const [id,val] of Object.entries(ids)){let el=document.getElementById(id);if(el)el.textContent=val}
+ const profit=data.revenue-data.expenses;
+ document.getElementById("revenue").textContent=lakh(data.revenue);
+ document.getElementById("expenses").textContent=lakh(data.expenses);
+ document.getElementById("profit").textContent=lakh(profit);
+ document.getElementById("revTable").textContent=money(data.revenue);
+ document.getElementById("expTable").textContent=money(data.expenses);
+ document.getElementById("profitTable").textContent=money(profit);
+ document.getElementById("cashTable").textContent=money(data.cash);
+ document.getElementById("stockWaste").textContent=data.waste+"%";
+ document.getElementById("stockStatus").textContent=data.material+"%";
+ document.getElementById("effLabel").textContent=data.eff+"%";
+ document.getElementById("effBar").style.width=data.eff+"%";
+ document.getElementById("coordLabel").textContent=data.coord+"%";
+ document.getElementById("coordBar").style.width=data.coord+"%";
+ document.getElementById("qualityLabel").textContent=data.quality+"%";
+ document.getElementById("qualityBar").style.width=data.quality+"%";
+ document.getElementById("coordWorkLabel").textContent=data.coord+"%";
+ document.getElementById("coordWorkBar").style.width=data.coord+"%";
+ document.getElementById("trainingLabel").textContent=data.training+"%";
+ document.getElementById("trainingBar").style.width=data.training+"%";
+ document.getElementById("moraleLabel").textContent=data.morale+"%";
+ document.getElementById("moraleBar").style.width=data.morale+"%";
+ document.getElementById("prodEffLabel").textContent=data.eff+"%";
+ document.getElementById("prodEffBar").style.width=data.eff+"%";
+ document.getElementById("prodQualityLabel").textContent=data.quality+"%";
+ document.getElementById("prodQualityBar").style.width=data.quality+"%";
+ document.getElementById("outputIndex").textContent=Math.min(100,Math.round(data.units/8))+"%";
+ document.getElementById("outputBar").style.width=Math.min(100,data.units/8)+"%";
+ document.getElementById("reportProfit").textContent=lakh(profit);
+ document.getElementById("dashboardInsight").textContent=data.eff<65?"Standardised work methods and better team coordination can improve factory performance.":"Your factory is improving. Continue monitoring quality, people and costs.";
+ document.getElementById("gameProgress").style.width=(completed/6*100)+"%";
+ renderMissionLists();
+}
+function startGame(){
+ if(completed===6){restartGame();return}
+ current=completed;loadLevel();navigate("game");
+}
+function loadLevel(){
+ answered=false;
+ let m=missions[current];
+ document.getElementById("levelLabel").textContent=current<5?`MISSION ${current+1} OF 5`:"FINAL FACTORY CHALLENGE";
+ document.getElementById("gameTitle").textContent=m.title;
+ document.getElementById("scenarioTitle").textContent=m.short;
+ document.getElementById("scenarioText").textContent=m.scenario;
+ document.getElementById("questionText").textContent=m.question;
+ document.getElementById("scorePill").textContent="Score: "+score;
+ document.getElementById("feedback").className="feedback";
+ document.getElementById("nextBtn").classList.add("hidden");
+ document.getElementById("nextBtn").textContent=current===5?"View final report →":"Continue →";
+ document.getElementById("choices").innerHTML=m.choices.map((c,i)=>`<button class="choice" onclick="choose(${i})"><span class="letter">${String.fromCharCode(65+i)}</span><span>${c}</span></button>`).join("");
+}
+function choose(i){
+ if(answered)return;
+ answered=true;
+ let m=missions[current],good=i===m.correct;
+ if(good){
+  score+=10;
+  const x=m.impact;
+  data.units+=x.units;data.eff=clamp(data.eff+x.eff);data.waste=clamp(data.waste+x.waste);
+  data.coord=clamp(data.coord+x.coord);data.quality=clamp(data.quality+x.quality);
+  data.training=clamp(data.training+x.training);data.morale=clamp(data.morale+x.morale);
+  data.material=clamp(100-data.waste);
+  data.expenses+=x.cost;data.revenue+=x.revenue;data.cash+=x.revenue-x.cost;
+ }
+ results[current]=good;completed=results.length;
+ document.querySelectorAll(".choice").forEach((b,j)=>{b.disabled=true;if(j===i)b.classList.add("selected")});
+ const f=document.getElementById("feedback");
+ f.className="feedback show "+(good?"good":"neutral");
+ document.getElementById("feedbackTitle").textContent=good?"Correct decision — 10 points earned":"Not quite — review the principle";
+ document.getElementById("feedbackText").textContent=m.explain;
+ document.getElementById("scorePill").textContent="Score: "+score;
+ document.getElementById("nextBtn").classList.remove("hidden");
+ update();
+}
+function nextLevel(){
+ if(!answered)return;
+ if(current<5){current++;loadLevel()}
+ else{navigate("report");renderReport()}
+}
+function renderAdvisor(){
+ let suggestions=[];
+ if(data.eff<70)suggestions.push(["⌁","Improve work methods","Conduct time and motion studies to identify unnecessary movements and delays."]);
+ if(data.waste>10)suggestions.push(["▣","Reduce material wastage","Standardise material handling and review the steps where avoidable losses occur."]);
+ if(data.coord<70)suggestions.push(["♙","Strengthen team coordination","Encourage communication between production and quality-control teams."]);
+ if(data.training<65)suggestions.push(["✧","Invest in worker development","Provide suitable training and match workers to tasks according to their skills."]);
+ if(data.quality<80)suggestions.push(["✓","Protect product quality","Use consistent standards and regular quality checks while improving output."]);
+ if(data.cash<450000)suggestions.push(["₹","Review operating expenses","Evaluate spending before making additional investments in factory improvements."]);
+ if(!suggestions.length)suggestions.push(["★","Maintain performance","Your current indicators are strong. Continue monitoring productivity, quality and workforce well-being."]);
+ document.getElementById("recommendations").innerHTML=suggestions.map(s=>`<div class="advisor-item"><div class="advisor-icon">${s[0]}</div><div><strong>${s[1]}</strong><p>${s[2]}</p></div></div>`).join("");
+}
+function renderReport(){
+ document.getElementById("reportScore").textContent=score+"/60";
+ let rating=completed<6?"Challenge in progress":score>=50?"Excellent Manager":score>=30?"Developing Manager":"Learning Manager";
+ document.getElementById("reportRating").textContent=rating;
+ document.getElementById("reportMessage").textContent=completed<6?"Complete all six decisions to generate your final management assessment.":score>=50?"You applied the principles consistently and made strong management decisions.":score>=30?"You applied several principles successfully. Review the feedback and try again to improve your decisions.":"Review the five principles and replay the challenge to strengthen your management decisions.";
+ document.getElementById("principleResults").innerHTML=missions.map((m,i)=>`<div class="mission"><div class="mission-number">${i+1}</div><div><strong>${m.title}</strong><small>${["Scientific study of work methods","Mutual understanding between management and workers","Teamwork and cooperation","Improving productivity responsibly","Worker selection, training and development","Integrating all five principles"][i]}</small></div><span class="mission-status">${results[i]===undefined?"Pending":results[i]?"Applied ✓":"Review ↻"}</span></div>`).join("");
+}
+function restartGame(){
+ current=0;score=0;completed=0;results=[];
+ data={units:450,eff:52,waste:18,coord:48,quality:70,training:40,morale:55,material:82,revenue:450000,expenses:500000,cash:500000};
+ update();navigate("dashboard");
+}
+update();
 </script>
 </body>
 </html>

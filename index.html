@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Factory Efficiency Challenge | Scientific Management</title>
+<style>
+:root{--navy:#14233b;--blue:#315efb;--cyan:#dff4f5;--ink:#1d2b3f;--muted:#66758a;--bg:#f3f6fb;--white:#fff;--green:#17845b;--amber:#b66a12;--red:#b83b45;--line:#e4eaf2;--shadow:0 12px 32px rgba(20,35,59,.09)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;line-height:1.55}
+button{font:inherit;cursor:pointer}.shell{max-width:1120px;margin:auto;padding:24px}.topbar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:24px}.brand{display:flex;align-items:center;gap:12px;font-weight:800;color:var(--navy);letter-spacing:-.3px}.logo{width:42px;height:42px;border-radius:13px;background:var(--navy);color:white;display:grid;place-items:center;font-size:22px}.tag{font-size:12px;font-weight:700;color:#315efb;background:#e9efff;padding:7px 11px;border-radius:999px}
+.hero{background:linear-gradient(120deg,#14233b,#243e69 68%,#315efb);color:#fff;padding:34px;border-radius:24px;box-shadow:var(--shadow);position:relative;overflow:hidden}.hero:after{content:"";position:absolute;width:250px;height:250px;border:1px solid #ffffff25;border-radius:50%;right:-55px;top:-90px;box-shadow:0 0 0 35px #ffffff0b,0 0 0 70px #ffffff08}.eyebrow{text-transform:uppercase;letter-spacing:1.5px;font-size:11px;font-weight:800;color:#a9c5ff}.hero h1{font-size:clamp(28px,5vw,44px);line-height:1.12;margin:10px 0 12px;max-width:700px;letter-spacing:-1.2px}.hero p{color:#d8e2f3;max-width:650px;margin:0 0 22px}.btn{border:0;border-radius:12px;padding:12px 18px;font-weight:800;transition:.18s}.btn:hover{transform:translateY(-1px)}.primary{background:var(--blue);color:#fff}.hero .primary{background:#fff;color:#203b73}.secondary{background:#edf2fa;color:#243650}.quiet{background:transparent;color:var(--muted);border:1px solid var(--line)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:20px 0}.stat,.panel,.level-card,.scenario{background:var(--white);border:1px solid var(--line);border-radius:18px;box-shadow:0 5px 18px rgba(20,35,59,.035)}.stat{padding:16px}.stat small{display:block;color:var(--muted);font-weight:650}.stat strong{font-size:25px;color:var(--navy)}.layout{display:grid;grid-template-columns:1.35fr .85fr;gap:18px}.panel{padding:22px}.panel h2{margin:0 0 6px;font-size:20px;color:var(--navy)}.sub{color:var(--muted);font-size:14px;margin:0 0 16px}.level-list{display:grid;gap:10px}.level-card{display:flex;align-items:center;gap:13px;padding:13px 15px;box-shadow:none}.level-num{width:36px;height:36px;border-radius:11px;background:#edf2ff;color:var(--blue);font-weight:900;display:grid;place-items:center;flex-shrink:0}.level-card strong{display:block;font-size:14px}.level-card small{color:var(--muted)}.check{margin-left:auto;color:var(--green);font-weight:900}.principle{background:#f0f7fb;border-radius:14px;padding:14px;margin-top:14px;font-size:13px}.principle b{color:#1d5274}.footer-note{font-size:12px;color:var(--muted);margin-top:15px}
+.progress-wrap{height:8px;background:#e8edf5;border-radius:99px;overflow:hidden;margin:12px 0 20px}.progress{height:100%;background:linear-gradient(90deg,#315efb,#22a6a1);width:0%;transition:width .3s}
+.screen{display:none}.screen.active{display:block}.game-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px}.level-label{font-size:12px;font-weight:850;color:var(--blue);text-transform:uppercase;letter-spacing:1px}.scenario{padding:22px;margin:14px 0}.scenario h2{margin:0 0 8px;color:var(--navy);font-size:23px}.scenario p{margin:0;color:#53647a}.question{font-weight:800;font-size:17px;margin:22px 0 12px}.choices{display:grid;gap:10px}.choice{width:100%;text-align:left;background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:15px;display:flex;gap:12px;align-items:flex-start;color:var(--ink)}.choice:hover{border-color:#9db2ff;background:#f8faff}.choice .letter{width:28px;height:28px;display:grid;place-items:center;border-radius:9px;background:#edf2ff;color:var(--blue);font-weight:900;flex-shrink:0}.choice.selected{border-color:var(--blue);background:#f2f5ff}.choice:disabled{cursor:default;opacity:1}.feedback{display:none;padding:17px;border-radius:14px;margin-top:14px}.feedback.show{display:block}.feedback.good{background:#eaf7f1;border:1px solid #c9ead9}.feedback.ok{background:#fff6e8;border:1px solid #f3dfba}.feedback h3{margin:0 0 5px;font-size:16px}.feedback p{margin:0;font-size:14px}.action-row{display:flex;justify-content:space-between;gap:10px;margin-top:18px;flex-wrap:wrap}.pill{font-size:12px;font-weight:800;border-radius:99px;padding:6px 10px;background:#eef2f7;color:#4d5c70}.result{text-align:center;padding:28px}.result .big{font-size:54px}.result h2{font-size:30px;color:var(--navy);margin:5px}.result p{color:var(--muted);max-width:650px;margin:8px auto 20px}.result-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:20px 0}.result-grid .stat{background:#f8faff}.concept-list{text-align:left;max-width:680px;margin:20px auto;background:#f7f9fc;border-radius:16px;padding:18px}.concept-list li{margin:7px 0}.hidden{display:none!important}
+@media(max-width:760px){.shell{padding:15px}.stats{grid-template-columns:repeat(2,1fr)}.layout{grid-template-columns:1fr}.hero{padding:25px}.result-grid{grid-template-columns:1fr}.topbar{align-items:flex-start;flex-direction:column}}
+</style>
+</head>
+<body>
+<div class="shell">
+<header class="topbar"><div class="brand"><div class="logo">⚙</div><div>MANAGEMENT LAB <div style="font-size:11px;color:#718096;font-weight:700;letter-spacing:1px">LEARN BY DECIDING</div></div></div><span class="tag">POM • INTERACTIVE SIMULATION</span></header>
+
+<section id="home" class="screen active">
+  <div class="hero">
+    <div class="eyebrow">Your role: Factory Manager</div>
+    <h1>Factory Efficiency Challenge</h1>
+    <p>Can you improve a factory by applying Frederick Winslow Taylor’s Scientific Management Theory? Make decisions, learn from the outcomes, and build a more productive workplace—without forgetting the people behind the production.</p>
+    <button class="btn primary" onclick="startGame()">Start the challenge →</button>
+  </div>
+  <div class="stats">
+    <div class="stat"><small>Daily production</small><strong id="homeUnits">450 units</strong></div>
+    <div class="stat"><small>Material wastage</small><strong id="homeWaste">18%</strong></div>
+    <div class="stat"><small>Team size</small><strong>25 workers</strong></div>
+    <div class="stat"><small>Factory efficiency</small><strong id="homeEfficiency">52%</strong></div>
+  </div>
+  <div class="layout">
+    <div class="panel">
+      <h2>Your five management missions</h2><p class="sub">Complete each mission to unlock the final factory challenge.</p>
+      <div class="level-list" id="levelPreview"></div>
+    </div>
+    <aside class="panel">
+      <h2>What you’ll learn</h2><p class="sub">Taylor’s five principles, applied to realistic workplace decisions.</p>
+      <div class="principle"><b>Frederick Winslow Taylor</b><br>Often called the Father of Scientific Management, Taylor emphasised systematic methods, cooperation, higher output, and worker development.</div>
+      <div class="footer-note">How to play: Read each situation, choose the best management decision, and review the feedback. Your score reflects how well you apply the theory.</div>
+    </aside>
+  </div>
+</section>
+
+<section id="game" class="screen">
+  <div class="game-head"><div><div class="level-label" id="levelLabel">MISSION 1 OF 5</div><h2 id="gameTitle" style="margin:3px 0;color:var(--navy)">Science, not Rule of Thumb</h2></div><span class="pill" id="scorePill">Score: 0</span></div>
+  <div class="progress-wrap"><div class="progress" id="progress"></div></div>
+  <div class="scenario"><div class="eyebrow" style="color:#315efb">Factory situation</div><h2 id="scenarioTitle"></h2><p id="scenarioText"></p></div>
+  <div class="question" id="questionText"></div>
+  <div class="choices" id="choices"></div>
+  <div id="feedback" class="feedback"><h3 id="feedbackTitle"></h3><p id="feedbackText"></p></div>
+  <div class="action-row"><button class="btn quiet" onclick="goHome()">Exit to dashboard</button><button class="btn primary hidden" id="nextBtn" onclick="nextLevel()">Continue →</button></div>
+</section>
+
+<section id="final" class="screen">
+  <div class="panel result">
+    <div class="eyebrow" style="color:#315efb">Challenge completed</div><div class="big">🏭</div><h2>Factory Review</h2><p id="resultMessage"></p>
+    <div class="result-grid">
+      <div class="stat"><small>Your score</small><strong id="finalScore">0/60</strong></div>
+      <div class="stat"><small>Decisions made</small><strong>6</strong></div>
+      <div class="stat"><small>Manager rating</small><strong id="rating">—</strong></div>
+    </div>
+    <div class="concept-list"><b>Five principles you applied</b><ol>
+      <li><b>Science, not Rule of Thumb:</b> use systematic study to find the best way to perform a task.</li>
+      <li><b>Harmony, not Discord:</b> build mutual understanding between management and workers.</li>
+      <li><b>Cooperation, not Individualism:</b> encourage managers and workers to work together.</li>
+      <li><b>Maximum Output, not Restricted Output:</b> aim for higher productivity through better methods and fair conditions.</li>
+      <li><b>Development of Each Worker:</b> scientifically select, train, and develop workers for suitable roles.</li>
+    </ol><p style="font-size:13px;color:#66758a;margin-bottom:0">Related techniques include time study, motion study, standardisation, scientific selection and training, and differential piece-rate incentives. These techniques support the theory; they are not additional principles.</p></div>
+    <button class="btn primary" onclick="restartGame()">Play again ↻</button> <button class="btn secondary" onclick="goHome()">Dashboard</button>
+  </div>
+</section>
+</div>
+<script>
+const levels=[
+{title:"Science, not Rule of Thumb",short:"Find the best method",scenario:"Workers are packing products in different ways. Some methods are slow, and the factory has no standard process. Output varies from one shift to another.",question:"What should you do first?",choices:["Ask each worker to continue using whichever method they personally prefer.","Observe the task, measure the time and movements involved, and develop a tested standard method.","Increase the daily target immediately so everyone works faster."],correct:1,explain:"Correct! Taylor advocated replacing guesswork and personal habits with scientific study. Time study and motion study help identify an efficient method, which can then be standardised.",why:"A standard method improves consistency and makes it easier to train workers."},
+{title:"Harmony, not Discord",short:"Build mutual understanding",scenario:"Management introduces a new workflow, but workers feel their concerns were ignored. Tension is growing and cooperation is falling.",question:"How should you respond?",choices:["Tell workers that management decisions are final and discussion is unnecessary.","Listen to workers’ concerns, explain the purpose of the change, and work together on a fair implementation.","Cancel every improvement because change always creates conflict."],correct:1,explain:"Correct! Harmony, not Discord, means developing a positive relationship and mutual understanding between management and workers.",why:"Listening and communicating help reduce conflict and create trust during workplace changes."},
+{title:"Cooperation, not Individualism",short:"Work together",scenario:"The production and quality-control teams blame each other for delays. Each department focuses only on its own targets, so products get stuck between stages.",question:"Which action best reflects Taylor’s principle?",choices:["Set a shared production plan and encourage both teams to coordinate and solve problems together.","Reward only the fastest individual worker, regardless of the team’s result.","Keep the departments separate and let them solve the issue independently."],correct:0,explain:"Correct! Cooperation, not Individualism, calls for close collaboration between management and workers rather than isolated effort.",why:"Shared goals and coordination help work move smoothly across the factory."},
+{title:"Maximum Output, not Restricted Output",short:"Improve productivity responsibly",scenario:"The factory is producing below its capacity. A review shows that avoidable delays and poorly arranged workstations are slowing production.",question:"What is the most suitable improvement?",choices:["Pressure workers to skip breaks and ignore quality checks to increase output.","Keep the current process because higher output is never desirable.","Remove avoidable delays, improve the workflow, and set achievable output standards while protecting quality and worker welfare."],correct:2,explain:"Correct! Taylor’s principle encourages maximum output rather than deliberately restricted output. The aim is productive work through better methods—not unsafe pressure or careless shortcuts.",why:"A better workflow can increase output while maintaining product quality and fair working conditions."},
+{title:"Development of Each Worker",short:"Select, train and develop",scenario:"A new production line needs workers with different skills. Some employees have not received training, and people are assigned tasks without considering their abilities.",question:"What should the manager do?",choices:["Assign tasks randomly so every worker gets a chance to try everything.","Select workers suited to each task, provide proper training, and support them in developing their skills.","Expect workers to learn everything on their own without guidance."],correct:1,explain:"Correct! Taylor emphasised scientific selection and training, placing people in suitable roles and helping them reach their greatest efficiency and prosperity.",why:"Training and suitable job placement benefit both employees and the organisation."}
+];
+const finalChallenge={title:"The Complete Factory Challenge",scenario:"Your factory still faces a combination of inconsistent methods, team friction, and delays. The owner asks you to present one practical improvement plan that reflects Scientific Management as a whole.",question:"Which plan best combines Taylor’s five principles?",choices:["Study and standardise tasks; communicate with workers; coordinate teams; improve workflow and output responsibly; and select and train workers for suitable roles.","Focus only on increasing daily targets and let each worker decide how to achieve them.","Introduce new rules without consultation, reduce training time, and reward departments only for individual results."],correct:0,explain:"Excellent management! This plan combines systematic methods, harmony, cooperation, higher output, and worker development—the five principles of Taylor’s Scientific Management Theory.",why:"Scientific Management works as a coordinated approach: improve the task, the workplace relationship, teamwork, productivity, and worker capability."};
+let current=0,score=0,answered=false,answers=[];
+const names=["Science, not Rule of Thumb","Harmony, not Discord","Cooperation, not Individualism","Maximum Output, not Restricted Output","Development of Each Worker"];
+function show(id){document.querySelectorAll(".screen").forEach(s=>s.classList.remove("active"));document.getElementById(id).classList.add("active");window.scrollTo({top:0,behavior:"smooth"});}
+function renderPreview(){document.getElementById("levelPreview").innerHTML=levels.map((l,i)=>`<div class="level-card"><div class="level-num">${i+1}</div><div><strong>${l.title}</strong><small>${l.short}</small></div><span class="check">○</span></div>`).join("")+`<div class="level-card"><div class="level-num">★</div><div><strong>Final factory challenge</strong><small>Combine all five principles</small></div></div>`;}
+function startGame(){current=0;score=0;answers=[];loadLevel();show("game");}
+function loadLevel(){answered=false;let item=current<5?levels[current]:finalChallenge;document.getElementById("levelLabel").textContent=current<5?`MISSION ${current+1} OF 5`:"FINAL CHALLENGE";document.getElementById("gameTitle").textContent=item.title;document.getElementById("scenarioTitle").textContent=current<5?`Mission ${current+1}: ${item.short}`:"Put it all together";document.getElementById("scenarioText").textContent=item.scenario;document.getElementById("questionText").textContent=item.question;document.getElementById("scorePill").textContent=`Score: ${score}`;document.getElementById("progress").style.width=(current/6*100)+"%";document.getElementById("feedback").className="feedback";document.getElementById("nextBtn").classList.add("hidden");document.getElementById("nextBtn").textContent=current===5?"View results →":"Continue →";document.getElementById("choices").innerHTML=item.choices.map((c,i)=>`<button class="choice" onclick="choose(${i})"><span class="letter">${String.fromCharCode(65+i)}</span><span>${c}</span></button>`).join("");}
+function choose(index){if(answered)return;answered=true;let item=current<5?levels[current]:finalChallenge;let good=index===item.correct;if(good)score+=10;answers.push(good);document.querySelectorAll(".choice").forEach((b,i)=>{b.disabled=true;if(i===index)b.classList.add("selected");});let box=document.getElementById("feedback");box.className="feedback show "+(good?"good":"ok");document.getElementById("feedbackTitle").textContent=good?"Well done — +10 points":"Good attempt — let’s learn from it";document.getElementById("feedbackText").textContent=(good?item.explain:item.explain+" "+item.why);document.getElementById("scorePill").textContent=`Score: ${score}`;document.getElementById("nextBtn").classList.remove("hidden");}
+function nextLevel(){if(!answered)return;if(current<5){current++;loadLevel();}else{showResults();}}
+function showResults(){document.getElementById("progress").style.width="100%";document.getElementById("finalScore").textContent=score+"/60";let rating=score>=50?"Excellent":score>=30?"Good effort":"Keep learning";document.getElementById("rating").textContent=rating;document.getElementById("resultMessage").textContent=score>=50?"You made strong management decisions and applied the principles consistently.":score>=30?"You understand several key ideas. Review the feedback and try again to strengthen your decisions.":"Every manager learns through practice. Review the five principles and replay the challenge to improve your score.";show("final");}
+function restartGame(){startGame();}
+function goHome(){show("home");}
+renderPreview();
+</script>
+</body>
+</html>

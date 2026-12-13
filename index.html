@@ -1,310 +1,207 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#0b1220">
-<title>Factory Efficiency Challenge | Management Lab</title>
+<title>Factory Efficiency Challenge | 3D</title>
 <style>
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap');
-:root{
- --bg:#0a1020;--surface:#111b2d;--surface2:#17243a;--surface3:#1d2d46;
- --line:#293a55;--text:#edf3ff;--muted:#91a2bb;--blue:#5c8dff;--cyan:#48d6d0;
- --orange:#ff9b52;--green:#4ed39a;--red:#ff727c;--shadow:0 18px 50px #0005;
-}
-*{box-sizing:border-box}
-body{margin:0;background:radial-gradient(ellipse at 12% -10%,#203a65 0,transparent 34%),radial-gradient(ellipse at 100% 10%,#26314e 0,transparent 28%),var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;line-height:1.5;min-height:100vh}
-button{font:inherit;cursor:pointer}
-.app{max-width:1440px;margin:auto;padding:26px 34px 50px}
-header{display:flex;align-items:center;justify-content:space-between;gap:20px;margin-bottom:28px}
-.brand{display:flex;align-items:center;gap:13px}
-.brand-mark{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;background:linear-gradient(135deg,#5688ff,#2548a8);box-shadow:0 8px 24px #315efb55;font-size:23px}
-.brand-name{font:800 15px Manrope,sans-serif;letter-spacing:1.3px}
-.brand-sub{font-size:10px;color:var(--muted);letter-spacing:2px;text-transform:uppercase;margin-top:2px}
-.header-right{display:flex;align-items:center;gap:12px}
-.live{display:flex;align-items:center;gap:8px;color:#a9b8cc;font-size:12px;border:1px solid var(--line);border-radius:30px;padding:8px 12px;background:#111b2d99}
-.dot{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 12px var(--green)}
-.avatar{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:#263c61;color:#c9dcff;font-weight:800}
-.eyebrow{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--cyan);font-weight:800}
-h1,h2,h3,p{margin-top:0}
-h1,h2,h3{font-family:Manrope,sans-serif}
-h1{font-size:clamp(32px,4vw,53px);line-height:1.08;letter-spacing:-2px;margin:12px 0 14px}
-h2{font-size:21px;letter-spacing:-.5px;margin-bottom:5px}
-h3{font-size:15px;margin-bottom:6px}
-.muted{color:var(--muted)}
-.small{font-size:12px;color:var(--muted)}
-.hero{position:relative;overflow:hidden;border:1px solid #38517a;border-radius:24px;padding:38px;background:linear-gradient(115deg,#172b4b 0%,#172641 52%,#1b3153 100%);box-shadow:var(--shadow);display:grid;grid-template-columns:1.3fr .7fr;gap:20px;min-height:280px}
-.hero:after{content:"";position:absolute;width:360px;height:360px;border:1px solid #ffffff15;border-radius:50%;right:4%;top:-150px;box-shadow:0 0 0 38px #ffffff08,0 0 0 78px #ffffff05}
-.hero-copy{position:relative;z-index:1;max-width:700px}
-.hero p{color:#b9c8dd;max-width:650px;font-size:15px;line-height:1.75}
-.hero-art{position:relative;z-index:1;display:flex;align-items:center;justify-content:center;min-height:190px}
-.factory-graphic{width:min(100%,340px);height:190px;border:1px solid #ffffff20;border-radius:20px;background:linear-gradient(145deg,#ffffff0c,#ffffff03);position:relative;overflow:hidden}
-.factory-graphic:before{content:"";position:absolute;left:20px;right:20px;bottom:36px;height:4px;background:#6c89b5;border-radius:10px;box-shadow:0 13px 0 #334b70}
-.factory-graphic .chimney{position:absolute;bottom:40px;width:35px;background:#4d6b9c;border-radius:5px 5px 0 0}
-.chimney.one{height:82px;left:45px}
-.chimney.two{height:58px;left:92px}
-.factory-graphic .roof{position:absolute;bottom:40px;left:135px;width:150px;height:78px;background:#38547f;clip-path:polygon(0 28%,50% 0,100% 28%,100% 100%,0 100%)}
-.factory-graphic .window{position:absolute;bottom:58px;left:157px;width:20px;height:19px;background:#69d8d0;box-shadow:34px 0 #69d8d0,68px 0 #69d8d0;opacity:.85}
-.factory-graphic .smoke{position:absolute;left:48px;top:22px;width:17px;height:17px;border-radius:50%;background:#8aa4ca55;box-shadow:18px -12px 0 4px #8aa4ca33,38px -19px 0 2px #8aa4ca22}
-.btn{border:0;border-radius:11px;padding:12px 18px;font-weight:800;transition:.2s}
-.btn:hover{transform:translateY(-2px);filter:brightness(1.08)}
-.primary{background:linear-gradient(135deg,#5c8dff,#3868e8);color:white;box-shadow:0 8px 22px #315efb35}
-.secondary{background:#253752;color:#dce8fb;border:1px solid #3a506f}
-.outline{background:transparent;border:1px solid var(--line);color:#b9c8dd}
-.hero .btn{margin-top:10px}
-.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:18px 0}
-.metric,.panel{background:linear-gradient(145deg,#142137,#111b2d);border:1px solid var(--line);border-radius:17px;box-shadow:0 8px 24px #0002}
-.metric{padding:17px 19px;position:relative;overflow:hidden}
-.metric:after{content:"";position:absolute;width:80px;height:80px;border-radius:50%;right:-30px;top:-35px;background:#ffffff06}
-.metric-label{font-size:11px;color:var(--muted);font-weight:700}
-.metric-value{font:800 27px Manrope,sans-serif;margin:6px 0 2px}
-.metric-change{font-size:11px;color:var(--green)}
-.metric-icon{float:right;font-size:18px;opacity:.9}
-.content-grid{display:grid;grid-template-columns:1.35fr .8fr;gap:17px}
-.panel{padding:22px}
-.panel-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:17px}
-.panel-head p{margin:0}
-.mission-list{display:grid;gap:10px}
-.mission{display:flex;align-items:center;gap:13px;padding:13px 14px;border:1px solid #2b3c56;border-radius:13px;background:#111c2e}
-.mission-num{width:35px;height:35px;border-radius:10px;display:grid;place-items:center;background:#20365a;color:#8fb1ff;font-weight:900;flex-shrink:0}
-.mission strong{display:block;font-size:13px}
-.mission small{font-size:11px;color:var(--muted)}
-.mission-status{margin-left:auto;font-size:10px;color:#9eafc7;border:1px solid #344762;padding:5px 8px;border-radius:30px}
-.principle-card{background:#172943;border:1px solid #2d4568;border-radius:13px;padding:15px;margin-top:13px}
-.principle-card strong{color:#8fc5ff;font-size:13px}
-.principle-card p{font-size:12px;color:#b3c4db;margin:6px 0 0}
-.screen{display:none}
-.screen.active{display:block;animation:fade .35s ease}
-@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
-.game-top{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:18px}
-.game-title h2{font-size:24px;margin:4px 0}
-.chip{border:1px solid #344967;background:#17243a;border-radius:30px;padding:8px 12px;font-size:12px;color:#b8c9e2;font-weight:700}
-.game-layout{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(260px,.65fr);gap:17px}
-.scenario-panel{background:linear-gradient(135deg,#1b2e4b,#142239);border:1px solid #385273;border-radius:17px;padding:23px;margin-bottom:15px}
-.scenario-panel h3{font-size:20px;margin:8px 0}
-.scenario-panel p{color:#b9c8dd;font-size:14px;margin:0;line-height:1.75}
-.question{font:700 17px Manrope,sans-serif;margin:21px 0 12px}
-.choices{display:grid;gap:10px}
-.choice{width:100%;display:flex;align-items:flex-start;gap:12px;text-align:left;background:#121e31;color:var(--text);border:1px solid #30435f;border-radius:13px;padding:14px;transition:.18s}
-.choice:hover:not(:disabled){border-color:#6e99ff;background:#172944;transform:translateX(3px)}
-.choice:disabled{cursor:default;opacity:1}
-.choice.selected{border-color:var(--blue);background:#1b2c4b}
-.choice.correct{border-color:#3b9e78}
-.letter{width:27px;height:27px;border-radius:8px;display:grid;place-items:center;flex-shrink:0;background:#263b5e;color:#a9c5ff;font-weight:900;font-size:12px}
-.choice-text{font-size:13px;line-height:1.55}
-.feedback{display:none;padding:15px 17px;border-radius:13px;margin-top:13px}
-.feedback.show{display:block;animation:fade .25s}
-.feedback.good{background:#12382f;border:1px solid #286c55}
-.feedback.try{background:#3a2c1b;border:1px solid #73532a}
-.feedback strong{display:block;font-size:13px;margin-bottom:4px}
-.feedback p{font-size:12px;color:#c7d5e5;margin:0}
-.progress-track{height:7px;background:#26364e;border-radius:20px;overflow:hidden;margin:12px 0 20px}
-.progress-fill{height:100%;width:0;background:linear-gradient(90deg,var(--blue),var(--cyan));transition:width .4s}
-.side-stat{padding:15px;background:#121f33;border:1px solid #2b3e59;border-radius:13px;margin-bottom:11px}
-.side-stat .label{font-size:11px;color:var(--muted)}
-.side-stat strong{font:800 22px Manrope,sans-serif;display:block;margin-top:4px}
-.bar{height:6px;background:#2b3b54;border-radius:20px;margin-top:9px;overflow:hidden}
-.bar span{display:block;height:100%;width:50%;background:linear-gradient(90deg,#4e82ff,#49d6cf);transition:width .4s}
-.side-note{font-size:12px;color:#9fb0c8;line-height:1.65;padding:13px;border-left:2px solid var(--cyan);background:#14253a;border-radius:0 10px 10px 0}
-.actions{display:flex;justify-content:space-between;gap:10px;margin-top:17px;flex-wrap:wrap}
-.result-wrap{text-align:center;padding:30px 22px}
-.result-icon{font-size:48px;margin:12px}
-.result-score{font:800 58px Manrope,sans-serif;letter-spacing:-3px}
-.result-sub{max-width:650px;margin:8px auto 20px;color:var(--muted)}
-.result-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:22px 0}
-.result-card{padding:16px;border:1px solid var(--line);border-radius:13px;background:#15233a}
-.result-card span{display:block;font-size:11px;color:var(--muted)}
-.result-card strong{font:800 22px Manrope,sans-serif;display:block;margin-top:4px}
-.report{max-width:760px;margin:22px auto;text-align:left;padding:20px;background:#121f33;border:1px solid #2c405c;border-radius:15px}
-.report li{font-size:13px;color:#bdcbe0;margin:8px 0}
-.report h3{color:#8fc5ff}
-.toast{position:fixed;bottom:22px;right:22px;padding:12px 16px;background:#1b3150;border:1px solid #49658d;border-radius:12px;color:#eaf2ff;box-shadow:var(--shadow);display:none;z-index:10;font-size:13px}
-@media(max-width:900px){
- .hero{grid-template-columns:1fr}
- .hero-art{display:none}
- .content-grid,.game-layout{grid-template-columns:1fr}
- .metrics{grid-template-columns:repeat(2,1fr)}
-}
-@media(max-width:560px){
- .app{padding:17px 14px 35px}
- header{align-items:flex-start}
- .live{display:none}
- .hero{padding:25px 21px}
- .metrics{gap:9px}
- .metric{padding:13px}
- .metric-value{font-size:22px}
- .panel{padding:17px}
- .result-grid{grid-template-columns:1fr}
- .game-top{align-items:flex-start;flex-direction:column}
-}
+:root{--bg:#09111e;--panel:#111d2d;--line:#26384e;--text:#edf4ff;--muted:#9db0c7;--blue:#38a3ff;--green:#40d49b;--gold:#ffc45c}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,system-ui,Arial,sans-serif}
+header{height:68px;padding:0 22px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);background:#0d1828}
+.brand{font-weight:850;letter-spacing:.08em}.brand small{display:block;color:var(--muted);font-size:10px;letter-spacing:.16em;margin-top:3px}
+.stats{display:flex;gap:10px}.stat{background:#17263a;border:1px solid var(--line);padding:8px 12px;border-radius:10px;font-size:13px}
+main{max-width:1450px;margin:auto;padding:16px;display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:16px}
+.game-column{min-width:0}.viewport{position:relative;height:min(68vh,650px);min-height:420px;background:#17293a;border:1px solid var(--line);border-radius:16px;overflow:hidden}
+#game{width:100%;height:100%;display:block}.hud{position:absolute;top:14px;left:14px;right:14px;display:flex;justify-content:space-between;pointer-events:none;gap:8px}.hud span{background:#071321d9;border:1px solid #42566b;padding:8px 11px;border-radius:9px;font-size:12px;font-weight:750}
+.prompt{position:absolute;bottom:16px;left:50%;transform:translateX(-50%);background:#071321eF;border:1px solid #536b80;padding:10px 15px;border-radius:10px;font-size:13px;white-space:nowrap;max-width:90%;text-align:center}
+.controls{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:12px;flex-wrap:wrap}.hint{color:var(--muted);font-size:12px}
+button{font:inherit;color:var(--text);background:#192b40;border:1px solid #38516d;border-radius:9px;padding:10px 13px;cursor:pointer;font-weight:700}
+button:hover{border-color:var(--blue);background:#203b58}button.primary{background:#1479ca;border-color:#2998ed}button:disabled{opacity:.45;cursor:not-allowed}
+.sidebar{display:flex;flex-direction:column;gap:12px}.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:15px}.panel h2{font-size:14px;margin:0 0 12px;letter-spacing:.04em}.mission{display:flex;gap:10px;padding:11px 8px;border:1px solid transparent;border-radius:9px;margin:5px 0}.mission.active{background:#173451;border-color:#287fc0}.mission.done{opacity:.62}.dot{width:11px;height:11px;border-radius:50%;background:#71849a;margin-top:4px;flex-shrink:0}.active .dot{background:var(--blue);box-shadow:0 0 12px #38a3ff}.done .dot{background:var(--green)}.mission b{font-size:12px;display:block}.mission small{display:block;color:var(--muted);font-size:11px;line-height:1.4;margin-top:4px}
+#brief{font-size:13px;line-height:1.55;color:#d7e4f3}#feedback{font-size:12px;color:var(--gold);line-height:1.5;margin:10px 0 0}.actions{display:flex;flex-direction:column;gap:8px}.actions button{text-align:left;font-size:12px}.tag{font-size:10px;color:var(--green);letter-spacing:.12em;font-weight:800}
+.mobile-pad{display:none;grid-template-columns:repeat(3,44px);gap:5px}.mobile-pad button{padding:8px}
+footer{text-align:center;color:#72869e;font-size:11px;padding:8px 15px 20px}
+@media(max-width:900px){main{grid-template-columns:1fr}.sidebar{display:grid;grid-template-columns:1fr 1fr}.sidebar .missions-panel{grid-column:1/-1}.viewport{height:55vh}}
+@media(max-width:560px){header{padding:0 12px}.stats{gap:4px}.stat{padding:7px;font-size:11px}main{padding:9px}.sidebar{display:flex}.viewport{min-height:380px;height:54vh}.mobile-pad{display:grid}.hint.desktop{display:none}.prompt{font-size:11px}}
 </style>
 </head>
 <body>
-<div class="app">
 <header>
- <div class="brand"><div class="brand-mark">⚙</div><div><div class="brand-name">MANAGEMENT LAB</div><div class="brand-sub">Learn by deciding</div></div></div>
- <div class="header-right"><div class="live"><span class="dot"></span> SIMULATION ENVIRONMENT</div><div class="avatar">FM</div></div>
+  <div class="brand">NEXUS INDUSTRIES<small>FACTORY OPERATIONS SIMULATOR · 3D EDITION</small></div>
+  <div class="stats"><div class="stat">⭐ <b id="score">0</b> XP</div><div class="stat">📦 <b id="units">0</b> units</div></div>
 </header>
-
-<section id="home" class="screen active">
- <div class="hero">
-  <div class="hero-copy">
-   <div class="eyebrow">Operations excellence • Simulation 01</div>
-   <h1>Factory Efficiency<br>Challenge</h1>
-   <p>Step into the role of Factory Manager. Diagnose operational problems, make people-centred decisions and improve performance using Frederick Winslow Taylor’s Scientific Management Theory.</p>
-   <button class="btn primary" onclick="startGame()">Launch simulation&nbsp; →</button>
-   <span class="small" style="display:block;margin-top:12px">6 decision rounds&nbsp; • &nbsp;Approx. 5–8 minutes</span>
+<main>
+ <section class="game-column">
+  <div class="viewport">
+   <canvas id="game"></canvas>
+   <div class="hud"><span>🏭 FACTORY FLOOR</span><span id="clock">SHIFT 00:00</span><span id="mission-count">MISSION 1 / 5</span></div>
+   <div class="prompt" id="prompt">Loading 3D factory…</div>
   </div>
-  <div class="hero-art"><div class="factory-graphic"><div class="smoke"></div><div class="chimney one"></div><div class="chimney two"></div><div class="roof"></div><div class="window"></div></div></div>
- </div>
- <div class="metrics">
-  <div class="metric"><span class="metric-icon">▦</span><div class="metric-label">DAILY PRODUCTION</div><div class="metric-value" id="homeUnits">450</div><div class="metric-change">units / day</div></div>
-  <div class="metric"><span class="metric-icon">◈</span><div class="metric-label">MATERIAL WASTAGE</div><div class="metric-value" id="homeWaste">18%</div><div class="small">Current baseline</div></div>
-  <div class="metric"><span class="metric-icon">♙</span><div class="metric-label">WORKFORCE</div><div class="metric-value">25</div><div class="small">Factory employees</div></div>
-  <div class="metric"><span class="metric-icon">⌁</span><div class="metric-label">FACTORY EFFICIENCY</div><div class="metric-value" id="homeEfficiency">52%</div><div class="small">Initial performance</div></div>
- </div>
- <div class="content-grid">
-  <div class="panel">
-   <div class="panel-head"><div><h2>Management missions</h2><p class="small">Six stages. One factory to transform.</p></div><span class="chip">0 / 6 COMPLETE</span></div>
-   <div class="mission-list" id="missionList"></div>
-  </div>
-  <aside class="panel">
-   <div class="eyebrow">The management framework</div><h2 style="margin-top:8px">Taylor’s Scientific Management</h2>
-   <p class="small">A systematic approach to improving productivity through the study of work, cooperation and employee development.</p>
-   <div class="principle-card"><strong>Frederick Winslow Taylor</strong><p>Known as the Father of Scientific Management. His approach emphasised systematic methods, cooperation, higher output and worker development.</p></div>
-   <div class="principle-card"><strong>Your objective</strong><p>Improve factory performance while maintaining quality, communication and employee welfare. Every decision has consequences.</p></div>
-  </aside>
- </div>
-</section>
-
-<section id="game" class="screen">
- <div class="game-top"><div class="game-title"><div class="eyebrow" id="roundLabel">MISSION 01 / 05</div><h2 id="gameTitle">Scientific methods</h2><div class="small" id="gameSubtitle">Operations decision</div></div><div class="chip" id="scorePill">MANAGER SCORE&nbsp; 0</div></div>
- <div class="progress-track"><div class="progress-fill" id="progress"></div></div>
- <div class="game-layout">
-  <main>
-   <div class="scenario-panel"><div class="eyebrow">Situation briefing</div><h3 id="scenarioTitle"></h3><p id="scenarioText"></p></div>
-   <div class="question" id="questionText"></div>
-   <div class="choices" id="choices"></div>
-   <div class="feedback" id="feedback"><strong id="feedbackTitle"></strong><p id="feedbackText"></p></div>
-   <div class="actions"><button class="btn outline" onclick="goHome()">← Exit simulation</button><button class="btn primary" id="nextBtn" onclick="nextLevel()" style="display:none">Next decision&nbsp; →</button></div>
-  </main>
-  <aside>
-   <div class="panel">
-    <div class="eyebrow">Live factory indicators</div><h2 style="margin:7px 0 16px">Operations monitor</h2>
-    <div class="side-stat"><div class="label">Production output</div><strong id="kpiOutput">450 units</strong><div class="bar"><span id="barOutput" style="width:45%"></span></div></div>
-    <div class="side-stat"><div class="label">Factory efficiency</div><strong id="kpiEfficiency">52%</strong><div class="bar"><span id="barEfficiency" style="width:52%"></span></div></div>
-    <div class="side-stat"><div class="label">Material wastage</div><strong id="kpiWaste">18%</strong><div class="bar"><span id="barWaste" style="width:18%;background:linear-gradient(90deg,#ffb35b,#ff727c)"></span></div></div>
-    <div class="side-stat"><div class="label">Team coordination</div><strong id="kpiTeam">58%</strong><div class="bar"><span id="barTeam" style="width:58%"></span></div></div>
-    <div class="side-note" id="managerTip">Manager insight: Use evidence before introducing a process change. Good management improves both work methods and the working environment.</div>
+  <div class="controls">
+   <div class="hint desktop">W A S D / Arrow keys: move · Mouse: rotate camera · E: interact · Shift: run</div>
+   <div class="mobile-pad">
+    <span></span><button data-move="forward">▲</button><span></span>
+    <button data-move="left">◀</button><button data-move="back">▼</button><button data-move="right">▶</button>
    </div>
-  </aside>
- </div>
-</section>
-
-<section id="final" class="screen">
- <div class="panel result-wrap">
-  <div class="eyebrow">Simulation complete • Factory review</div><div class="result-icon">🏭</div>
-  <h1 style="font-size:36px;margin:4px">Your management report</h1>
-  <div class="result-score" id="finalScore">0 / 60</div>
-  <div class="result-sub" id="resultMessage"></div>
-  <div class="result-grid">
-   <div class="result-card"><span>MANAGER RATING</span><strong id="rating">—</strong></div>
-   <div class="result-card"><span>FACTORY EFFICIENCY</span><strong id="finalEfficiency">52%</strong></div>
-   <div class="result-card"><span>DAILY OUTPUT</span><strong id="finalOutput">450</strong></div>
+   <div style="display:flex;gap:8px"><button id="interact" class="primary">Interact · E</button><button id="restart">Restart</button></div>
   </div>
-  <div class="report">
-   <h3>What your decisions demonstrated</h3>
-   <ol>
-    <li><b>Science, not Rule of Thumb:</b> use systematic study to find the best way to perform a task.</li>
-    <li><b>Harmony, not Discord:</b> build mutual understanding between management and workers.</li>
-    <li><b>Cooperation, not Individualism:</b> encourage managers and workers to work together.</li>
-    <li><b>Maximum Output, not Restricted Output:</b> improve productivity through better methods and responsible working conditions.</li>
-    <li><b>Development of Each Worker:</b> scientifically select, train and develop employees for suitable roles.</li>
-   </ol>
-   <p class="small">Related techniques include time study, motion study, standardisation, scientific selection and training, and differential piece-rate incentives. These techniques support the theory; they are not additional principles.</p>
-  </div>
-  <div class="actions" style="justify-content:center"><button class="btn primary" onclick="restartGame()">Replay simulation ↻</button><button class="btn secondary" onclick="goHome()">Return to dashboard</button></div>
+ </section>
+ <aside class="sidebar">
+  <section class="panel missions-panel"><h2>YOUR MANAGEMENT MISSIONS</h2><div id="missions"></div></section>
+  <section class="panel"><div class="tag">MISSION BRIEFING</div><h2 id="mission-title" style="margin-top:8px">Welcome, Manager</h2><div id="brief">Explore the factory and visit the highlighted station to begin your first mission.</div><p id="feedback">Move close to the glowing station and press E.</p></section>
+  <section class="panel"><h2>HOW TO PLAY</h2><div style="font-size:12px;line-height:1.8;color:var(--muted)">• Walk around the factory floor.<br>• Approach the highlighted station.<br>• Press <b>E</b> or Interact.<br>• Make a management decision.<br>• Complete all five Taylor missions.</div></section>
+ </aside>
+</main>
+<footer>Factory Efficiency Challenge · Built with Three.js · F.W. Taylor's Five Principles of Scientific Management</footer>
+<div id="modal" style="display:none;position:fixed;inset:0;background:#020812c9;z-index:5;align-items:center;justify-content:center;padding:18px">
+ <div class="panel" style="width:min(520px,100%);box-shadow:0 20px 80px #0009">
+  <div class="tag">MANAGEMENT DECISION</div><h2 id="question" style="font-size:17px;line-height:1.4;margin-top:9px"></h2>
+  <div class="actions" id="choices"></div>
+  <button id="close-modal" style="margin-top:12px;width:100%">Back to factory</button>
  </div>
-</section>
 </div>
-<div class="toast" id="toast"></div>
-<script>
-const missions=[
- {title:"Science, not Rule of Thumb",short:"Find the best method",scenario:"Workers are packing products in different ways. Some methods are slow, and the factory has no standard process. Output varies from one shift to another.",question:"What should you do first?",tip:"Measure the task before changing it. Evidence-based methods are the starting point of Scientific Management.",choices:[
-  {text:"Let every worker continue using whichever method they personally prefer.",score:0,impact:[0,0,0,0],feedback:"Without studying the task, inconsistent methods are likely to continue. A manager needs evidence before deciding what the best process is."},
-  {text:"Observe the task, measure time and movements, then develop and test a standard method.",score:10,impact:[65,10,-5,3],feedback:"Correct. Taylor advocated replacing guesswork with scientific study. Time and motion study can identify an efficient method that can then be standardised."},
-  {text:"Increase the daily target immediately so everyone works faster.",score:2,impact:[10,-2,3,-3],feedback:"Raising targets without understanding the process may increase pressure without solving the underlying inefficiency."}
- ]},
- {title:"Harmony, not Discord",short:"Build mutual understanding",scenario:"Management introduces a new workflow, but workers feel their concerns were ignored. Tension is growing and cooperation is falling.",question:"How should you respond?",tip:"A process change is more sustainable when people understand its purpose and can raise concerns.",choices:[
-  {text:"Tell workers that management decisions are final and discussion is unnecessary.",score:0,impact:[0,0,2,-15],feedback:"A one-way approach can deepen mistrust. Harmony requires mutual understanding rather than simply issuing instructions."},
-  {text:"Listen to workers, explain the purpose of the change and work together on a fair implementation.",score:10,impact:[20,5,-2,18],feedback:"Correct. Harmony, not Discord, means developing a positive relationship and mutual understanding between management and workers."},
-  {text:"Cancel every improvement because change always creates conflict.",score:2,impact:[-5,0,0,4],feedback:"Avoiding every change does not address the factory's needs. A better response is to communicate and implement improvements collaboratively."}
- ]},
- {title:"Cooperation, not Individualism",short:"Coordinate the teams",scenario:"The production and quality-control teams blame each other for delays. Each department focuses only on its own targets, so products get stuck between stages.",question:"Which action best reflects Taylor’s principle?",tip:"Shared goals help departments coordinate instead of optimising only their own results.",choices:[
-  {text:"Set a shared production plan and encourage both teams to coordinate and solve problems together.",score:10,impact:[35,5,-2,15],feedback:"Correct. Cooperation, not Individualism, calls for close collaboration between management and workers rather than isolated effort."},
-  {text:"Reward only the fastest individual worker, regardless of the team's result.",score:1,impact:[5,0,1,-10],feedback:"Individual rewards alone may encourage competition rather than cooperation between teams."},
-  {text:"Keep the departments separate and let them solve the issue independently.",score:0,impact:[-5,0,2,-8],feedback:"The delay occurs between departments, so solving it requires coordination across the workflow."}
- ]},
- {title:"Maximum Output, not Restricted Output",short:"Improve productivity responsibly",scenario:"The factory is producing below its capacity. A review shows that avoidable delays and poorly arranged workstations are slowing production.",question:"What is the most suitable improvement?",tip:"The objective is to remove inefficiency—not to sacrifice safety, quality or worker welfare.",choices:[
-  {text:"Pressure workers to skip breaks and ignore quality checks to increase output.",score:0,impact:[25,-12,7,-18],feedback:"This may appear to increase short-term output, but it risks quality and worker welfare. Responsible productivity depends on better methods."},
-  {text:"Keep the current process because higher output is never desirable.",score:1,impact:[-5,0,0,0],feedback:"The principle encourages higher productive output. The factory should improve inefficient processes rather than accept avoidable delays."},
-  {text:"Remove avoidable delays, improve workflow and set achievable output standards while protecting quality and welfare.",score:10,impact:[55,8,-6,5],feedback:"Correct. Taylor encouraged maximum output rather than restricted output. The aim is better productivity through improved methods—not unsafe pressure."}
- ]},
- {title:"Development of Each Worker",short:"Select, train and develop",scenario:"A new production line needs workers with different skills. Some employees have not received training, and people are assigned tasks without considering their abilities.",question:"What should the manager do?",tip:"Scientific selection and training match people to suitable work and help them develop their capabilities.",choices:[
-  {text:"Assign tasks randomly so every worker gets a chance to try everything.",score:0,impact:[-5,0,0,-2],feedback:"Random assignment does not ensure that workers have the skills or training needed for their roles."},
-  {text:"Select workers suited to each task, provide proper training and support skill development.",score:10,impact:[30,5,-3,12],feedback:"Correct. Taylor emphasised scientific selection and training, placing people in suitable roles and helping them reach their potential."},
-  {text:"Expect workers to learn everything on their own without guidance.",score:1,impact:[0,-2,1,-7],feedback:"Without structured training, workers may struggle to develop consistent and effective methods."}
- ]},
- {title:"The Complete Factory Challenge",short:"Bring the principles together",scenario:"Your factory still faces a combination of inconsistent methods, team friction and delays. The owner asks you to present one practical improvement plan that reflects Scientific Management as a whole.",question:"Which plan best combines Taylor’s five principles?",tip:"A strong manager improves the task, the working relationship, teamwork, productivity and employee capability together.",choices:[
-  {text:"Study and standardise tasks; communicate with workers; coordinate teams; improve workflow responsibly; and select and train workers for suitable roles.",score:10,impact:[45,10,-5,12],feedback:"Excellent management. This plan combines systematic methods, harmony, cooperation, higher output and worker development."},
-  {text:"Focus only on increasing daily targets and let each worker decide how to achieve them.",score:1,impact:[5,-2,3,-5],feedback:"This focuses narrowly on targets and leaves the causes of inconsistent methods and poor coordination unresolved."},
-  {text:"Introduce new rules without consultation, reduce training time and reward departments only for individual results.",score:0,impact:[-5,-3,4,-15],feedback:"This approach conflicts with cooperation, harmony and worker development—the principles needed for sustainable improvement."}
- ]}
+<script type="module">
+import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
+
+const canvas=document.querySelector('#game');
+const scene=new THREE.Scene();
+scene.background=new THREE.Color(0x9bb8c5);
+scene.fog=new THREE.Fog(0x9bb8c5,24,65);
+const camera=new THREE.PerspectiveCamera(60,1,.1,100);
+const renderer=new THREE.WebGLRenderer({canvas,antialias:true});
+renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+renderer.shadowMap.enabled=true;
+renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+renderer.outputColorSpace=THREE.SRGBColorSpace;
+scene.add(new THREE.HemisphereLight(0xdceeff,0x53616a,2));
+const sun=new THREE.DirectionalLight(0xffedcf,2.3);sun.position.set(-12,22,10);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);scene.add(sun);
+const mat=(color,roughness=.8,metalness=0)=>new THREE.MeshStandardMaterial({color,roughness,metalness});
+const floorMat=mat(0x59666b),wallMat=mat(0x536a77),steel=mat(0x657985,.45,.45),dark=mat(0x243744),yellow=mat(0xf3b83f),blue=mat(0x2678b9),green=mat(0x35a77b),white=mat(0xd9e4e7);
+function box(parent,x,y,z,sx,sy,sz,material){const o=new THREE.Mesh(new THREE.BoxGeometry(sx,sy,sz),material);o.position.set(x,y,z);o.castShadow=true;o.receiveShadow=true;parent.add(o);return o}
+function cylinder(parent,x,y,z,r,h,material){const o=new THREE.Mesh(new THREE.CylinderGeometry(r,r,h,20),material);o.position.set(x,y,z);o.castShadow=true;parent.add(o);return o}
+box(scene,0,-.3,0,42,.5,34,floorMat);
+for(let x=-20;x<=20;x+=2)box(scene,x,-.035,0,.025,.02,34,mat(0x859397));
+for(let z=-16;z<=16;z+=2)box(scene,0,-.034,z,42,.02,.025,mat(0x859397));
+box(scene,0,5,-17,42,10,.7,wallMat);box(scene,-21,5,0,.7,10,34,wallMat);box(scene,21,5,0,.7,10,34,wallMat);
+for(let x=-18;x<=18;x+=6){box(scene,x,9,-.2,.22,.22,32,dark);box(scene,x,9,0,.16,2,.16,steel)}
+for(let x=-17;x<=17;x+=5){box(scene,x,6.3,-16.58,3,2.2,.08,mat(0x91c5d2,.3));box(scene,x,6.3,-16.48,.12,2.3,.12,dark)}
+for(let x=-14;x<=14;x+=7){box(scene,x,8,0,3,.12,.6,mat(0xfff0bf));const l=new THREE.PointLight(0xffe5ae,32,13);l.position.set(x,7.6,0);scene.add(l)}
+function shelf(x,z){for(const y of [1.1,2.4,3.7]){box(scene,x,y,z,4,.12,1.2,dark);for(let dx of [-1.8,1.8])box(scene,x+dx,2.1,z,.12,4.2,.12,steel)}for(let i=0;i<3;i++)box(scene,x-1.1+i*1.1,1.65,z,.8,.9,.85,yellow)}
+shelf(-16,-10);shelf(16,-10);
+box(scene,0,.65,1,17,.45,2,dark);for(let x=-8;x<=8;x+=.8)cylinder(scene,x,.65,1,.09,1.85,steel).rotation.z=Math.PI/2;
+for(let x=-6;x<=6;x+=3)box(scene,x,1.15,1,.75,.7,.75,yellow);
+function machine(x,z,labelColor=0x2c8dba){
+ const g=new THREE.Group();g.position.set(x,0,z);scene.add(g);
+ box(g,0,1.25,0,2.5,2.5,2,steel);box(g,0,2.1,1.04,1.3,.75,.08,mat(labelColor,.35));
+ cylinder(g,0,.25,0,.7,.35,dark);box(g,0,2.8,0,2.8,.18,2.3,yellow);
+ for(let dx of [-.8,.8])cylinder(g,dx,.28,.85,.12,.5,green);
+ return g;
+}
+machine(-9,-5);machine(9,-5,0x4a9b79);machine(0,7,0xb77d39);
+for(let x of [-7,-3,3,7])for(let z of [.3,1.7])box(scene,x,.1,z,.14,1,.14,steel);
+for(let i=0;i<5;i++){box(scene,-13+i*1.25,.35,7,.9,.7,.9,yellow);box(scene,-13+i*1.25,.76,7,.94,.08,.94,mat(0x795b38))}
+function makeWorker(x,z,shirt=0xe1a12f){
+ const g=new THREE.Group();g.position.set(x,0,z);scene.add(g);
+ cylinder(g,0,1.55,0,.24,.45,mat(0xb98260));cylinder(g,0,1.88,0,.28,.12,yellow);
+ box(g,0,1.02,0,.62,.78,.38,mat(shirt));box(g,-.17,.35,0,.19,.65,.22,dark);box(g,.17,.35,0,.19,.65,.22,dark);
+ box(g,-.42,1.05,0,.18,.65,.18,mat(0xb98260));box(g,.42,1.05,0,.18,.65,.18,mat(0xb98260));
+ return g;
+}
+const workers=[makeWorker(-12,-1),makeWorker(12,-1,0x348e78),makeWorker(3,10,0x537ec0)];
+const player=new THREE.Group();scene.add(player);
+const skin=mat(0xb98260),pants=mat(0x26394b);
+cylinder(player,0,1.65,0,.25,.45,skin);cylinder(player,0,1.98,0,.29,.13,yellow);
+box(player,0,1.05,0,.66,.85,.4,blue);box(player,0,1.15,.215,.13,.65,.025,yellow);
+box(player,-.19,.37,0,.2,.72,.25,pants);box(player,.19,.37,0,.2,.72,.25,pants);
+box(player,-.43,1.05,0,.18,.7,.18,skin);box(player,.43,1.05,0,.18,.7,.18,skin);
+player.position.set(0,0,12);
+const stationData=[
+ {id:'science',name:'ASSEMBLY MACHINE',x:-9,z:-5,color:0x35a3ff},
+ {id:'harmony',name:'TEAM MEETING',x:-12,z:-1,color:0x40d49b},
+ {id:'cooperation',name:'PRODUCTION LINE',x:0,z:2,color:0x35a3ff},
+ {id:'development',name:'TRAINING CENTRE',x:3,z:10,color:0xf3b83f},
+ {id:'output',name:'DISPATCH & OUTPUT',x:9,z:-5,color:0x40d49b}
 ];
-let current=0,score=0,answered=false,stats={output:450,efficiency:52,waste:18,team:58},history=[];
+const markerMeshes=[];
+for(const s of stationData){
+ const ring=new THREE.Mesh(new THREE.TorusGeometry(1.15,.075,8,40),new THREE.MeshBasicMaterial({color:s.color}));
+ ring.rotation.x=Math.PI/2;ring.position.set(s.x,.09,s.z);scene.add(ring);markerMeshes.push(ring);
+ const beacon=new THREE.Mesh(new THREE.CylinderGeometry(.08,.08,2.3,12),new THREE.MeshBasicMaterial({color:s.color,transparent:true,opacity:.35}));
+ beacon.position.set(s.x,1.3,s.z);scene.add(beacon);
+}
+const missions=[
+ {title:'Science, not Rule of Thumb',station:'science',brief:'The assembly machine is taking too long. Inspect the process and choose a measured improvement.',q:'The machine takes 20 seconds per unit. What should you do first?',choices:[['Observe and measure the production cycle before changing it.',1,'Correct. Scientific observation and measurement replace guesswork.'],['Ask every worker to invent their own method.',0,'Different unmeasured methods can create inconsistency.'],['Increase machine speed immediately without checking quality.',0,'Speed without analysis may increase defects.']]},
+ {title:'Harmony, not Discord',station:'harmony',brief:'Two workers disagree about task allocation. Visit the team meeting point and resolve the issue.',q:'Two workers are blaming each other for delays. What is the best action?',choices:[['Bring them together, clarify responsibilities and agree on a shared process.',1,'Correct. Harmony creates better cooperation between management and workers.'],['Ignore the disagreement.',0,'Ignoring conflict allows delays to continue.'],['Punish both workers without understanding the problem.',0,'Fair management requires understanding the situation.']]},
+ {title:'Cooperation, not Individualism',station:'cooperation',brief:'The production line needs coordination. Visit the conveyor and organise the team.',q:'How should the production team complete the order?',choices:[['Set shared targets and coordinate each worker’s task.',1,'Correct. Cooperation aligns individual efforts with the factory goal.'],['Make every worker compete independently.',0,'Uncoordinated competition can disrupt the production line.'],['Allow everyone to choose unrelated tasks.',0,'The production process needs coordination.']]},
+ {title:'Development of Each Worker',station:'development',brief:'A worker needs help operating a machine. Visit the training centre and choose a solution.',q:'A new employee is struggling with machine operation. What should management do?',choices:[['Provide suitable training and match the worker to an appropriate role.',1,'Correct. Selecting and developing workers improves performance.'],['Give them the hardest task immediately.',0,'Training should build capability progressively.'],['Replace them without evaluating their potential.',0,'Worker development is an important management responsibility.']]},
+ {title:'Maximum Output, not Restricted Output',station:'output',brief:'The factory is behind its target. Visit dispatch and improve the overall production flow.',q:'How can the factory increase output sustainably?',choices:[['Remove bottlenecks, coordinate resources and monitor quality.',1,'Correct. Improve the whole system to achieve higher output.'],['Reduce production deliberately.',0,'This contradicts the principle of maximum output.'],['Increase production without checking safety or quality.',0,'Higher output must not compromise quality or safe operations.']]}
+];
+let current=0,score=0,units=0,completed=new Set(),seconds=0,keys={},yaw=0,mouseDown=false,lastX=0,near=null,modalOpen=false;
 const $=id=>document.getElementById(id);
-function clamp(v,min,max){return Math.max(min,Math.min(max,v))}
-function show(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));$(id).classList.add('active');window.scrollTo({top:0,behavior:'smooth'})}
-function renderMissions(){ $('missionList').innerHTML=missions.map((m,i)=>`<div class="mission"><div class="mission-num">${String(i+1).padStart(2,'0')}</div><div><strong>${m.title}</strong><small>${m.short}</small></div><span class="mission-status">${i===5?'FINAL':'LOCKED'}</span></div>`).join('') }
-function updateKPIs(){
- $('kpiOutput').textContent=stats.output+' units';$('kpiEfficiency').textContent=stats.efficiency+'%';$('kpiWaste').textContent=stats.waste+'%';$('kpiTeam').textContent=stats.team+'%';
- $('barOutput').style.width=clamp(stats.output/850*100,0,100)+'%';$('barEfficiency').style.width=stats.efficiency+'%';$('barWaste').style.width=stats.waste+'%';$('barTeam').style.width=stats.team+'%';
+function renderMissions(){
+ $('missions').innerHTML=missions.map((m,i)=>`<div class="mission ${completed.has(i)?'done':i===current?'active':''}"><span class="dot"></span><div><b>${i+1}. ${m.title}</b><small>${completed.has(i)?'Completed ✓':m.brief}</small></div></div>`).join('');
+ $('mission-count').textContent=`MISSION ${Math.min(current+1,5)} / 5`;
+ $('mission-title').textContent=current<5?missions[current].title:'All missions completed!';
+ $('brief').textContent=current<5?missions[current].brief:'You completed all five Taylor missions. The factory is operating with improved management practices.';
 }
-function startGame(){current=0;score=0;history=[];stats={output:450,efficiency:52,waste:18,team:58};loadMission();show('game')}
-function loadMission(){
- answered=false;const m=missions[current];
- $('roundLabel').textContent=current===5?'FINAL FACTORY CHALLENGE':`MISSION ${String(current+1).padStart(2,'0')} / 05`;
- $('gameTitle').textContent=m.title;$('gameSubtitle').textContent=m.short;
- $('scenarioTitle').textContent=m.short;$('scenarioText').textContent=m.scenario;$('questionText').textContent=m.question;
- $('scorePill').textContent=`MANAGER SCORE  ${score} / 60`;$('progress').style.width=(current/6*100)+'%';
- $('feedback').className='feedback';$('nextBtn').style.display='none';$('nextBtn').textContent=current===5?'View management report →':'Next decision →';
- $('choices').innerHTML=m.choices.map((c,i)=>`<button class="choice" onclick="choose(${i})"><span class="letter">${String.fromCharCode(65+i)}</span><span class="choice-text">${c.text}</span></button>`).join('');
- $('managerTip').textContent='Manager insight: '+m.tip;updateKPIs();
+function findNear(){
+ let best=null,dist=Infinity;
+ for(let i=0;i<stationData.length;i++){const s=stationData[i],d=Math.hypot(player.position.x-s.x,player.position.z-s.z);if(d<dist){dist=d;best=s}}
+ return dist<3.8?best:null;
 }
-function choose(index){
- if(answered)return;answered=true;const m=missions[current],choice=m.choices[index];score+=choice.score;history.push({mission:m.title,choice:choice.text,score:choice.score});
- stats.output=clamp(stats.output+choice.impact[0],250,850);
- stats.efficiency=clamp(stats.efficiency+choice.impact[1],20,100);
- stats.waste=clamp(stats.waste+choice.impact[2],3,45);
- stats.team=clamp(stats.team+choice.impact[3],20,100);
- document.querySelectorAll('.choice').forEach((b,i)=>{b.disabled=true;if(i===index)b.classList.add('selected');if(i===m.choices.findIndex(x=>x.score===10))b.classList.add('correct')});
- $('feedback').className='feedback show '+(choice.score===10?'good':'try');
- $('feedbackTitle').textContent=choice.score===10?'Strong management decision  •  +10 points':`Decision recorded  •  +${choice.score} points`;
- $('feedbackText').textContent=choice.feedback;$('scorePill').textContent=`MANAGER SCORE  ${score} / 60`;
- $('progress').style.width=((current+1)/6*100)+'%';$('nextBtn').style.display='inline-block';updateKPIs();
+function interact(){
+ if(modalOpen)return;
+ near=findNear();
+ if(!near){$('feedback').textContent='Move closer to the highlighted station first.';return}
+ if(current>=5){$('feedback').textContent='All missions are complete. Restart to play again.';return}
+ if(near.id!==missions[current].station){$('feedback').textContent='This is not your current mission. Follow the highlighted marker.';return}
+ openMission();
 }
-function nextLevel(){if(!answered)return;if(current<5){current++;loadMission()}else{showResults()}}
-function showResults(){
- $('finalScore').textContent=score+' / 60';
- $('rating').textContent=score>=50?'Excellent':score>=35?'Effective':'Developing';
- $('finalEfficiency').textContent=stats.efficiency+'%';$('finalOutput').textContent=stats.output+' units';
- $('resultMessage').textContent=score>=50?'You demonstrated strong judgement across the six management decisions and applied Taylor’s principles consistently.':score>=35?'You made several effective decisions. Review the learning points and consider how each principle connects to the others.':'Every management decision is a learning opportunity. Review the feedback and replay the simulation to strengthen your application of Scientific Management.';
- show('final');
+function openMission(){
+ modalOpen=true;const m=missions[current];$('question').textContent=m.q;$('choices').innerHTML='';
+ m.choices.forEach((c,i)=>{const b=document.createElement('button');b.textContent='ABC'[i]+'. '+c[0];b.addEventListener('click',()=>answer(i));$('choices').appendChild(b)});
+ $('modal').style.display='flex';
 }
-function restartGame(){startGame()}
-function goHome(){show('home')}
-renderMissions();
+function answer(n){
+ const m=missions[current],c=m.choices[n];$('modal').style.display='none';modalOpen=false;
+ if(c[1]){score+=100;units+=20;completed.add(current);current++;$('score').textContent=score;$('units').textContent=units;$('feedback').textContent=c[2];}
+ else $('feedback').textContent='Not quite. '+c[2]+' Try the mission again.';
+ renderMissions();
+}
+$('close-modal').onclick=()=>{$('modal').style.display='none';modalOpen=false};
+$('interact').onclick=interact;$('restart').onclick=()=>{current=0;score=0;units=0;seconds=0;completed.clear();player.position.set(0,0,12);$('score').textContent='0';$('units').textContent='0';$('feedback').textContent='New shift started. Find the glowing station.';renderMissions()};
+window.addEventListener('keydown',e=>{const k=e.key.toLowerCase();if(['w','a','s','d','arrowup','arrowdown','arrowleft','arrowright',' '].includes(k))e.preventDefault();keys[k]=true;if(k==='e')interact();if(k==='escape'&&modalOpen){$('modal').style.display='none';modalOpen=false}});
+window.addEventListener('keyup',e=>keys[e.key.toLowerCase()]=false);
+document.querySelectorAll('[data-move]').forEach(b=>{const map={forward:'w',back:'s',left:'a',right:'d'},k=map[b.dataset.move];b.addEventListener('pointerdown',e=>{e.preventDefault();keys[k]=true});['pointerup','pointerleave','pointercancel'].forEach(ev=>b.addEventListener(ev,()=>keys[k]=false))});
+canvas.addEventListener('pointerdown',e=>{mouseDown=true;lastX=e.clientX;canvas.setPointerCapture(e.pointerId)});
+canvas.addEventListener('pointermove',e=>{if(mouseDown){yaw-=(e.clientX-lastX)*.006;lastX=e.clientX}});
+canvas.addEventListener('pointerup',()=>mouseDown=false);canvas.addEventListener('pointercancel',()=>mouseDown=false);
+function resize(){const r=canvas.getBoundingClientRect();camera.aspect=r.width/r.height;camera.updateProjectionMatrix();renderer.setSize(r.width,r.height,false)}
+new ResizeObserver(resize).observe(canvas);resize();
+const clock=new THREE.Clock();
+function animate(){
+ requestAnimationFrame(animate);const dt=Math.min(clock.getDelta(),.04);
+ if(!modalOpen){
+  let forward=(keys.w||keys.arrowup?1:0)-(keys.s||keys.arrowdown?1:0);
+  let side=(keys.d||keys.arrowright?1:0)-(keys.a||keys.arrowleft?1:0);
+  if(forward||side){
+   const speed=(keys.shift?7.5:4.5)*dt,dir=new THREE.Vector3(side,0,-forward).normalize();
+   dir.applyAxisAngle(new THREE.Vector3(0,1,0),yaw);
+   player.position.x=THREE.MathUtils.clamp(player.position.x+dir.x*speed,-18.5,18.5);
+   player.position.z=THREE.MathUtils.clamp(player.position.z+dir.z*speed,-14.5,14.5);
+   player.rotation.y=Math.atan2(dir.x,dir.z);
+  }
+ }
+ near=findNear();
+ stationData.forEach((s,i)=>{const active=current<5&&s.id===missions[current].station;markerMeshes[i].material.color.setHex(active?0x48e0a2:0x688399);markerMeshes[i].rotation.z+=dt*.5;markerMeshes[i].scale.setScalar(active?1+.08*Math.sin(performance.now()*.004):1)});
+ const offset=new THREE.Vector3(Math.sin(yaw)*8,5.3,Math.cos(yaw)*8);
+ const target=player.position.clone().add(new THREE.Vector3(0,1,0));
+ camera.position.lerp(target.clone().add(offset),.09);camera.lookAt(target);
+ $('prompt').textContent=current>=5?'🏆 All missions complete!':near&&near.id===missions[current].station?'Press E / Interact: '+near.name:'Explore the factory · Find the glowing green marker';
+ seconds+=dt;$('clock').textContent='SHIFT '+String(Math.floor(seconds/60)).padStart(2,'0')+':'+String(Math.floor(seconds%60)).padStart(2,'0');
+ renderer.render(scene,camera);
+}
+renderMissions();animate();
 </script>
 </body>
 </html>

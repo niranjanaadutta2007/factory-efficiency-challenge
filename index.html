@@ -1,153 +1,970 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>FACTORY ZERO | Crisis Protocol</title>
+<title>FACTORY ZERO | The Cinematic Crisis</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=Inter:wght@400;500;600;700;800&display=swap');
-:root{--bg:#080e16;--panel:rgba(10,19,30,.92);--line:rgba(150,183,211,.22);--text:#edf5fc;--muted:#93a8ba;--cyan:#62d5ff;--red:#ff535e;--amber:#ffbd55;--green:#62e0a1}
-*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:var(--bg);color:var(--text);font-family:Inter,Arial,sans-serif}#world{position:fixed;inset:0;width:100%;height:100%;display:block}
-#vignette{position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse at center,transparent 45%,rgba(1,5,10,.6) 100%);z-index:2}
-header{position:fixed;z-index:4;top:0;left:0;right:0;padding:18px 24px;display:flex;align-items:center;justify-content:space-between;background:linear-gradient(180deg,rgba(4,9,15,.88),transparent)}
-.logo{font:900 25px 'Barlow Condensed',sans-serif;letter-spacing:.12em}.logo span{color:var(--cyan)}.sublogo{font-size:9px;letter-spacing:.27em;color:#a7bdce;margin-top:2px}
-.topright{display:flex;gap:9px;align-items:center}.chip{background:rgba(7,16,25,.78);border:1px solid var(--line);padding:9px 12px;border-radius:5px;font-size:11px;letter-spacing:.08em}.chip b{font-size:13px;margin-left:6px}
-#crisis{position:fixed;z-index:4;top:86px;left:24px;width:min(390px,calc(100vw - 48px));border-left:3px solid var(--red);background:linear-gradient(100deg,rgba(39,11,17,.92),rgba(10,17,26,.88));padding:13px 16px;box-shadow:0 12px 35px #0005}
-.eyebrow{font-size:9px;font-weight:800;letter-spacing:.2em;color:var(--red)}#crisis h1{font:800 26px 'Barlow Condensed',sans-serif;letter-spacing:.04em;margin:4px 0 3px}#crisis p{font-size:11px;color:#d2dce5;line-height:1.55;margin:0}
-#hudright{position:fixed;z-index:4;right:24px;top:92px;width:230px;background:var(--panel);border:1px solid var(--line);padding:14px;border-radius:6px;backdrop-filter:blur(12px)}
-.paneltitle{font:700 13px 'Barlow Condensed',sans-serif;letter-spacing:.13em;color:#dceaf5;margin-bottom:12px}
-.metric{margin:10px 0}.metricline{display:flex;justify-content:space-between;font-size:10px;color:#c3d3df;margin-bottom:5px}.track{height:5px;background:#293744;border-radius:10px;overflow:hidden}.fill{height:100%;width:50%;transition:width .5s;background:var(--cyan)}.fill.red{background:var(--red)}.fill.amber{background:var(--amber)}.fill.green{background:var(--green)}
-#missionbox{position:fixed;z-index:4;left:24px;bottom:24px;width:min(390px,calc(100vw - 48px));background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:15px 16px;backdrop-filter:blur(12px)}
-#missionbox .eyebrow{color:var(--cyan)}#missionname{font:700 21px 'Barlow Condensed',sans-serif;margin:5px 0 5px}#missiondesc{font-size:11px;color:#b7c7d4;line-height:1.55;min-height:34px}
-#objective{margin-top:12px;padding-top:10px;border-top:1px solid var(--line);font-size:10px;color:var(--amber);letter-spacing:.05em}
-#missionlist{display:flex;gap:5px;margin-top:12px}.step{flex:1;height:4px;background:#314151}.step.done{background:var(--green)}.step.active{background:var(--cyan)}
-#interacthint{position:fixed;z-index:4;left:50%;bottom:28px;transform:translateX(-50%);background:rgba(4,11,18,.9);border:1px solid rgba(120,190,220,.45);padding:11px 17px;border-radius:5px;font-size:11px;letter-spacing:.06em;opacity:0;transition:opacity .2s;white-space:nowrap}
-#centeralert{position:fixed;z-index:4;top:43%;left:50%;transform:translate(-50%,-50%);text-align:center;pointer-events:none;text-shadow:0 2px 14px #000}
-#centeralert strong{font:800 34px 'Barlow Condensed',sans-serif;letter-spacing:.12em;display:block}
-#centeralert span{font-size:10px;letter-spacing:.25em;color:var(--amber)}
-#toast{position:fixed;z-index:8;top:22%;left:50%;transform:translate(-50%,-10px);opacity:0;background:#07131e;border:1px solid var(--cyan);padding:12px 18px;font-size:12px;transition:.25s;pointer-events:none;max-width:90%;text-align:center}
+
+:root {
+  --cyan:#6bdcff;
+  --blue:#1b82b5;
+  --red:#ff5360;
+  --gold:#ffc56b;
+  --green:#63e5a5;
+  --panel:rgba(5,13,22,.88);
+  --line:rgba(150,205,230,.25);
+}
+*{box-sizing:border-box}
+html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#07111b;color:#eef7ff;font-family:Inter,Arial,sans-serif}
+canvas{position:fixed;inset:0;width:100%;height:100%;display:block}
+button{font:600 12px Inter;cursor:pointer;color:white;background:#132b3d;border:1px solid #45657a;padding:11px 14px;border-radius:4px}
+button:hover{border-color:var(--cyan);background:#1b3d53}
+#vignette{position:fixed;inset:0;pointer-events:none;z-index:2;background:radial-gradient(ellipse,transparent 40%,rgba(0,0,0,.55) 100%)}
+#topbar{position:fixed;z-index:5;top:0;left:0;right:0;padding:17px 24px;display:flex;justify-content:space-between;align-items:center;background:linear-gradient(#030910dd,transparent)}
+.logo{font:900 25px 'Barlow Condensed';letter-spacing:.13em}
+.logo span{color:var(--cyan)}
+.tagline{font-size:8px;letter-spacing:.3em;color:#9cb6c9;margin-top:2px}
+.topright{display:flex;gap:8px}
+.chip{background:#07131fce;border:1px solid var(--line);border-radius:4px;padding:9px 12px;font-size:10px;letter-spacing:.08em}
+.chip b{font-size:13px;margin-left:5px}
+#crisis{position:fixed;z-index:5;left:22px;top:82px;width:min(360px,calc(100vw - 44px));padding:13px 16px;background:linear-gradient(100deg,#36151be8,#07131fe8);border-left:3px solid var(--red)}
+.eyebrow{font-size:9px;font-weight:800;letter-spacing:.2em;color:var(--red)}
+#crisis h2{font:800 24px 'Barlow Condensed';margin:5px 0}
+#crisis p{font-size:10px;line-height:1.6;color:#d4e0e9;margin:0}
+#dashboard{position:fixed;z-index:5;right:22px;top:86px;width:220px;padding:14px;background:var(--panel);border:1px solid var(--line);backdrop-filter:blur(12px);border-radius:5px}
+.panel-title{font:700 14px 'Barlow Condensed';letter-spacing:.15em;margin-bottom:12px}
+.metric{margin:10px 0}
+.metric-line{display:flex;justify-content:space-between;font-size:9px;color:#c2d4e0;margin-bottom:5px}
+.track{height:5px;background:#263b4b;border-radius:8px;overflow:hidden}
+.fill{height:100%;width:30%;background:var(--cyan);transition:width .5s}
+#mission{position:fixed;z-index:5;left:22px;bottom:20px;width:min(380px,calc(100vw - 44px));padding:14px 16px;background:var(--panel);border:1px solid var(--line);backdrop-filter:blur(12px);border-radius:5px}
+#mission .eyebrow{color:var(--cyan)}
+#mission h3{font:700 22px 'Barlow Condensed';margin:5px 0}
+#mission p{font-size:10px;line-height:1.6;color:#b9cad7;margin:0}
+#objective{font-size:10px;color:var(--gold);border-top:1px solid var(--line);margin-top:10px;padding-top:9px;line-height:1.5}
+#steps{display:flex;gap:5px;margin-top:10px}
+.step{height:4px;flex:1;background:#334657}
+.step.done{background:var(--green)}
+.step.active{background:var(--cyan)}
+#hint{position:fixed;z-index:6;bottom:28px;left:50%;transform:translateX(-50%);background:#07131feF;border:1px solid #5bc8ed;padding:12px 18px;border-radius:4px;font-size:11px;letter-spacing:.06em;opacity:0;transition:.2s;white-space:nowrap}
+#toast{position:fixed;z-index:15;top:22%;left:50%;transform:translate(-50%,-10px);opacity:0;background:#07131f;border:1px solid var(--cyan);padding:13px 18px;font-size:11px;transition:.25s;text-align:center;max-width:90%}
 #toast.show{opacity:1;transform:translate(-50%,0)}
-#modal{position:fixed;z-index:10;inset:0;background:rgba(1,5,10,.78);display:none;align-items:center;justify-content:center;padding:18px;backdrop-filter:blur(8px)}
-.dialog{width:min(570px,100%);background:linear-gradient(145deg,#142536,#09121d);border:1px solid rgba(115,184,219,.4);box-shadow:0 30px 100px #000b;padding:24px;border-radius:8px}
-.dialog .eyebrow{color:var(--cyan)}.dialog h2{font:800 29px 'Barlow Condensed',sans-serif;margin:7px 0}.dialog p{font-size:12px;color:#b9cad7;line-height:1.65}
-.choice{width:100%;text-align:left;margin-top:8px;padding:13px 14px;background:#102235;border:1px solid #30485b;color:#eaf5fc;border-radius:4px;font:600 12px Inter;cursor:pointer;transition:.15s}.choice:hover{background:#17364e;border-color:var(--cyan);transform:translateX(3px)}
-button{font:600 11px Inter;cursor:pointer;color:var(--text);background:#152a3c;border:1px solid #496176;padding:10px 13px;border-radius:4px}button:hover{border-color:var(--cyan)}
-#startscreen{position:fixed;z-index:20;inset:0;background:linear-gradient(110deg,rgba(3,9,15,.96),rgba(5,17,28,.72)),radial-gradient(circle at 75% 50%,#24516a,transparent 48%);display:flex;align-items:center;padding:8vw}
-.startcontent{max-width:620px}.starttag{font-size:10px;color:var(--cyan);letter-spacing:.3em;font-weight:800}.startcontent h1{font:900 clamp(55px,9vw,105px)/.83 'Barlow Condensed',sans-serif;letter-spacing:-.02em;margin:18px 0}.startcontent h1 span{color:var(--cyan)}.startcontent p{max-width:500px;color:#c1d0dc;font-size:13px;line-height:1.8}.startmeta{display:flex;gap:18px;margin:24px 0;color:#91a9bb;font-size:10px;letter-spacing:.12em;flex-wrap:wrap}.launch{background:var(--cyan);color:#04111b;border:0;font-weight:900;letter-spacing:.13em;padding:15px 25px;border-radius:3px}.launch:hover{background:white}
-#complete{display:none;position:fixed;z-index:12;inset:0;background:#040b12ed;align-items:center;justify-content:center;text-align:center;padding:20px}.completecard{max-width:600px}.completecard h1{font:900 60px 'Barlow Condensed',sans-serif;margin:8px}.completecard p{font-size:13px;color:#b8cbd8;line-height:1.7}
-#crosshair{position:fixed;z-index:3;left:50%;top:50%;width:5px;height:5px;border:1px solid #d8f4ff;border-radius:50%;transform:translate(-50%,-50%);opacity:.55;pointer-events:none}
-#controls{position:fixed;z-index:4;right:24px;bottom:24px;color:#a9bdcc;font-size:9px;line-height:1.8;text-align:right;letter-spacing:.05em}
-#mobile{display:none;position:fixed;z-index:5;right:18px;bottom:100px;grid-template-columns:repeat(3,42px);gap:5px}#mobile button{background:#081827bb;padding:10px 0;touch-action:none}
-@media(max-width:760px){header{padding:12px}.logo{font-size:19px}.chip{padding:7px;font-size:9px}.topright .chip:nth-child(2){display:none}#crisis{top:66px;left:12px;width:calc(100vw - 24px);padding:9px 11px}#crisis h1{font-size:20px}#hudright{right:12px;top:160px;width:150px;padding:9px}#missionbox{left:12px;bottom:12px;width:min(330px,calc(100vw - 24px));padding:11px}#controls{display:none}#mobile{display:grid}#interacthint{bottom:18px}#missiondesc{font-size:10px}#missionname{font-size:18px}}
+#center{position:fixed;z-index:4;left:50%;top:46%;transform:translate(-50%,-50%);text-align:center;pointer-events:none;text-shadow:0 3px 20px black}
+#center strong{font:800 32px 'Barlow Condensed';letter-spacing:.14em}
+#center small{display:block;font-size:9px;letter-spacing:.25em;color:var(--gold);margin-top:5px}
+#crosshair{position:fixed;z-index:4;left:50%;top:50%;width:5px;height:5px;border:1px solid white;border-radius:50%;transform:translate(-50%,-50%);opacity:.55;pointer-events:none}
+#controls{position:fixed;z-index:5;right:22px;bottom:20px;text-align:right;font-size:9px;line-height:1.9;color:#b1c5d5;letter-spacing:.06em}
+#start{position:fixed;z-index:20;inset:0;display:flex;align-items:center;padding:8vw;background:linear-gradient(90deg,rgba(2,8,15,.96),rgba(2,8,15,.68) 55%,rgba(2,8,15,.15)),radial-gradient(circle at 75% 50%,#27536a,transparent 50%)}
+.startcontent{max-width:650px}
+.starttag{font-size:10px;letter-spacing:.3em;color:var(--cyan);font-weight:800}
+.startcontent h1{font:900 clamp(60px,10vw,112px)/.82 'Barlow Condensed';margin:22px 0;letter-spacing:-.03em}
+.startcontent h1 span{color:var(--cyan)}
+.startcontent p{font-size:13px;line-height:1.8;color:#c4d2df;max-width:520px}
+.startmeta{display:flex;gap:17px;flex-wrap:wrap;margin:25px 0;color:#9cb4c5;font-size:9px;letter-spacing:.13em}
+.launch{background:var(--cyan);color:#06121c;border:0;padding:15px 25px;font-weight:900;letter-spacing:.14em}
+.launch:hover{background:white}
+#intro{display:none;position:fixed;z-index:19;inset:0;background:#02070bdc;align-items:center;justify-content:center;text-align:center}
+.introbox{max-width:650px;padding:25px}
+.introbox .eyebrow{color:var(--cyan)}
+.introbox h1{font:900 clamp(38px,7vw,75px) 'Barlow Condensed';margin:15px 0}
+.introbox p{font-size:13px;color:#c1d0dc;line-height:1.8}
+#dialog{display:none;position:fixed;z-index:18;inset:0;background:#02070bd9;align-items:center;justify-content:center;padding:18px;backdrop-filter:blur(8px)}
+.dialogbox{width:min(590px,100%);background:linear-gradient(145deg,#172d40,#07121e);border:1px solid #47728a;padding:23px;border-radius:7px;box-shadow:0 25px 90px #000}
+.dialogbox .eyebrow{color:var(--cyan)}
+.dialogbox h2{font:800 30px 'Barlow Condensed';margin:7px 0}
+.dialogbox p{font-size:12px;line-height:1.7;color:#c4d3df}
+.choice{display:block;width:100%;text-align:left;margin:8px 0;padding:13px;background:#10283b;border:1px solid #35546b;line-height:1.5}
+.choice:hover{border-color:var(--cyan);background:#183b53}
+#report{display:none;position:fixed;z-index:22;inset:0;background:#030a12f2;align-items:center;justify-content:center;text-align:center;padding:20px}
+.reportbox{max-width:600px}
+.reportbox h1{font:900 65px 'Barlow Condensed';margin:8px}
+.reportbox p{font-size:13px;line-height:1.8;color:#bfd0dc}
+#map{display:none;position:fixed;z-index:12;inset:12%;background:#07131fee;border:1px solid var(--cyan);padding:20px;border-radius:8px}
+#map h2{font:800 24px 'Barlow Condensed'}
+.maprow{padding:9px;border-bottom:1px solid #ffffff20;font-size:11px}
+#mobile{display:none;position:fixed;z-index:6;right:15px;bottom:100px;grid-template-columns:repeat(3,42px);gap:5px}
+#mobile button{padding:10px 0;touch-action:none;background:#091b2acc}
+@media(max-width:760px){
+ #topbar{padding:10px}.logo{font-size:19px}.chip{padding:7px;font-size:9px}
+ #crisis{top:65px;left:10px;width:calc(100vw - 20px);padding:9px}
+ #crisis h2{font-size:19px}
+ #dashboard{top:153px;right:10px;width:145px;padding:9px}
+ #mission{left:10px;bottom:10px;width:min(310px,calc(100vw - 20px));padding:10px}
+ #mission h3{font-size:18px}
+ #mission p{font-size:9px}
+ #controls{display:none}
+ #mobile{display:grid}
+ #hint{bottom:15px;font-size:9px}
+}
 </style>
 </head>
 <body>
-<canvas id="world"></canvas><div id="vignette"></div>
-<header><div><div class="logo">FACTORY <span>ZERO</span></div><div class="sublogo">CRISIS PROTOCOL // SCIENTIFIC MANAGEMENT SIMULATOR</div></div><div class="topright"><div class="chip">SHIFT <b id="timer">08:00</b></div><div class="chip">ORDERS <b id="orders">240</b></div><div class="chip">RATING <b id="rating">D</b></div></div></header>
-<section id="crisis"><div class="eyebrow">● LIVE OPERATIONAL ALERT</div><h1>FACTORY-WIDE CRISIS</h1><p>Production has stalled. Orders are overdue, teams are in conflict and quality failures are rising. Stabilise the factory before the shift deadline.</p></section>
-<aside id="hudright"><div class="paneltitle">FACTORY VITALS</div>
-<div class="metric"><div class="metricline"><span>PRODUCTION FLOW</span><b id="flowval">24%</b></div><div class="track"><div class="fill red" id="flowbar" style="width:24%"></div></div></div>
-<div class="metric"><div class="metricline"><span>WORKER MORALE</span><b id="moraleval">31%</b></div><div class="track"><div class="fill amber" id="moralebar" style="width:31%"></div></div></div>
-<div class="metric"><div class="metricline"><span>QUALITY CONTROL</span><b id="qualityval">42%</b></div><div class="track"><div class="fill red" id="qualitybar" style="width:42%"></div></div></div>
-<div class="metric"><div class="metricline"><span>TEAM COORDINATION</span><b id="teamval">28%</b></div><div class="track"><div class="fill red" id="teambar" style="width:28%"></div></div></div>
-<div class="metric"><div class="metricline"><span>SHIFT TARGET</span><b id="targetval">0 / 240</b></div><div class="track"><div class="fill" id="targetbar" style="width:0%"></div></div></div>
+
+<canvas id="game"></canvas>
+<div id="vignette"></div>
+
+<header id="topbar">
+ <div>
+  <div class="logo">FACTORY <span>ZERO</span></div>
+  <div class="tagline">THE CINEMATIC CRISIS // MANAGEMENT SIMULATOR</div>
+ </div>
+ <div class="topright">
+  <div class="chip">SHIFT <b id="timer">12:00</b></div>
+  <div class="chip">ORDERS <b id="orders">240</b></div>
+  <div class="chip">RATING <b id="rating">D</b></div>
+ </div>
+</header>
+
+<section id="crisis">
+ <div class="eyebrow">● EMERGENCY OPERATIONS ALERT</div>
+ <h2>FACTORY-WIDE CRISIS</h2>
+ <p>The main production line has stopped. Workers are frustrated, defective products are increasing and a major delivery is overdue. You have been appointed as the new factory manager.</p>
+</section>
+
+<aside id="dashboard">
+ <div class="panel-title">LIVE FACTORY DASHBOARD</div>
+ <div class="metric"><div class="metric-line"><span>PRODUCTION</span><b id="flowval">24%</b></div><div class="track"><div class="fill" id="flowbar"></div></div></div>
+ <div class="metric"><div class="metric-line"><span>WORKER MORALE</span><b id="moraleval">31%</b></div><div class="track"><div class="fill" id="moralebar"></div></div></div>
+ <div class="metric"><div class="metric-line"><span>PRODUCT QUALITY</span><b id="qualityval">42%</b></div><div class="track"><div class="fill" id="qualitybar"></div></div></div>
+ <div class="metric"><div class="metric-line"><span>TEAM COORDINATION</span><b id="teamval">28%</b></div><div class="track"><div class="fill" id="teambar"></div></div></div>
+ <div class="metric"><div class="metric-line"><span>DELIVERY PROGRESS</span><b id="targetval">0%</b></div><div class="track"><div class="fill" id="targetbar"></div></div></div>
 </aside>
-<section id="missionbox"><div class="eyebrow">OPERATIONS // ACTIVE OBJECTIVE</div><div id="missionname">Crisis assessment</div><div id="missiondesc">Walk through the factory and inspect the highlighted department.</div><div id="objective">OBJECTIVE: Reach the highlighted station.</div><div id="missionlist"><i class="step active"></i><i class="step"></i><i class="step"></i><i class="step"></i><i class="step"></i></div></section>
-<div id="interacthint">[ E ] INTERACT WITH DEPARTMENT</div><div id="centeralert"><strong id="alerttitle">SYSTEM FAILURE</strong><span id="alertsub">OPERATIONAL STABILITY CRITICAL</span></div><div id="crosshair"></div><div id="toast"></div>
-<div id="controls">W A S D / ARROWS — MOVE<br>MOUSE DRAG — CAMERA<br>SHIFT — RUN<br>E — INTERACT</div>
-<div id="mobile"><span></span><button data-key="w">▲</button><span></span><button data-key="a">◀</button><button data-key="s">▼</button><button data-key="d">▶</button></div>
-<div id="startscreen"><div class="startcontent"><div class="starttag">MANAGEMENT SIMULATION // EMERGENCY SHIFT</div><h1>FACTORY<br><span>ZERO.</span></h1><p>You have just been appointed factory manager. The plant is facing a serious operational crisis: delayed orders, low worker morale, inconsistent quality and disconnected departments. Walk through the factory, investigate each problem and apply the five principles of F.W. Taylor's Scientific Management to restore operations.</p><div class="startmeta"><span>THIRD-PERSON GAMEPLAY</span><span>5 MANAGEMENT MISSIONS</span><span>3D FACTORY FLOOR</span></div><button class="launch" id="begin">▶ &nbsp; START SHIFT</button></div></div>
-<div id="modal"><div class="dialog"><div class="eyebrow">MANAGERIAL DECISION // FIELD INTERVENTION</div><h2 id="dialogtitle">DEPARTMENT</h2><p id="dialogtext"></p><div id="options"></div><button id="back" style="margin-top:13px">CLOSE</button></div></div>
-<div id="complete"><div class="completecard"><div class="eyebrow">FACTORY ZERO // SHIFT REPORT</div><h1>CRISIS <span style="color:var(--green)">CONTAINED.</span></h1><p id="report"></p><button onclick="location.reload()" class="launch">RESTART SHIFT</button></div></div>
+
+<section id="mission">
+ <div class="eyebrow">MANAGER'S FIELD OBJECTIVE</div>
+ <h3 id="missionname">THE FIRST DAY</h3>
+ <p id="missiondesc">Explore the factory. Find the highlighted department and investigate the problem.</p>
+ <div id="objective">OBJECTIVE: Reach the highlighted station and press E.</div>
+ <div id="steps">
+  <i class="step active"></i><i class="step"></i><i class="step"></i><i class="step"></i><i class="step"></i>
+ </div>
+</section>
+
+<div id="hint">[ E ] INTERACT</div>
+<div id="center"><strong id="centerTitle">SYSTEM FAILURE</strong><small id="centerSub">OPERATIONAL STABILITY CRITICAL</small></div>
+<div id="crosshair"></div>
+<div id="toast"></div>
+
+<div id="controls">
+ W A S D / ARROWS — MOVE<br>
+ MOUSE DRAG — ROTATE CAMERA<br>
+ SHIFT — RUN<br>
+ E — INTERACT<br>
+ M — FACTORY MAP<br>
+ ESC — CLOSE PANEL
+</div>
+
+<div id="mobile">
+ <span></span><button data-key="w">▲</button><span></span>
+ <button data-key="a">◀</button><button data-key="s">▼</button><button data-key="d">▶</button>
+</div>
+
+<section id="start">
+ <div class="startcontent">
+  <div class="starttag">A THIRD-PERSON MANAGEMENT EXPERIENCE</div>
+  <h1>FACTORY<br><span>ZERO.</span></h1>
+  <p>
+   A major manufacturing company is on the edge of losing its biggest contract.
+   You are the newly appointed factory manager. Walk through the facility,
+   investigate operational failures, speak to employees and rebuild the factory
+   using the five principles of F.W. Taylor's Scientific Management.
+  </p>
+  <div class="startmeta">
+   <span>3D FACTORY ENVIRONMENT</span>
+   <span>FEMALE & MALE CHARACTERS</span>
+   <span>5 MANAGEMENT MISSIONS</span>
+  </div>
+  <button class="launch" id="startGame">▶ &nbsp; ENTER THE FACTORY</button>
+ </div>
+</section>
+
+<section id="intro">
+ <div class="introbox">
+  <div class="eyebrow">FACTORY ZERO // MANAGEMENT BRIEFING</div>
+  <h1>YOUR SHIFT<br>STARTS NOW.</h1>
+  <p>
+   Your first responsibility is to understand the factory before changing it.
+   Speak to employees, inspect equipment and identify the causes of poor
+   performance. Every management decision will affect the factory.
+  </p>
+  <button class="launch" id="continueGame">BEGIN OPERATIONS</button>
+ </div>
+</section>
+
+<section id="dialog">
+ <div class="dialogbox">
+  <div class="eyebrow">FIELD INTERVENTION // MANAGEMENT DECISION</div>
+  <h2 id="dialogtitle">DEPARTMENT</h2>
+  <p id="dialogtext"></p>
+  <div id="choices"></div>
+  <button id="closeDialog">CLOSE</button>
+ </div>
+</section>
+
+<section id="map">
+ <h2>FACTORY OPERATIONS MAP</h2>
+ <p style="font-size:11px;color:#a9bfce">Your current management assignments:</p>
+ <div id="maprows"></div>
+ <button id="closeMap" style="margin-top:15px">CLOSE MAP</button>
+</section>
+
+<section id="report">
+ <div class="reportbox">
+  <div class="eyebrow">FACTORY ZERO // FINAL SHIFT REPORT</div>
+  <h1>CRISIS <span style="color:var(--green)">CONTAINED.</span></h1>
+  <p id="reportText"></p>
+  <button class="launch" onclick="location.reload()">RESTART EXPERIENCE</button>
+ </div>
+</section>
+
 <script type="module">
 import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
-const $=id=>document.getElementById(id);
-const canvas=$('world');
-const scene=new THREE.Scene();scene.background=new THREE.Color(0x101d29);scene.fog=new THREE.Fog(0x101d29,28,75);
-const camera=new THREE.PerspectiveCamera(66,innerWidth/innerHeight,.1,150);
-const renderer=new THREE.WebGLRenderer({canvas,antialias:true});renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.setSize(innerWidth,innerHeight);renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
-scene.add(new THREE.HemisphereLight(0xaacde8,0x28313b,2.1));
-const keyLight=new THREE.DirectionalLight(0xffe3bd,2.2);keyLight.position.set(-12,25,15);keyLight.castShadow=true;keyLight.shadow.mapSize.set(2048,2048);scene.add(keyLight);
-function mat(color,roughness=.7,metalness=.1){return new THREE.MeshStandardMaterial({color,roughness,metalness})}
-function mesh(geo,material,x,y,z,parent=scene){let m=new THREE.Mesh(geo,material);m.position.set(x,y,z);m.castShadow=true;m.receiveShadow=true;parent.add(m);return m}
-const floor=mesh(new THREE.PlaneGeometry(60,50),mat(0x263541),0,0,0);floor.rotation.x=-Math.PI/2;
-const grid=new THREE.GridHelper(60,30,0x527080,0x344956);grid.position.y=.015;scene.add(grid);
-const wallMat=mat(0x263746),trim=mat(0x607b8d),yellow=mat(0xe4ae42),steel=mat(0x758c99,.35,.7),dark=mat(0x17232d),blue=mat(0x1675a6,.4,.35),red=mat(0xb8323e,.45,.3);
-mesh(new THREE.BoxGeometry(60,1,1),wallMat,0,0, -24);mesh(new THREE.BoxGeometry(60,1,1),wallMat,0,0,24);
-mesh(new THREE.BoxGeometry(1,1,50),wallMat,-30,0,0);mesh(new THREE.BoxGeometry(1,1,50),wallMat,30,0,0);
-for(let x=-24;x<=24;x+=8){mesh(new THREE.BoxGeometry(.35,12,.35),trim,x,6,-23.3);mesh(new THREE.BoxGeometry(.35,12,.35),trim,x,6,23.3)}
-for(let z=-20;z<=20;z+=10){mesh(new THREE.BoxGeometry(.35,12,.35),trim,-29.3,6,z);mesh(new THREE.BoxGeometry(.35,12,.35),trim,29.3,6,z)}
-// Roof beams and industrial ceiling lights.
-for(let z=-20;z<=20;z+=10){mesh(new THREE.BoxGeometry(59,.45,.45),steel,0,11,z);let lamp=mesh(new THREE.BoxGeometry(4,.12,.6),mat(0xd7efff,.2),0,10.65,z);let light=new THREE.PointLight(0xb9e4ff,1.8,18);light.position.set(0,10,z);scene.add(light)}
-// Floor markings and work zones.
-for(let x=-22;x<=22;x+=11){mesh(new THREE.BoxGeometry(.12,.025,42),yellow,x,.035,0)}
-for(let z=-17;z<=17;z+=17){mesh(new THREE.BoxGeometry(48,.025,.12),yellow,0,.04,z)}
-// Main conveyor assembly.
-const conveyor=mesh(new THREE.BoxGeometry(25,.55,3),dark,0,.65,0);const belt=mesh(new THREE.BoxGeometry(24.5,.12,2.65),mat(0x111b23,.85),0,1,0);
-const rollers=[];for(let x=-11.5;x<=11.5;x+=1.15){let r=mesh(new THREE.CylinderGeometry(.22,.22,2.8,16),steel,x,.72,0);r.rotation.z=Math.PI/2;rollers.push(r)}
-for(let x=-12;x<=12;x+=4){mesh(new THREE.BoxGeometry(.25,1.1,.25),yellow,x,.1,-1.65);mesh(new THREE.BoxGeometry(.25,1.1,.25),yellow,x,.1,1.65)}
-// Workstations, machinery and storage racks.
-function machine(x,z,color=0x267da2){let g=new THREE.Group();scene.add(g);mesh(new THREE.BoxGeometry(3,2.2,2.5),mat(color,.45,.35),x,1.25,z,g);mesh(new THREE.BoxGeometry(2.1,.35,1.8),steel,x,2.55,z,g);mesh(new THREE.BoxGeometry(.7,.55,.12),mat(0x101b23),x,1.55,z-1.27,g);let lamp=mesh(new THREE.SphereGeometry(.13,12,12),red,x+1.1,2.35,z-1.28,g);let light=new THREE.PointLight(0xff3c45,1.2,5);light.position.set(x+1,2.5,z-1);scene.add(light);return {g,lamp,light}}
-const machines=[machine(-17,-9,0x9b3b42),machine(-7,-11,0x286c91),machine(8,-11,0x286c91),machine(18,-8,0x9b3b42),machine(-19,8,0x286c91),machine(19,13,0x286c91)];
-// Storage racks.
-for(let side of [-1,1]){for(let z=-15;z<=15;z+=5){let x=side*25;mesh(new THREE.BoxGeometry(3,5,.35),steel,x,2.5,z);for(let y=1;y<=4;y+=1.5){mesh(new THREE.BoxGeometry(3,.12,.55),yellow,x,y,z);for(let j=-1;j<=1;j++){let crate=mesh(new THREE.BoxGeometry(.75,.7,.65),mat(j===0?0x397e9e:0x8b633c),x+j*.9,y+.4,z)} } }}
-// Pallets and crates.
-const cartons=[];for(let i=0;i<9;i++){let c=mesh(new THREE.BoxGeometry(.8,.75,.8),mat(i%2?0xc28c4c:0x547e92),-13+i*3.2,1.48,.1);cartons.push(c)}
-// Player character: simple stylised third-person manager.
-const player=new THREE.Group();scene.add(player);player.position.set(0,0,15);
-const skin=mat(0xd6a47d),uniform=mat(0x1d6389),pants=mat(0x202b38),boots=mat(0x111820),hair=mat(0x25252a);
-mesh(new THREE.CylinderGeometry(.34,.42,1.05,12),uniform,0,1.25,0,player);
-mesh(new THREE.SphereGeometry(.31,16,16),skin,0,2.05,0,player);
-mesh(new THREE.SphereGeometry(.32,16,12),hair,0,2.23,-.035,player);
-mesh(new THREE.BoxGeometry(.4,.08,.13),hair,0,2.14,.27,player);
-for(let s of [-1,1]){mesh(new THREE.CapsuleGeometry(.12,.62,4,8),skin,s*.43,1.35,0,player);mesh(new THREE.CapsuleGeometry(.16,.68,4,8),pants,s*.17,.48,0,player);mesh(new THREE.BoxGeometry(.3,.17,.48),boots,s*.17,.12,.1,player)}
-// Factory staff with simple animated body groups.
-const workers=[];function worker(x,z,color){let g=new THREE.Group();scene.add(g);mesh(new THREE.CylinderGeometry(.27,.32,.85,10),mat(color),0,1,0,g);mesh(new THREE.SphereGeometry(.22,12,12),skin,0,1.58,0,g);for(let s of [-1,1])mesh(new THREE.CapsuleGeometry(.09,.5,3,6),skin,s*.32,.98,0,g);g.position.set(x,0,z);workers.push({g,home:{x,z},phase:Math.random()*6})}
-worker(-17,-5,0x9b7b36);worker(-8,-6,0x356c91);worker(9,-5,0x9b7b36);worker(18,-3,0x356c91);worker(-19,13,0x356c91);worker(19,17,0x9b7b36);
-// Mission locations and five Taylor principle decisions.
-const departments=[
-{id:'science',name:'TIME & MOTION LAB',x:-15,z:-8,mission:'01 / SCIENCE, NOT RULE OF THUMB',desc:'Workers are using different methods for the same task. Production time is inconsistent and machines are being underused.',objective:'Observe the process and establish the most efficient standard work method.',question:'Two workers complete the same task using different methods and take very different amounts of time. What should you do?',choices:[['Study the task, measure the steps and introduce the most efficient standard method.',{flow:18,quality:8,units:35},'A measured standard method reduces wasted movement and improves consistency.'],['Allow everyone to keep using personal methods.',{flow:-5,quality:-3},'Without a studied method, performance remains inconsistent.'],['Choose a method randomly and require everyone to follow it.',{flow:2,quality:-5},'A random method is not scientific management.']]},
-{id:'harmony',name:'WORKER RELATIONS',x:15,z:-12,mission:'02 / HARMONY, NOT DISCORD',desc:'Workers and supervisors are blaming one another for missed targets. Trust is low and disagreements are disrupting the shift.',objective:'Resolve the conflict through communication and shared responsibility.',question:'Workers say targets are unrealistic, while supervisors blame workers for low output. What is the best response?',choices:[['Bring both sides together, listen to concerns and agree on fair working methods.',{morale:22,team:16,flow:8},'Cooperation and mutual understanding replace conflict.'],['Threaten workers with penalties for missing targets.',{morale:-12,team:-8,flow:-3},'Punishment without understanding the issue deepens distrust.'],['Let both teams continue working separately.',{morale:-5,team:-10},'The conflict remains and the backlog grows.']]},
-{id:'cooperation',name:'PRODUCTION CONTROL',x:0,z:0,mission:'03 / COOPERATION',desc:'The conveyor is backing up because each department is working to its own priorities.',objective:'Coordinate production targets and the flow between teams.',question:'Packaging is waiting for parts while assembly keeps producing the wrong batch. What is the best response?',choices:[['Create one shared production plan with coordinated handovers and team targets.',{team:22,flow:19,units:40,morale:5},'The departments now work toward one coordinated output target.'],['Reward departments only for their individual numbers.',{team:-12,flow:-5,morale:-3},'Local targets encourage departments to optimise themselves instead of the whole factory.'],['Stop the conveyor and let each team decide independently.',{team:-8,flow:-12},'The bottleneck becomes worse without coordination.']]},
-{id:'development',name:'SKILLS & TRAINING',x:-18,z:12,mission:'04 / WORKER DEVELOPMENT',desc:'New workers have not received proper training. Quality checks are inconsistent.',objective:'Select suitable workers, train them and support skill development.',question:'Several operators are unfamiliar with the updated quality process. What should management do?',choices:[['Assess skills, provide hands-on training and place workers in suitable roles.',{quality:20,morale:16,flow:7,units:30},'Training and appropriate selection improve capability, confidence and quality.'],['Replace every worker who makes a mistake.',{morale:-18,team:-6,quality:1},'Replacing people ignores the need to develop and support the workforce.'],['Give everyone the same task without checking skills.',{quality:-8,flow:-3},'Ignoring individual abilities leaves skill gaps unresolved.']]},
-{id:'output',name:'DISPATCH & OUTPUT',x:15,z:8,mission:'05 / MAXIMUM OUTPUT',desc:'Orders are overdue. Dispatch is blocked by rework, poor scheduling and idle stock.',objective:'Remove bottlenecks and raise output without sacrificing quality.',question:'The factory is still behind schedule. How do you recover the delivery target responsibly?',choices:[['Balance the workflow, remove bottlenecks and track output with quality checks.',{flow:20,quality:12,team:8,units:60},'You increase productive output while protecting quality and coordinating resources.'],['Push workers to skip quality checks.',{flow:10,quality:-22,morale:-10},'Short-term speed creates more rejected products and rework.'],['Restrict output so the daily target looks easier.',{flow:-10,units:-10},'Restricting output does not solve the factory crisis.']]}
+
+/* -------------------------------------------------------
+   SCENE AND CINEMATIC RENDERING
+------------------------------------------------------- */
+const canvas=document.getElementById('game');
+const scene=new THREE.Scene();
+scene.background=new THREE.Color(0x101e2a);
+scene.fog=new THREE.Fog(0x101e2a,35,100);
+
+const camera=new THREE.PerspectiveCamera(65,innerWidth/innerHeight,.1,200);
+const renderer=new THREE.WebGLRenderer({canvas,antialias:true});
+renderer.setSize(innerWidth,innerHeight);
+renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+renderer.shadowMap.enabled=true;
+renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+renderer.toneMapping=THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure=1.15;
+
+scene.add(new THREE.HemisphereLight(0xb8d9f0,0x25313b,2));
+
+const sunlight=new THREE.DirectionalLight(0xffe2c0,2.5);
+sunlight.position.set(-20,35,20);
+sunlight.castShadow=true;
+sunlight.shadow.mapSize.set(2048,2048);
+scene.add(sunlight);
+
+function material(color,rough=.7,metal=.1){
+ return new THREE.MeshStandardMaterial({color,roughness:rough,metalness:metal});
+}
+function box(w,h,d,color,x,y,z,parent=scene){
+ const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),material(color));
+ m.position.set(x,y,z);
+ m.castShadow=true;
+ m.receiveShadow=true;
+ parent.add(m);
+ return m;
+}
+function cylinder(r1,r2,h,color,x,y,z,parent=scene){
+ const m=new THREE.Mesh(new THREE.CylinderGeometry(r1,r2,h,16),material(color));
+ m.position.set(x,y,z);
+ m.castShadow=true;
+ m.receiveShadow=true;
+ parent.add(m);
+ return m;
+}
+
+/* -------------------------------------------------------
+   FACTORY BUILDING
+------------------------------------------------------- */
+const floor=box(64,.4,58,0x293a45,0,-.25,0);
+const grid=new THREE.GridHelper(64,32,0x627b88,0x3d535f);
+grid.position.y=-.03;
+scene.add(grid);
+
+// Walls
+box(64,14,1,0x283b4a,0,7,-29);
+box(64,14,1,0x283b4a,0,7,29);
+box(1,14,58,0x283b4a,-32,7,0);
+box(1,14,58,0x283b4a,32,7,0);
+
+// Roof structure
+for(let z=-25;z<=25;z+=10){
+ box(64,.5,.5,0x536b79,0,13,z);
+}
+for(let x=-28;x<=28;x+=8){
+ box(.4,13,.4,0x647d8a,x,6.5,-25);
+ box(.4,13,.4,0x647d8a,x,6.5,25);
+}
+
+// Skylights and industrial windows
+for(let x=-24;x<=24;x+=12){
+ const windowBox=box(7,3,.15,0x3e7088,x,8,-28.4);
+ windowBox.material= new THREE.MeshStandardMaterial({
+  color:0x6db3d2,roughness:.2,metalness:.2,
+  transparent:true,opacity:.55
+ });
+}
+
+// Ceiling lights
+const ceilingLights=[];
+for(let x=-24;x<=24;x+=12){
+ for(let z=-20;z<=20;z+=20){
+  box(5,.15,.7,0xc4e8f6,x,12.4,z);
+  const light=new THREE.PointLight(0xb4e2ff,2,22);
+  light.position.set(x,11.9,z);
+  scene.add(light);
+  ceilingLights.push(light);
+ }
+}
+
+// Yellow safety lines
+for(let x=-25;x<=25;x+=10){
+ box(.12,.04,46,0xf1bd4f,x,.02,0);
+}
+box(52,.04,.12,0xf1bd4f,0,.03,-18);
+box(52,.04,.12,0xf1bd4f,0,.03,18);
+
+// Main production line
+box(28,1,4,0x101c26,0,.6,0);
+box(27.5,.12,3.7,0x273a46,0,1.16,0);
+const rollers=[];
+for(let x=-13;x<=13;x+=1.2){
+ const r=cylinder(.23,.23,3.8,0x8398a1,x,.8,0);
+ r.rotation.z=Math.PI/2;
+ rollers.push(r);
+}
+
+// Conveyor supports
+for(let x=-12;x<=12;x+=4){
+ box(.35,1.2,.35,0xd3a441,x,.1,-2.1);
+ box(.35,1.2,.35,0xd3a441,x,.1,2.1);
+}
+
+// Moving packages
+const packages=[];
+for(let i=0;i<8;i++){
+ const p=box(.85,.75,.85,i%2?0xb58a58:0x638b9f,-13+i*3.3,1.65,0);
+ packages.push(p);
+}
+
+/* -------------------------------------------------------
+   MACHINERY AND WORKSTATIONS
+------------------------------------------------------- */
+const machines=[];
+function createMachine(x,z,color=0x287b9e){
+ const group=new THREE.Group();
+ scene.add(group);
+ box(3.5,2.6,2.8,color,x,1.5,z,group);
+ box(2.5,.35,2,0x879ba4,x,2.95,z,group);
+ box(.9,.65,.12,0x111b23,x,1.8,z-1.45,group);
+ const indicator=new THREE.PointLight(0xff3e48,2,7);
+ indicator.position.set(x+1.1,2.5,z-1.5);
+ scene.add(indicator);
+ const lamp=new THREE.Mesh(
+  new THREE.SphereGeometry(.16,16,16),
+  new THREE.MeshBasicMaterial({color:0xff303d})
+ );
+ lamp.position.set(x+1.1,2.5,z-1.4);
+ scene.add(lamp);
+ machines.push({group,indicator,lamp});
+}
+createMachine(-20,-10,0x9b4244);
+createMachine(-9,-11,0x287b9e);
+createMachine(8,-11,0x287b9e);
+createMachine(20,-9,0x9b4244);
+createMachine(-21,12,0x287b9e);
+createMachine(21,13,0x287b9e);
+
+// Warehouse storage racks
+for(let side of [-1,1]){
+ for(let z=-20;z<=20;z+=8){
+  const x=side*27;
+  box(3.4,5,.4,0x536a78,x,2.5,z);
+  for(let y=1;y<=4;y+=1.5){
+   box(3.5,.13,.7,0xd1a84c,x,y,z);
+   for(let j=-1;j<=1;j++){
+    box(.85,.8,.7,j===0?0x477e9b:0x9a7149,x+j*1.05,y+.45,z);
+   }
+  }
+ }
+}
+
+// Loading bay and delivery trucks
+box(12,.4,8,0x1d2c36,-22,.1,-23);
+box(8,3.2,3.4,0x315e77,-22,2,-24);
+box(3,2.6,3.3,0x243b4c,-16.5,1.8,-24);
+for(let x of [-25,-19,-13]){
+ const wheel=cylinder(.8,.8,.35,0x111820,x,.8,-25);
+ wheel.rotation.z=Math.PI/2;
+}
+box(1,.2,7,0xe9b84f,-28,.2,-18);
+
+/* -------------------------------------------------------
+   CHARACTER CREATION
+------------------------------------------------------- */
+const skinMat=material(0xc98f6c);
+const darkHair=material(0x241b1a);
+const blackHair=material(0x171b21);
+const uniformBlue=material(0x1e6387);
+const uniformNavy=material(0x1d3549);
+const trousers=material(0x27323c);
+const boots=material(0x10171e);
+const safetyYellow=material(0xf0b841);
+const white=material(0xe9edf0);
+
+function makeCharacter(options={}){
+ const group=new THREE.Group();
+ const female=options.female||false;
+ const shirt=material(options.color||0x246789);
+ const hairMat=options.hair||darkHair;
+ const skin=material(options.skin||0xc98f6c);
+ const legMat=material(options.trousers||0x27323c);
+
+ // Torso and safety vest
+ const torso=new THREE.Mesh(new THREE.CapsuleGeometry(.38,.8,5,10),shirt);
+ torso.position.y=1.35;
+ torso.castShadow=true;
+ group.add(torso);
+
+ // Reflective safety vest
+ const vest=new THREE.Mesh(new THREE.BoxGeometry(.66,.7,.43),safetyYellow);
+ vest.position.set(0,1.42,.035);
+ vest.material=material(0xd8a63f);
+ group.add(vest);
+
+ // Head
+ const head=new THREE.Mesh(new THREE.SphereGeometry(.29,18,16),skin);
+ head.position.y=2.12;
+ head.castShadow=true;
+ group.add(head);
+
+ // Hair
+ const hair=new THREE.Mesh(new THREE.SphereGeometry(.31,16,12),hairMat);
+ hair.scale.set(1,1.03,1);
+ hair.position.set(0,2.25,-.035);
+ group.add(hair);
+
+ if(female){
+  // Longer hair behind the head
+  const backHair=new THREE.Mesh(new THREE.CapsuleGeometry(.18,.48,4,8),hairMat);
+  backHair.position.set(0,1.98,-.22);
+  group.add(backHair);
+ }
+
+ // Safety helmet
+ const helmet=new THREE.Mesh(new THREE.SphereGeometry(.34,16,10,0,Math.PI*2,0,Math.PI/2),safetyYellow);
+ helmet.scale.y=.42;
+ helmet.position.y=2.36;
+ group.add(helmet);
+ const brim=new THREE.Mesh(new THREE.CylinderGeometry(.36,.36,.055,20),safetyYellow);
+ brim.position.y=2.34;
+ group.add(brim);
+
+ // Arms
+ const arms=[];
+ for(let s of [-1,1]){
+  const arm=new THREE.Mesh(new THREE.CapsuleGeometry(.12,.58,4,8),shirt);
+  arm.position.set(s*.48,1.38,0);
+  arm.rotation.z=s*.12;
+  arm.castShadow=true;
+  group.add(arm);
+  arms.push(arm);
+ }
+
+ // Legs
+ const legs=[];
+ for(let s of [-1,1]){
+  const leg=new THREE.Mesh(new THREE.CapsuleGeometry(.15,.65,4,8),legMat);
+  leg.position.set(s*.18,.55,0);
+  leg.castShadow=true;
+  group.add(leg);
+  legs.push(leg);
+  const shoe=new THREE.Mesh(new THREE.BoxGeometry(.32,.17,.48),boots);
+  shoe.position.set(s*.18,.13,.1);
+  group.add(shoe);
+ }
+
+ return {group,arms,legs};
+}
+
+// Playable female manager
+const player=makeCharacter({
+ female:true,
+ color:0x174c70,
+ hair:0x211717,
+ trousers:0x202d3a
+});
+scene.add(player.group);
+player.group.position.set(0,0,20);
+
+// Workers with different roles and appearances
+const workers=[];
+const workerData=[
+ {name:'Aisha',role:'Production Supervisor',x:-18,z:-5,female:true,color:0x376f8c},
+ {name:'Rahul',role:'Machine Operator',x:-8,z:-5,female:false,color:0x6c7c8b},
+ {name:'Meera',role:'Quality Engineer',x:10,z:-6,female:true,color:0x526f8a},
+ {name:'Arjun',role:'Warehouse Manager',x:19,z:-3,female:false,color:0x8c6c42},
+ {name:'Priya',role:'Training Officer',x:-20,z:14,female:true,color:0x456d76},
+ {name:'Kabir',role:'Dispatch Supervisor',x:20,z:16,female:false,color:0x587b91}
 ];
-const beacons=[];
-departments.forEach((d,i)=>{let ring=mesh(new THREE.TorusGeometry(1.45,.07,8,48),new THREE.MeshBasicMaterial({color:0x55d8ff}),d.x,.11,d.z);ring.rotation.x=Math.PI/2;let pillar=mesh(new THREE.CylinderGeometry(.06,.06,2.5,12),new THREE.MeshBasicMaterial({color:0x55d8ff,transparent:true,opacity:.45}),d.x,1.4,d.z);let light=new THREE.PointLight(0x39bfff,7,9);light.position.set(d.x,2.2,d.z);scene.add(light);beacons.push({ring,pillar,light})});
-// Ambient crisis smoke, sparks and warning lights.
-const smokeMat=new THREE.MeshBasicMaterial({color:0x303b40,transparent:true,opacity:.16,depthWrite:false});
-const smoke=[];for(let i=0;i<12;i++){let s=mesh(new THREE.SphereGeometry(.55+Math.random()*.6,10,10),smokeMat,-15+Math.random()*2,3+Math.random()*4,-8+Math.random()*2);smoke.push({s,base:s.position.y,phase:Math.random()*6})}
-const alarm=new THREE.PointLight(0xff2438,10,30);alarm.position.set(0,7,-18);scene.add(alarm);
-let current=0,stats={flow:24,morale:31,quality:42,team:28},units=0,time=480,started=false,paused=true,modal=false,completed=false,keys={},yaw=0,drag=false,lastX=0,near=-1,toastTimer;
-function clamp(v){return Math.max(0,Math.min(100,v))}
-function toast(t){$('toast').textContent=t;$('toast').classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').classList.remove('show'),2600)}
-function updateHUD(){for(let [k,v] of Object.entries(stats)){$(k+'val').textContent=Math.round(v)+'%';$(k+'bar').style.width=clamp(v)+'%';$(k+'bar').className='fill '+(v<40?'red':v<70?'amber':'green')}$('targetval').textContent=units+' / 240';$('targetbar').style.width=Math.min(100,units/240*100)+'%';$('orders').textContent=Math.max(0,240-units);$('rating').textContent=stats.flow>75&&stats.quality>70?'A':stats.flow>55?'B':stats.flow>35?'C':'D'}
-function updateMission(){let d=departments[current];$('missionname').textContent=d?d.name:'SHIFT COMPLETE';$('missiondesc').textContent=d?d.desc:'All departments have been stabilised. Review the final shift report.';$('objective').textContent=d?'OBJECTIVE: '+d.objective:'OBJECTIVE: Crisis contained.';document.querySelectorAll('.step').forEach((s,i)=>{s.className='step '+(i<current?'done':i===current?'active':'')});$('missionlist').style.opacity=current>=5?'.3':'1'}
-function openDecision(){if(current>=5||modal)return;let d=departments[current];modal=true;paused=true;$('dialogtitle').textContent=d.mission+' — '+d.name;$('dialogtext').textContent=d.question;$('options').innerHTML='';d.choices.forEach((c,i)=>{let b=document.createElement('button');b.className='choice';b.textContent=String.fromCharCode(65+i)+'. '+c[0];b.onclick=()=>choose(i);$('options').appendChild(b)});$('modal').style.display='flex'}
-function choose(i){let d=departments[current],c=d.choices[i],change=c[1];Object.keys(change).forEach(k=>{if(k==='units')units=Math.max(0,units+change[k]);else stats[k]=clamp(stats[k]+change[k])});if(i===0){units+=0;toast('INTERVENTION SUCCESSFUL // '+c[2])}else toast('DECISION RECORDED // '+c[2]);updateHUD();current++;$('modal').style.display='none';modal=false;paused=false;updateMission();if(current===5){finish()}}
-$('back').onclick=()=>{$('modal').style.display='none';modal=false;paused=false};
-function finish(){completed=true;paused=true;$('alerttitle').textContent='CRISIS CONTAINED';$('alertsub').textContent='SHIFT REPORT READY';$('report').textContent=`You completed all five management interventions. Final indicators: production flow ${Math.round(stats.flow)}%, worker morale ${Math.round(stats.morale)}%, quality control ${Math.round(stats.quality)}%, team coordination ${Math.round(stats.team)}%. Finished order units: ${units}. The results show how Taylor's principles can improve work methods, cooperation, training and output when applied together.`;$('complete').style.display='flex'}
-$('begin').onclick=()=>{$('startscreen').style.display='none';started=true;paused=false;toast('SHIFT STARTED // Inspect the highlighted department.');$('centeralert').style.opacity='0';};
-window.addEventListener('keydown',e=>{let k=e.key.toLowerCase();if(['w','a','s','d','arrowup','arrowdown','arrowleft','arrowright',' '].includes(k))e.preventDefault();keys[k]=true;if(k==='e'&&started&&!paused&&near===current)openDecision()});
+workerData.forEach((data,i)=>{
+ const model=makeCharacter({
+  female:data.female,
+  color:data.color,
+  hair:i%2?0x211b18:0x30231d
+ });
+ model.group.position.set(data.x,0,data.z);
+ scene.add(model.group);
+ workers.push({...data,model,phase:i*.8});
+});
+
+/* -------------------------------------------------------
+   DEPARTMENT MISSIONS
+------------------------------------------------------- */
+const missions=[
+ {
+  name:'TIME & MOTION LAB',
+  principle:'01 / SCIENCE, NOT RULE OF THUMB',
+  x:-20,z:-10,
+  desc:'Different workers are using different methods for the same task. Production times are inconsistent and machines are being underused.',
+  objective:'Investigate the production process and establish a standard work method.',
+  situation:'Aisha, the production supervisor, reports that two operators take very different amounts of time to complete the same assembly task. One worker has developed an efficient method, but nobody has documented it.',
+  options:[
+   {text:'Study the task, measure each step and introduce the most efficient standard method.',feedback:'You studied the task scientifically and established a standard method.',change:{flow:18,quality:8},units:35},
+   {text:'Allow every worker to continue using their own preferred method.',feedback:'Methods remain inconsistent. The production bottleneck continues.',change:{flow:-5,quality:-4},units:0},
+   {text:'Choose a method without observing the work.',feedback:'A method chosen without proper study does not solve the underlying problem.',change:{flow:1,quality:-6},units:0}
+  ]
+ },
+ {
+  name:'WORKER RELATIONS',
+  principle:'02 / HARMONY, NOT DISCORD',
+  x:20,z:-9,
+  desc:'Workers and supervisors are blaming each other for missed targets. Morale is low and disagreements are disrupting the shift.',
+  objective:'Speak with the teams and resolve the conflict.',
+  situation:'Meera explains that workers feel their concerns are ignored. Supervisors believe workers are not cooperating. Both sides are frustrated.',
+  options:[
+   {text:'Bring both sides together, listen to concerns and agree on fair working methods.',feedback:'Communication improves trust. Both sides agree to work together.',change:{morale:22,team:17,flow:5},units:20},
+   {text:'Threaten workers with penalties for missing targets.',feedback:'The threat increases pressure and damages morale.',change:{morale:-15,team:-8},units:0},
+   {text:'Ignore the disagreement and focus only on production numbers.',feedback:'The conflict continues to affect the production floor.',change:{morale:-6,team:-10},units:0}
+  ]
+ },
+ {
+  name:'PRODUCTION CONTROL',
+  principle:'03 / COOPERATION, NOT INDIVIDUALISM',
+  x:0,z:0,
+  desc:'The production line is backing up because departments are working to separate priorities.',
+  objective:'Coordinate the work of different departments.',
+  situation:'Rahul reports that assembly is producing components that packaging does not currently need. The packaging team is waiting for the correct batch.',
+  options:[
+   {text:'Create one shared production plan with coordinated handovers and team targets.',feedback:'Departments now work toward one coordinated production target.',change:{team:22,flow:18,morale:5},units:45},
+   {text:'Reward each department only for its individual output.',feedback:'Departments focus on their own numbers instead of the complete production process.',change:{team:-13,flow:-6},units:0},
+   {text:'Let each department decide its own priorities.',feedback:'The departments remain disconnected and the bottleneck grows.',change:{team:-8,flow:-8},units:0}
+  ]
+ },
+ {
+  name:'SKILLS & TRAINING',
+  principle:'04 / DEVELOPMENT OF EACH WORKER',
+  x:-21,z:13,
+  desc:'Several new employees have not received proper training. Quality inspections are inconsistent.',
+  objective:'Match workers to suitable roles and provide training.',
+  situation:'Priya, the training officer, explains that several new employees are unfamiliar with the updated quality process. They need structured training and supervision.',
+  options:[
+   {text:'Assess employee skills, provide practical training and assign suitable roles.',feedback:'Employees receive training and become more confident in their roles.',change:{quality:20,morale:15,flow:6},units:30},
+   {text:'Replace workers whenever they make a mistake.',feedback:'The company loses experience without addressing the training gap.',change:{morale:-16,team:-5},units:0},
+   {text:'Give every employee the same task without checking their skills.',feedback:'The skill mismatch remains and quality problems continue.',change:{quality:-8,flow:-4},units:0}
+  ]
+ },
+ {
+  name:'DISPATCH & OUTPUT',
+  principle:'05 / MAXIMUM OUTPUT',
+  x:21,z:13,
+  desc:'Orders are overdue. Dispatch is blocked by rework, poor scheduling and idle stock.',
+  objective:'Remove bottlenecks and improve productive output.',
+  situation:'Kabir, the dispatch supervisor, warns that the company may lose its delivery contract. The factory must improve output while maintaining product quality.',
+  options:[
+   {text:'Balance the workflow, remove bottlenecks and monitor output with quality checks.',feedback:'You improve productive output without sacrificing quality.',change:{flow:20,quality:12,team:8},units:70},
+   {text:'Skip quality checks to increase short-term production speed.',feedback:'Defective products increase and the company risks customer complaints.',change:{flow:8,quality:-20,morale:-8},units:30},
+   {text:'Restrict production so the target becomes easier to achieve.',feedback:'The factory produces less and the delivery problem remains.',change:{flow:-12},units:-10}
+  ]
+ }
+];
+
+// Department markers
+const markers=[];
+missions.forEach((m,i)=>{
+ const ring=new THREE.Mesh(
+  new THREE.TorusGeometry(1.5,.07,10,48),
+  new THREE.MeshBasicMaterial({color:0x5edcff})
+ );
+ ring.rotation.x=Math.PI/2;
+ ring.position.set(m.x,.12,m.z);
+ scene.add(ring);
+
+ const pillar=new THREE.Mesh(
+  new THREE.CylinderGeometry(.06,.06,2.5,12),
+  new THREE.MeshBasicMaterial({color:0x5edcff,transparent:true,opacity:.35})
+ );
+ pillar.position.set(m.x,1.4,m.z);
+ scene.add(pillar);
+
+ const light=new THREE.PointLight(0x45cfff,5,10);
+ light.position.set(m.x,2.5,m.z);
+ scene.add(light);
+ markers.push({ring,pillar,light});
+});
+
+/* -------------------------------------------------------
+   MOVING FACTORY DETAILS
+------------------------------------------------------- */
+const forklift=new THREE.Group();
+scene.add(forklift);
+box(1.8,.8,2,0xe2b13e,0,0,0,forklift);
+box(1.2,.8,.9,0x344d5d,0,.8,-.2,forklift);
+box(.12,2.2,.12,0x859ba6,.85,1,-.8,forklift);
+box(.12,2.2,.12,0x859ba6,1.3,1,-.8,forklift);
+for(let x of [-.6,.6]){
+ for(let z of [-.6,.6]){
+  const wheel=cylinder(.35,.35,.2,0x111820,x,.05,z,forklift);
+  wheel.rotation.z=Math.PI/2;
+ }
+}
+forklift.position.set(-9,0,9);
+
+const smokeMaterial=new THREE.MeshBasicMaterial({
+ color:0x8a969e,transparent:true,opacity:.1,depthWrite:false
+});
+const smoke=[];
+for(let i=0;i<12;i++){
+ const s=new THREE.Mesh(new THREE.SphereGeometry(.7+Math.random()*.5,12,10),smokeMaterial);
+ s.position.set(-20+Math.random()*3,3+Math.random()*4,-10+Math.random()*3);
+ scene.add(s);
+ smoke.push({mesh:s,phase:Math.random()*7});
+}
+
+const alarm=new THREE.PointLight(0xff2938,8,35);
+alarm.position.set(0,8,-24);
+scene.add(alarm);
+
+/* -------------------------------------------------------
+   GAME STATE
+------------------------------------------------------- */
+const $=id=>document.getElementById(id);
+let current=0;
+let stats={flow:24,morale:31,quality:42,team:28};
+let units=0;
+let time=720;
+let started=false;
+let paused=true;
+let finished=false;
+let nearby=-1;
+let yaw=0;
+let dragging=false;
+let lastX=0;
+let toastTimeout;
+let keys={};
+let playerWalking=false;
+
+function clamp(n){return Math.max(0,Math.min(100,n))}
+function toast(message){
+ $('toast').textContent=message;
+ $('toast').classList.add('show');
+ clearTimeout(toastTimeout);
+ toastTimeout=setTimeout(()=>$('toast').classList.remove('show'),2800);
+}
+
+function updateDashboard(){
+ for(const [key,value] of Object.entries(stats)){
+  $(key+'val').textContent=Math.round(value)+'%';
+  $(key+'bar').style.width=clamp(value)+'%';
+  $(key+'bar').style.background=value<40?'#ff5360':value<70?'#ffc56b':'#63e5a5';
+ }
+ $('targetval').textContent=Math.min(100,Math.round(units/240*100))+'%';
+ $('targetbar').style.width=Math.min(100,units/240*100)+'%';
+ $('orders').textContent=Math.max(0,240-units);
+ $('rating').textContent=stats.flow>=75&&stats.quality>=70?'A':stats.flow>=55?'B':stats.flow>=35?'C':'D';
+}
+
+function updateMission(){
+ const m=missions[current];
+ if(!m){
+  $('missionname').textContent='ALL MISSIONS COMPLETE';
+  $('missiondesc').textContent='You have completed the five management interventions.';
+  $('objective').textContent='OBJECTIVE: Review your final factory report.';
+ }else{
+  $('missionname').textContent=m.name;
+  $('missiondesc').textContent=m.desc;
+  $('objective').textContent='OBJECTIVE: '+m.objective;
+ }
+ document.querySelectorAll('.step').forEach((el,i)=>{
+  el.className='step '+(i<current?'done':i===current?'active':'');
+ });
+ $('maprows').innerHTML=missions.map((m,i)=>
+  `<div class="maprow">${i<current?'✓':i===current?'●':'○'} &nbsp; ${m.name} — ${m.principle}</div>`
+ ).join('');
+}
+
+function openMission(){
+ if(current>=missions.length||paused)return;
+ const m=missions[current];
+ paused=true;
+ const dialog=$('dialog');
+ $('dialogtitle').textContent=m.name;
+ $('dialogtext').textContent=m.situation;
+ $('choices').innerHTML='';
+ m.options.forEach((option,i)=>{
+  const button=document.createElement('button');
+  button.className='choice';
+  button.textContent=String.fromCharCode(65+i)+'. '+option.text;
+  button.onclick=()=>makeDecision(i);
+  $('choices').appendChild(button);
+ });
+ dialog.style.display='flex';
+}
+
+function makeDecision(index){
+ const m=missions[current];
+ const option=m.options[index];
+
+ for(const [key,change] of Object.entries(option.change)){
+  stats[key]=clamp(stats[key]+change);
+ }
+ units=Math.max(0,units+option.units);
+
+ current++;
+ $('dialog').style.display='none';
+ paused=false;
+
+ updateDashboard();
+ updateMission();
+
+ toast(option.feedback);
+
+ if(current>=missions.length){
+  finishGame();
+ }
+}
+
+$('closeDialog').onclick=()=>{
+ $('dialog').style.display='none';
+ paused=false;
+};
+$('closeMap').onclick=()=>{
+ $('map').style.display='none';
+ paused=false;
+};
+$('startGame').onclick=()=>{
+ $('start').style.display='none';
+ $('intro').style.display='flex';
+};
+$('continueGame').onclick=()=>{
+ $('intro').style.display='none';
+ started=true;
+ paused=false;
+ $('centerTitle').textContent='SHIFT INITIATED';
+ $('centerSub').textContent='WELCOME TO FACTORY ZERO';
+ toast('Your shift has started. Find the highlighted department.');
+ setTimeout(()=>{$('center').style.opacity='0'},3000);
+};
+
+function finishGame(){
+ finished=true;
+ paused=true;
+ $('center').style.opacity='1';
+ $('centerTitle').textContent='CRISIS CONTAINED';
+ $('centerSub').textContent='FINAL SHIFT REPORT';
+ $('reportText').textContent=
+  `You completed all five management missions. Production: ${Math.round(stats.flow)}%. Worker morale: ${Math.round(stats.morale)}%. Quality: ${Math.round(stats.quality)}%. Team coordination: ${Math.round(stats.team)}%. Delivery progress: ${Math.min(100,Math.round(units/240*100))}%. Your decisions demonstrate how Taylor's Scientific Management principles can improve work methods, cooperation, training and productive output.`;
+ $('report').style.display='flex';
+}
+
+/* -------------------------------------------------------
+   INPUT AND CONTROLS
+------------------------------------------------------- */
+window.addEventListener('keydown',e=>{
+ const key=e.key.toLowerCase();
+ keys[key]=true;
+
+ if(['w','a','s','d','arrowup','arrowdown','arrowleft','arrowright',' '].includes(key)){
+  e.preventDefault();
+ }
+ if(key==='e'&&started&&!paused&&nearby===current){
+  openMission();
+ }
+ if(key==='m'&&started&&!paused){
+  paused=true;
+  $('map').style.display='block';
+ }
+ if(key==='escape'){
+  $('map').style.display='none';
+  $('dialog').style.display='none';
+  if(started&&!finished)paused=false;
+ }
+});
 window.addEventListener('keyup',e=>keys[e.key.toLowerCase()]=false);
-document.querySelectorAll('[data-key]').forEach(b=>{let k=b.dataset.key;b.addEventListener('pointerdown',e=>{e.preventDefault();keys[k]=true});['pointerup','pointerleave','pointercancel'].forEach(ev=>b.addEventListener(ev,()=>keys[k]=false))});
-canvas.addEventListener('pointerdown',e=>{drag=true;lastX=e.clientX;canvas.setPointerCapture(e.pointerId)});canvas.addEventListener('pointermove',e=>{if(drag){yaw-=(e.clientX-lastX)*.006;lastX=e.clientX}});canvas.addEventListener('pointerup',()=>drag=false);canvas.addEventListener('pointercancel',()=>drag=false);
-function resize(){camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight)}window.addEventListener('resize',resize);
-const clock=new THREE.Clock();let elapsed=0;
-function animate(){requestAnimationFrame(animate);let dt=Math.min(clock.getDelta(),.04);elapsed+=dt;
-if(started&&!paused&&!completed){time-=dt;if(time<0)time=0;$('timer').textContent=String(Math.floor(time/60)).padStart(2,'0')+':'+String(Math.floor(time%60)).padStart(2,'0');if(time===0){toast('SHIFT DEADLINE REACHED // Complete remaining interventions.');time=480}}
-if(started&&!paused){let f=(keys.w||keys.arrowup?1:0)-(keys.s||keys.arrowdown?1:0),s=(keys.d||keys.arrowright?1:0)-(keys.a||keys.arrowleft?1:0);if(f||s){let v=new THREE.Vector3(s,0,-f).normalize().applyAxisAngle(new THREE.Vector3(0,1,0),yaw),speed=(keys.shift?8.2:5.1)*dt;player.position.x=THREE.MathUtils.clamp(player.position.x+v.x*speed,-24,24);player.position.z=THREE.MathUtils.clamp(player.position.z+v.z*speed,-18,18);player.rotation.y=Math.atan2(v.x,v.z)}}
-let d=departments[current];near=-1;if(started&&d){let dist=Math.hypot(player.position.x-d.x,player.position.z-d.z);if(dist<4.1)near=current}
-$('interacthint').style.opacity=near===current&&started&&!paused?'1':'0';
-if(near===current&&started&&!paused)$('interacthint').textContent='[ E ] INTERACT — '+d.name;
-beacons.forEach((b,i)=>{let active=i===current;b.ring.material.color.setHex(active?0x62e0ff:0x597080);b.ring.rotation.z+=dt*.55;b.ring.scale.setScalar(active?1+.08*Math.sin(elapsed*4):.8);b.light.intensity=active?7+Math.sin(elapsed*5)*2:1.2});
-rollers.forEach((r,i)=>r.rotation.x+=dt*2.2);cartons.forEach((c,i)=>{c.position.x=-13+((i*3.2+elapsed*1.25)%27);});
-workers.forEach((w,i)=>{w.phase+=dt;w.g.position.x=w.home.x+Math.sin(w.phase*.35)*.35;w.g.rotation.y=Math.sin(w.phase*.5)*.15});
-smoke.forEach((p,i)=>{p.s.position.y=p.base+Math.sin(elapsed*.6+p.phase)*.6;p.s.position.x+=Math.sin(elapsed*.3+p.phase)*.0008});
-alarm.intensity=started&&!paused?8+Math.sin(elapsed*7)*6:2;
-let offset=new THREE.Vector3(Math.sin(yaw)*8,5.2,Math.cos(yaw)*8);let target=player.position.clone().add(new THREE.Vector3(0,1.2,0));camera.position.lerp(target.clone().add(offset),.09);camera.lookAt(target);
-renderer.render(scene,camera)}
-updateHUD();updateMission();animate();
+
+document.querySelectorAll('[data-key]').forEach(button=>{
+ const key=button.dataset.key;
+ button.addEventListener('pointerdown',e=>{
+  e.preventDefault();
+  keys[key]=true;
+ });
+ ['pointerup','pointerleave','pointercancel'].forEach(event=>{
+  button.addEventListener(event,()=>keys[key]=false);
+ });
+});
+
+canvas.addEventListener('pointerdown',e=>{
+ dragging=true;
+ lastX=e.clientX;
+ canvas.setPointerCapture(e.pointerId);
+});
+canvas.addEventListener('pointermove',e=>{
+ if(dragging){
+  yaw-=(e.clientX-lastX)*.006;
+  lastX=e.clientX;
+ }
+});
+canvas.addEventListener('pointerup',()=>dragging=false);
+canvas.addEventListener('pointercancel',()=>dragging=false);
+
+/* -------------------------------------------------------
+   CINEMATIC CAMERA AND GAME LOOP
+------------------------------------------------------- */
+const clock=new THREE.Clock();
+let elapsed=0;
+let cinematicTime=0;
+
+function animate(){
+ requestAnimationFrame(animate);
+
+ const dt=Math.min(clock.getDelta(),.04);
+ elapsed+=dt;
+
+ // Opening cinematic camera movement
+ if(!started){
+  cinematicTime+=dt;
+  const a=cinematicTime*.12;
+  camera.position.set(Math.sin(a)*35,16,Math.cos(a)*35);
+  camera.lookAt(0,2,0);
+ }
+
+ if(started&&!paused&&!finished){
+  time-=dt;
+  if(time<=0){
+   time=0;
+   toast('SHIFT DEADLINE REACHED. Complete your remaining missions.');
+  }
+
+  $('timer').textContent=
+   String(Math.floor(time/60)).padStart(2,'0')+':'+
+   String(Math.floor(time%60)).padStart(2,'0');
+
+  // Character movement
+  const forward=(keys.w||keys.arrowup?1:0)-(keys.s||keys.arrowdown?1:0);
+  const sideways=(keys.d||keys.arrowright?1:0)-(keys.a||keys.arrowleft?1:0);
+
+  playerWalking=forward!==0||sideways!==0;
+
+  if(playerWalking){
+   const direction=new THREE.Vector3(sideways,0,-forward).normalize();
+   direction.applyAxisAngle(new THREE.Vector3(0,1,0),yaw);
+
+   const speed=(keys.shift?8.5:5.2)*dt;
+   player.group.position.x=THREE.MathUtils.clamp(player.group.position.x+direction.x*speed,-28,28);
+   player.group.position.z=THREE.MathUtils.clamp(player.group.position.z+direction.z*speed,-25,25);
+   player.group.rotation.y=Math.atan2(direction.x,direction.z);
+  }
+
+  // Walking animation
+  const walk=playerWalking?Math.sin(elapsed*11)*.4:0;
+  player.legs[0].rotation.x=walk;
+  player.legs[1].rotation.x=-walk;
+  player.arms[0].rotation.x=-walk*.65;
+  player.arms[1].rotation.x=walk*.65;
+
+  // Proximity detection
+  nearby=-1;
+  const mission=missions[current];
+  if(mission){
+   const distance=Math.hypot(
+    player.group.position.x-mission.x,
+    player.group.position.z-mission.z
+   );
+   if(distance<4.5)nearby=current;
+  }
+
+  $('hint').style.opacity=nearby===current?'1':'0';
+  if(nearby===current){
+   $('hint').textContent='[ E ] INTERACT — '+missions[current].name;
+  }
+ }
+
+ // Animated workers
+ workers.forEach((worker,i)=>{
+  worker.phase+=dt;
+  const sway=Math.sin(worker.phase*2)*.04;
+  worker.model.group.rotation.y=sway;
+  worker.model.legs[0].rotation.x=Math.sin(worker.phase*2)*.15;
+  worker.model.legs[1].rotation.x=-Math.sin(worker.phase*2)*.15;
+ });
+
+ // Conveyor and packages
+ rollers.forEach(r=>r.rotation.x+=dt*2.4);
+ packages.forEach((p,i)=>{
+  p.position.x=-13+((i*3.5+elapsed*1.6)%26);
+ });
+
+ // Forklift movement
+ forklift.position.x=-9+Math.sin(elapsed*.35)*5;
+ forklift.rotation.y=Math.sin(elapsed*.35)*.12;
+
+ // Smoke and warning lights
+ smoke.forEach((s,i)=>{
+  s.mesh.position.y=4+Math.sin(elapsed*.7+s.phase)*1.1;
+  s.mesh.position.x=-20+Math.sin(elapsed*.25+s.phase)*.5;
+ });
+ alarm.intensity=started&&!paused?8+Math.sin(elapsed*6)*5:2;
+
+ // Mission markers pulse
+ markers.forEach((marker,i)=>{
+  const active=i===current;
+  marker.ring.rotation.z+=dt*.6;
+  marker.ring.scale.setScalar(active?1+.1*Math.sin(elapsed*4):.8);
+  marker.light.intensity=active?7+Math.sin(elapsed*5)*2:1;
+ });
+
+ // Change machine warning lights as missions progress
+ machines.forEach((machine,i)=>{
+  const resolved=current>0&&i===0 ||
+   current>1&&i===3 ||
+   current>2&&i===1 ||
+   current>3&&i===4 ||
+   current>4&&i===5;
+  const color=resolved?0x3dff9a:0xff303d;
+  machine.lamp.material.color.setHex(color);
+  machine.indicator.color.setHex(color);
+  machine.indicator.intensity=resolved?1.5:2.5;
+ });
+
+ // Third-person follow camera
+ const target=player.group.position.clone().add(new THREE.Vector3(0,1.6,0));
+ const offset=new THREE.Vector3(
+  Math.sin(yaw)*8,
+  5.2,
+  Math.cos(yaw)*8
+ );
+ const desired=target.clone().add(offset);
+ camera.position.lerp(desired,.09);
+ camera.lookAt(target);
+
+ renderer.render(scene,camera);
+}
+
+function resize(){
+ camera.aspect=innerWidth/innerHeight;
+ camera.updateProjectionMatrix();
+ renderer.setSize(innerWidth,innerHeight);
+}
+window.addEventListener('resize',resize);
+
+updateDashboard();
+updateMission();
+animate();
 </script>
 </body>
 </html>

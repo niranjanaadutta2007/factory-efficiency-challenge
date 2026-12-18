@@ -4,156 +4,332 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Factory Zero | Open Factory Crisis</title>
+<title>FACTORY ZERO | Open Factory Crisis</title>
+
 <style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
 *{box-sizing:border-box}
-body{margin:0;overflow:hidden;background:#101b2b;color:white;font-family:Arial,sans-serif}
-canvas{display:block}
-#hud{position:fixed;inset:0;pointer-events:none}
-.panel{background:rgba(10,20,35,.88);border:1px solid #45617e;border-radius:12px;padding:13px;backdrop-filter:blur(8px)}
-#top{position:absolute;top:15px;left:15px;right:15px;display:flex;justify-content:space-between;gap:12px}
-#brand{font-size:19px;font-weight:bold;letter-spacing:2px}
-#stats{display:flex;gap:8px;flex-wrap:wrap}
-.stat{min-width:105px;font-size:11px;color:#b9c9dc}
-.stat b{display:block;color:#fff;font-size:17px;margin-top:4px}
-#alert{position:absolute;top:95px;left:50%;transform:translateX(-50%);text-align:center;width:min(520px,90%)}
-#alert strong{color:#ff7272;letter-spacing:2px}
-#objective{position:absolute;left:15px;bottom:18px;width:min(330px,90%)}
-#objective h3{margin:0 0 8px;color:#7edbff}
-#objective p{font-size:13px;line-height:1.5;color:#d7e3f0;margin:5px 0}
-#nearby{position:absolute;bottom:25px;left:50%;transform:translateX(-50%);font-size:13px;color:#fff;text-align:center}
-#controls{position:absolute;right:15px;bottom:18px;font-size:11px;line-height:1.8;color:#c2d1e1}
-#dialogue,#briefing,#report,#mapPanel,#pause{
- position:fixed;inset:0;display:none;align-items:center;justify-content:center;
- background:rgba(2,8,18,.78);pointer-events:auto;padding:16px
+body{
+ margin:0;
+ overflow:hidden;
+ background:#101827;
+ color:white;
+ font-family:Inter,Arial,sans-serif;
 }
-.modal{width:min(650px,96%);max-height:90vh;overflow:auto;background:#15263b;
- border:1px solid #52708f;border-radius:18px;padding:24px;box-shadow:0 20px 80px #000}
-.modal h1{font-size:25px;margin:0 0 8px}
-.modal h2{font-size:18px;color:#83d9ff;margin:18px 0 7px}
-.modal p{font-size:14px;line-height:1.6;color:#d5e0ed}
-.line{background:#203852;padding:11px 13px;border-radius:10px;margin:8px 0;font-size:14px;line-height:1.5}
-.line b{color:#8ddcff}
-button{border:0;border-radius:9px;padding:12px 16px;margin:5px 4px 0 0;
- background:#42b7e9;color:#071522;font-weight:bold;cursor:pointer}
-button:hover{filter:brightness(1.15)}
-button.secondary{background:#304a65;color:white}
-.choice{display:block;width:100%;text-align:left;margin:8px 0;background:#25435e;color:white;
- border:1px solid #466681;line-height:1.4}
-.choice:hover{background:#326184}
-#mapList{display:grid;grid-template-columns:1fr 1fr;gap:9px}
-.mapItem{padding:12px;background:#203852;border-radius:9px;font-size:13px}
-.small{font-size:11px!important;color:#9eb2c9!important}
-#toast{position:absolute;top:155px;left:50%;transform:translateX(-50%);
- background:#122b40;border:1px solid #6bc9ec;padding:10px 16px;border-radius:10px;
- display:none;font-size:13px}
-@media(max-width:650px){
- #top{flex-direction:column}
- #stats{max-width:100%}
- #objective{width:220px;bottom:12px}
- #controls{font-size:9px;right:8px}
- #mapList{grid-template-columns:1fr}
+canvas{display:block}
+
+#hud{
+ position:absolute;
+ top:18px;
+ left:18px;
+ width:290px;
+ padding:17px;
+ background:rgba(12,22,38,.91);
+ border:1px solid #34445d;
+ border-radius:13px;
+ z-index:5;
+}
+.brand{
+ font-size:19px;
+ font-weight:800;
+ letter-spacing:2px;
+ color:#67c7ff;
+}
+.subbrand{
+ color:#a8b6c9;
+ font-size:10px;
+ letter-spacing:2px;
+ margin-top:4px;
+}
+.stat{margin-top:13px}
+.stathead{
+ display:flex;
+ justify-content:space-between;
+ font-size:11px;
+ color:#d8e4f4;
+ margin-bottom:5px;
+}
+.bar{
+ height:6px;
+ background:#263449;
+ border-radius:8px;
+ overflow:hidden;
+}
+.fill{
+ height:100%;
+ width:70%;
+ background:#55c8ff;
+ transition:width .3s;
+}
+#instructions{
+ position:absolute;
+ left:50%;
+ bottom:20px;
+ transform:translateX(-50%);
+ background:rgba(9,17,30,.9);
+ border:1px solid #42516a;
+ border-radius:10px;
+ padding:12px 20px;
+ text-align:center;
+ font-size:12px;
+ color:#d9e8f8;
+ z-index:5;
+ white-space:nowrap;
+}
+.key{
+ display:inline-block;
+ background:#263a55;
+ border:1px solid #526987;
+ padding:3px 7px;
+ border-radius:5px;
+ margin:0 3px;
+ color:white;
+ font-weight:700;
+}
+#prompt{
+ position:absolute;
+ left:50%;
+ bottom:85px;
+ transform:translateX(-50%);
+ background:#087fb9;
+ color:white;
+ border-radius:8px;
+ padding:11px 18px;
+ font-weight:700;
+ display:none;
+ z-index:6;
+ box-shadow:0 5px 25px #0008;
+}
+#dialog{
+ position:absolute;
+ left:50%;
+ top:50%;
+ transform:translate(-50%,-50%);
+ width:min(610px,92vw);
+ max-height:85vh;
+ overflow:auto;
+ background:rgba(10,20,35,.97);
+ border:1px solid #52708f;
+ border-radius:16px;
+ padding:25px;
+ z-index:20;
+ display:none;
+ box-shadow:0 20px 70px #000b;
+}
+#dialog h2{margin:0 0 7px;color:#72ceff;font-size:21px}
+#dialog .principle{
+ color:#a9c6dc;
+ font-size:11px;
+ letter-spacing:1px;
+ text-transform:uppercase;
+ margin-bottom:17px;
+}
+.speech{
+ background:#1b2b41;
+ border-left:3px solid #58c5ff;
+ border-radius:7px;
+ padding:12px;
+ margin:10px 0;
+ font-size:13px;
+ line-height:1.6;
+}
+.speech b{color:#7bd2ff}
+.objective{
+ margin:15px 0;
+ padding:13px;
+ background:#24354a;
+ border-radius:8px;
+ font-size:13px;
+ line-height:1.5;
+}
+.choice{
+ width:100%;
+ text-align:left;
+ margin:6px 0;
+ border:1px solid #405873;
+ background:#182b42;
+ color:white;
+ padding:12px;
+ border-radius:8px;
+ cursor:pointer;
+ font:inherit;
+ font-size:12px;
+ line-height:1.5;
+}
+.choice:hover{background:#24506f;border-color:#66caff}
+#closeDialog{
+ background:#40536c;
+ color:white;
+ border:0;
+ padding:10px 18px;
+ border-radius:7px;
+ cursor:pointer;
+ margin-top:12px;
+}
+#directory,#report,#briefing,#pause{
+ position:absolute;
+ inset:0;
+ z-index:30;
+ display:none;
+ align-items:center;
+ justify-content:center;
+ background:rgba(4,10,20,.86);
+ backdrop-filter:blur(7px);
+}
+.panel{
+ width:min(680px,92vw);
+ max-height:85vh;
+ overflow:auto;
+ padding:28px;
+ background:#101f33;
+ border:1px solid #49617d;
+ border-radius:16px;
+ box-shadow:0 20px 80px #000b;
+}
+.panel h1{color:#70ccff;margin:0 0 8px;font-size:27px}
+.panel p{color:#c0cede;font-size:13px;line-height:1.7}
+.dept{
+ padding:12px;
+ margin:8px 0;
+ border-radius:8px;
+ background:#1d3048;
+ border:1px solid #354d68;
+ font-size:13px;
+}
+.dept span{color:#78d1ff;font-weight:700}
+.action{
+ background:#078ac6;
+ color:white;
+ border:0;
+ border-radius:8px;
+ padding:12px 18px;
+ font-weight:700;
+ cursor:pointer;
+ margin:8px 5px 0 0;
+}
+.secondary{background:#344a64}
+#toast{
+ position:absolute;
+ top:22px;
+ left:50%;
+ transform:translateX(-50%);
+ background:#087fb9;
+ padding:11px 18px;
+ border-radius:8px;
+ z-index:50;
+ display:none;
+ font-size:12px;
 }
 </style>
 </head>
+
 <body>
+
 <div id="hud">
- <div id="top">
-  <div class="panel">
-   <div id="brand">FACTORY ZERO</div>
-   <div style="font-size:10px;color:#8bb6d8;letter-spacing:2px">OPEN FACTORY CRISIS</div>
-  </div>
-  <div id="stats" class="panel">
-   <div class="stat">PRODUCTIVITY<b id="prod">48%</b></div>
-   <div class="stat">QUALITY<b id="quality">68%</b></div>
-   <div class="stat">MORALE<b id="morale">52%</b></div>
-   <div class="stat">COORDINATION<b id="coord">43%</b></div>
-   <div class="stat">BUDGET<b id="budget">₹50,000</b></div>
-  </div>
- </div>
- <div id="alert" class="panel">
-  <strong>⚠ FACTORY-WIDE CRISIS</strong>
-  <div style="font-size:12px;margin-top:5px">Production delays • Worker concerns • Quality risks • Shipment backlog</div>
- </div>
- <div id="objective" class="panel">
-  <h3>MANAGER'S BRIEF</h3>
-  <p>Explore the factory and speak to employees. Each group has a different workplace problem.</p>
-  <p>There is no fixed mission order. You decide which situation to investigate.</p>
-  <p class="small">Approach a group and press E to join their conversation.</p>
- </div>
- <div id="nearby"></div>
- <div id="controls" class="panel">
-  <b>CONTROLS</b><br>
-  W A S D — Move<br>
-  Mouse — Rotate camera<br>
-  Shift — Run<br>
-  E — Talk / Interact<br>
-  M — Factory map<br>
-  ESC — Pause
- </div>
- <div id="toast"></div>
-</div>
+ <div class="brand">FACTORY ZERO</div>
+ <div class="subbrand">OPEN FACTORY CRISIS PROTOCOL</div>
 
-<div id="briefing">
- <div class="modal">
-  <div class="small">MANAGEMENT SIMULATION • SCIENTIFIC MANAGEMENT</div>
-  <h1>FACTORY ZERO: OPEN FACTORY CRISIS</h1>
-  <p>You are the newly appointed factory manager. The factory is falling behind schedule. Different departments are experiencing problems, and an important customer contract is at risk.</p>
-  <p>Your task is to explore the factory, listen to employees, understand the situations and make decisions using F.W. Taylor's five principles of Scientific Management.</p>
-  <h2>Your objective</h2>
-  <p>Improve productivity, maintain quality, support employees and restore coordination. You may investigate the five situations in any order.</p>
-  <button onclick="startGame()">ENTER FACTORY</button>
+ <div class="stat">
+  <div class="stathead"><span>PRODUCTIVITY</span><b id="productivity">55</b></div>
+  <div class="bar"><div class="fill" id="productivityBar"></div></div>
+ </div>
+ <div class="stat">
+  <div class="stathead"><span>PRODUCT QUALITY</span><b id="quality">70</b></div>
+  <div class="bar"><div class="fill" id="qualityBar"></div></div>
+ </div>
+ <div class="stat">
+  <div class="stathead"><span>EMPLOYEE MORALE</span><b id="morale">50</b></div>
+  <div class="bar"><div class="fill" id="moraleBar"></div></div>
+ </div>
+ <div class="stat">
+  <div class="stathead"><span>COORDINATION</span><b id="coordination">45</b></div>
+  <div class="bar"><div class="fill" id="coordinationBar"></div></div>
+ </div>
+ <div class="stat">
+  <div class="stathead"><span>DEPARTMENTS RESOLVED</span><b id="resolved">0 / 5</b></div>
  </div>
 </div>
 
-<div id="dialogue">
- <div class="modal">
-  <div class="small" id="dialogueTag">EMPLOYEE DISCUSSION</div>
-  <h1 id="dialogueTitle"></h1>
-  <div id="conversation"></div>
-  <div id="managerPrompt"></div>
-  <div id="choices"></div>
-  <button class="secondary" id="closeDialogue" onclick="closeDialogue()">Leave discussion</button>
- </div>
+<div id="prompt">PRESS E TO INTERACT</div>
+
+<div id="instructions">
+ <span class="key">W A S D</span> Move
+ <span class="key">MOUSE</span> Rotate camera
+ <span class="key">SHIFT</span> Run
+ <span class="key">E</span> Interact
+ <span class="key">M</span> Factory directory
+ <span class="key">ESC</span> Pause
 </div>
 
-<div id="mapPanel">
- <div class="modal">
+<div id="dialog">
+ <h2 id="dialogTitle"></h2>
+ <div class="principle" id="dialogPrinciple"></div>
+ <div id="dialogContent"></div>
+ <div class="objective" id="objective"></div>
+ <div id="choices"></div>
+ <button id="closeDialog" onclick="closeDialogue()">Close conversation</button>
+</div>
+
+<div id="directory">
+ <div class="panel">
   <h1>FACTORY DIRECTORY</h1>
-  <p>These are the workplace situations currently happening around the factory. You can visit them in any order.</p>
-  <div id="mapList"></div>
-  <button onclick="closeMap()">Return to factory</button>
+  <p>Explore the factory freely. Every department can be visited independently. There is no compulsory order.</p>
+  <div id="departmentList"></div>
+  <button class="action" onclick="closeDirectory()">Return to factory</button>
  </div>
 </div>
 
 <div id="pause">
- <div class="modal">
+ <div class="panel">
   <h1>GAME PAUSED</h1>
-  <p>Take a moment to review your progress.</p>
-  <button onclick="resumeGame()">RESUME</button>
-  <button class="secondary" onclick="openMap()">FACTORY DIRECTORY</button>
+  <p>Your factory remains in crisis. Resume when ready.</p>
+  <button class="action" onclick="resumeGame()">Resume game</button>
+  <button class="action secondary" onclick="openDirectory()">Factory directory</button>
+ </div>
+</div>
+
+<div id="briefing">
+ <div class="panel">
+  <h1>FACTORY CRISIS DETECTED</h1>
+  <p>
+   Production is falling behind schedule. Departments are experiencing
+   communication problems, employees lack training, and quality control
+   is under pressure.
+  </p>
+  <p>
+   You have been appointed as the factory manager. Your task is to
+   investigate the workplace, understand employee concerns and apply
+   the five principles of F.W. Taylor's Scientific Management Theory.
+  </p>
+  <p><b>Important:</b> You are free to visit any department in any order.
+   There is no fixed mission sequence.</p>
+  <button class="action" onclick="startGame()">ENTER FACTORY</button>
  </div>
 </div>
 
 <div id="report">
- <div class="modal">
-  <div class="small">FACTORY MANAGEMENT SUMMARY</div>
-  <h1>YOUR MANAGEMENT REPORT</h1>
-  <p id="reportText"></p>
-  <div id="reportStats"></div>
-  <button onclick="resumeGame()">RETURN TO FACTORY</button>
+ <div class="panel">
+  <h1>FACTORY PERFORMANCE REPORT</h1>
+  <p>All five workplace situations have been addressed.</p>
+  <div id="finalStats"></div>
+  <p id="finalMessage"></p>
+  <button class="action" onclick="location.reload()">Restart factory</button>
  </div>
 </div>
+
+<div id="toast"></div>
 
 <script type="module">
 import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
 
-const scene=new THREE.Scene();
-scene.background=new THREE.Color(0x8299aa);
-scene.fog=new THREE.Fog(0x8299aa,28,85);
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0x9eb4c5);
+scene.fog = new THREE.Fog(0x9eb4c5, 35, 95);
 
-const camera=new THREE.PerspectiveCamera(65,innerWidth/innerHeight,.1,150);
-const renderer=new THREE.WebGLRenderer({antialias:true});
+const camera = new THREE.PerspectiveCamera(65,innerWidth/innerHeight,.1,150);
+
+const renderer = new THREE.WebGLRenderer({antialias:true});
 renderer.setSize(innerWidth,innerHeight);
 renderer.setPixelRatio(Math.min(devicePixelRatio,2));
 renderer.shadowMap.enabled=true;
@@ -161,467 +337,662 @@ renderer.shadowMap.type=THREE.PCFSoftShadowMap;
 renderer.outputColorSpace=THREE.SRGBColorSpace;
 document.body.appendChild(renderer.domElement);
 
-scene.add(new THREE.HemisphereLight(0xc8e2ff,0x3c4550,2));
-const sun=new THREE.DirectionalLight(0xffe8c7,2.2);
-sun.position.set(-12,24,10);
+scene.add(new THREE.HemisphereLight(0xffffff,0x647080,2));
+
+const sun = new THREE.DirectionalLight(0xffffff,2.2);
+sun.position.set(-15,30,15);
 sun.castShadow=true;
 sun.shadow.mapSize.set(2048,2048);
 scene.add(sun);
 
-const mat=(color,rough=.8)=>new THREE.MeshStandardMaterial({color,roughness:rough});
-const floorMat=mat(0x65717a);
-const blue=mat(0x1d5c8d),dark=mat(0x182b3d),yellow=mat(0xf2c94c);
-const white=mat(0xe7edf2),black=mat(0x20252a),skin1=mat(0xc98e69);
-const skin2=mat(0x986444),hair=mat(0x251b18),red=mat(0xb94a48);
-const green=mat(0x438c70),purple=mat(0x7557a6),orange=mat(0xc77d39);
+const mat=(color,roughness=.8)=>new THREE.MeshStandardMaterial({color,roughness});
 
-function box(parent,x,y,z,sx,sy,sz,material){
- const m=new THREE.Mesh(new THREE.BoxGeometry(sx,sy,sz),material);
- m.position.set(x,y,z);m.castShadow=true;m.receiveShadow=true;parent.add(m);return m;
+const floorMat=mat(0x536171);
+const wallMat=mat(0x8596a5);
+const darkMat=mat(0x253449);
+const blueMat=mat(0x1684bd);
+const metalMat=mat(0x718797);
+const yellowMat=mat(0xe5b83d);
+const greenMat=mat(0x38a77b);
+
+function box(w,h,d,material,x,y,z){
+ const mesh=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),material);
+ mesh.position.set(x,y,z);
+ mesh.castShadow=true;
+ mesh.receiveShadow=true;
+ scene.add(mesh);
+ return mesh;
 }
-function cylinder(parent,x,y,z,r1,r2,h,material){
- const m=new THREE.Mesh(new THREE.CylinderGeometry(r1,r2,h,16),material);
- m.position.set(x,y,z);m.castShadow=true;parent.add(m);return m;
+
+function cylinder(radius,height,material,x,y,z){
+ const mesh=new THREE.Mesh(new THREE.CylinderGeometry(radius,radius,height,16),material);
+ mesh.position.set(x,y,z);
+ mesh.castShadow=true;
+ scene.add(mesh);
+ return mesh;
 }
-function sphere(parent,x,y,z,r,material){
- const m=new THREE.Mesh(new THREE.SphereGeometry(r,16,12),material);
- m.position.set(x,y,z);m.castShadow=true;parent.add(m);return m;
+
+// Factory floor
+box(62,.5,58,floorMat,0,-.35,0);
+
+// Floor markings
+for(let x=-25;x<=25;x+=5){
+ box(.035,.015,54,mat(0x8996a0),x,-.08,0);
 }
-function label(text,x,y,z,color='#ffffff'){
- const c=document.createElement('canvas');c.width=512;c.height=128;
- const ctx=c.getContext('2d');
- ctx.fillStyle='rgba(8,18,30,.85)';ctx.fillRect(0,0,512,128);
- ctx.font='bold 36px Arial';ctx.textAlign='center';ctx.fillStyle=color;
- ctx.fillText(text,256,78);
- const texture=new THREE.CanvasTexture(c);
+for(let z=-24;z<=24;z+=5){
+ box(60,.015,.035,mat(0x8996a0),0,-.08,z);
+}
+
+// Factory walls and windows
+box(62,7,1,wallMat,0,3.2,-29);
+box(1,7,58,wallMat,-31,3.2,0);
+box(1,7,58,wallMat,31,3.2,0);
+
+for(let x=-25;x<=25;x+=10){
+ box(5,2,.12,mat(0x8dd5e8),x,4.4,-28.45);
+}
+
+// Main support pillars
+for(let x=-28;x<=28;x+=14){
+ for(let z=-25;z<=25;z+=25){
+  box(.8,6,.8,darkMat,x,3,z);
+ }
+}
+
+// Lights
+for(let x=-20;x<=20;x+=10){
+ box(4,.15,.7,mat(0xf5f3d5),x,6.5,0);
+}
+
+// Conveyor machine
+function machine(x,z){
+ box(5,1,2.1,darkMat,x,1,z);
+ box(5,.15,2.1,metalMat,x,1.6,z);
+ for(let i=-2;i<=2;i+=.8){
+  cylinder(.17,.15,metalMat,x+i,1.4,z-1.05).rotation.z=Math.PI/2;
+  cylinder(.17,.15,metalMat,x+i,1.4,z+1.05).rotation.z=Math.PI/2;
+ }
+ box(.5,2.3,.5,blueMat,x-2,2,z);
+ box(.5,2.3,.5,blueMat,x+2,2,z);
+}
+
+// Machine sections
+machine(-19,-13);
+machine(0,-15);
+machine(19,-13);
+machine(-19,14);
+machine(19,14);
+
+// Warehouse racks
+for(let x=12;x<=25;x+=6){
+ box(.4,5,5,blueMat,x,2.5,22);
+ for(let y=1;y<=4;y+=1.5){
+  box(.6,.18,5,yellowMat===null?metalMat:metalMat,x,y,22);
+ }
+}
+
+// Work tables
+function table(x,z){
+ box(3,.25,1.8,metalMat,x,1,z);
+ for(let dx of [-1.3,1.3]){
+  for(let dz of [-.7,.7]){
+   box(.15,1,.15,darkMat,x+dx,.5+1,z+dz);
+  }
+ }
+}
+table(-19,-10);
+table(0,-12);
+table(19,-10);
+table(-19,17);
+table(19,17);
+
+// Department signs
+function makeLabel(text,x,z,color='#10263b',size=54){
+ const canvas=document.createElement('canvas');
+ canvas.width=512;canvas.height=100;
+ const ctx=canvas.getContext('2d');
+ ctx.fillStyle='rgba(255,255,255,.92)';
+ ctx.fillRect(0,0,512,100);
+ ctx.fillStyle=color;
+ ctx.font=`bold ${size}px Arial`;
+ ctx.textAlign='center';
+ ctx.textBaseline='middle';
+ ctx.fillText(text,256,52);
+ const texture=new THREE.CanvasTexture(canvas);
  const sprite=new THREE.Sprite(new THREE.SpriteMaterial({map:texture,transparent:true}));
- sprite.position.set(x,y,z);sprite.scale.set(4.2,1.05,1);scene.add(sprite);return sprite;
+ sprite.position.set(x,5,z);
+ sprite.scale.set(8,1.6,1);
+ scene.add(sprite);
+ return sprite;
 }
 
-box(scene,0,-.35,0,48,.5,48,floorMat);
-const grid=new THREE.GridHelper(48,48,0x82919b,0x78848b);
-grid.position.y=-.08;scene.add(grid);
+makeLabel('MACHINE OPERATIONS',-19,-20);
+makeLabel('MANAGEMENT',0,-22);
+makeLabel('ASSEMBLY & PACKAGING',19,-20);
+makeLabel('TRAINING & QUALITY',-19,23);
+makeLabel('WAREHOUSE & DISPATCH',19,23);
 
-// Factory walls and roof supports
-for(let x=-23;x<=23;x+=11){
- box(scene,x,5,-23,.35,10,.35,dark);
- box(scene,x,5,23,.35,10,.35,dark);
-}
-for(let z=-23;z<=23;z+=11){
- box(scene,-23,5,z,.35,10,.35,dark);
- box(scene,23,5,z,.35,10,.35,dark);
-}
-for(let x=-20;x<=20;x+=10)box(scene,x,10,0,.25,.25,46,white);
-for(let z=-20;z<=20;z+=10)box(scene,0,10,z,46,.25,.25,white);
+// Character creation
+const people=[];
 
-// Department signs and floor areas
-const departments=[
- {x:-14,z:-13,name:'TIME & MOTION LAB',color:'#67d5ff'},
- {x:0,z:-14,name:'WORKER RELATIONS',color:'#f1bd6a'},
- {x:14,z:-12,name:'ASSEMBLY & PACKAGING',color:'#8ee0a4'},
- {x:-13,z:13,name:'QUALITY TRAINING',color:'#c5a2ff'},
- {x:14,z:13,name:'DISPATCH WAREHOUSE',color:'#ff9c75'}
-];
-departments.forEach(d=>{
- box(scene,d.x,.03,d.z,8,.08,7,mat(0x465967));
- label(d.name,d.x,3.5,d.z-3,d.color);
-});
+function person(name,gender,x,z,shirtColor,hairColor,manager=false){
+ const group=new THREE.Group();
+ group.position.set(x,0,z);
 
-// Machines and conveyor belts
-function machine(x,z,color=0x3e596d){
- box(scene,x,1.1,z,3,2.2,2,mat(color));
- box(scene,x,2.3,z,2.2,.25,1.5,yellow);
- cylinder(scene,x,1.1,z+1.08,.42,.42,.18,black);
- sphere(scene,x,2.65,z,.22,red);
-}
-machine(-14,-13,0x37617b);
-machine(-10,-14,0x496a7c);
-machine(-14,-10,0x3d566d);
-machine(0,-14,0x586a7c);
-machine(14,-12,0x3d6670);
-machine(-13,13,0x4d6377);
-machine(14,13,0x5b6573);
+ const skin=mat(0xdba77f);
+ const shirt=mat(shirtColor);
+ const trousers=mat(manager?0x172b46:0x303d50);
+ const hair=mat(hairColor);
+ const shoes=mat(0x17202b);
 
-function conveyor(x,z,length=7){
- box(scene,x,.55,z,length,.35,1.6,dark);
- for(let i=0;i<8;i++){
-  const roller=cylinder(scene,x-length/2+i*length/7,.55,z,.18,.18,1.55,black);
-  roller.rotation.x=Math.PI/2;
- }
- for(let i=0;i<4;i++){
-  box(scene,x-length/2+i*1.8,1,z,.8,.8,.8,mat(0xc18b49));
- }
-}
-conveyor(5,-12,7);
-conveyor(14,-9,7);
-conveyor(13,13,8);
-
-function createPerson(name,gender,shirt,skin,px,pz){
- const root=new THREE.Group();root.position.set(px,0,pz);scene.add(root);
- const body=box(root,0,1.25,0,.72,.95,.42,mat(shirt));
- const head=sphere(root,0,2.05,0,.38,mat(skin));
- // Hair and facial features
- if(gender==='female'){
-  sphere(root,0,2.34,0,.39,mat(0x2b1c18));
-  box(root,-.35,2.02,0,.16,.62,.25,mat(0x2b1c18));
-  box(root,.35,2.02,0,.16,.62,.25,mat(0x2b1c18));
- }else{
-  sphere(root,0,2.29,0,.34,mat(0x30221d));
- }
- sphere(root,-.13,2.08,.32,.045,white);
- sphere(root,.13,2.08,.32,.045,white);
- sphere(root,-.13,2.08,.36,.018,black);
- sphere(root,.13,2.08,.36,.018,black);
- box(root,0,1.94,.34,.12,.035,.04,black);
- // Arms
- const armL=box(root,-.52,1.35,0,.19,.72,.2,mat(skin));
- const armR=box(root,.52,1.35,0,.19,.72,.2,mat(skin));
- armL.rotation.z=-.12;armR.rotation.z=.12;
  // Legs
- box(root,-.2,.43,0,.24,.75,.27,dark);
- box(root,.2,.43,0,.24,.75,.27,dark);
- // Hard hat
- const hat=cylinder(root,0,2.43,0,.34,.34,.12,yellow);
- hat.scale.set(1.15,.55,1.05);
- // Name sign
- const nameSprite=label(name,px,3.1,pz,'#ffffff');
- return {root,name,gender,body,head,armL,armR,nameSprite};
+ for(const side of [-1,1]){
+  const leg=new THREE.Mesh(new THREE.BoxGeometry(.32,.9,.35),trousers);
+  leg.position.set(side*.22,.65,0);
+  leg.castShadow=true;
+  group.add(leg);
+
+  const foot=new THREE.Mesh(new THREE.BoxGeometry(.36,.2,.55),shoes);
+  foot.position.set(side*.22,.18,-.08);
+  group.add(foot);
+ }
+
+ // Body
+ const body=new THREE.Mesh(new THREE.BoxGeometry(.9,1.05,.48),shirt);
+ body.position.y=1.55;
+ body.castShadow=true;
+ group.add(body);
+
+ // Arms
+ for(const side of [-1,1]){
+  const arm=new THREE.Mesh(new THREE.BoxGeometry(.25,.85,.28),shirt);
+  arm.position.set(side*.58,1.55,0);
+  arm.rotation.z=side*.12;
+  arm.castShadow=true;
+  group.add(arm);
+ }
+
+ // Head
+ const head=new THREE.Mesh(new THREE.SphereGeometry(.38,20,16),skin);
+ head.position.y=2.35;
+ head.castShadow=true;
+ group.add(head);
+
+ // Hair
+ const hairCap=new THREE.Mesh(
+  new THREE.SphereGeometry(.4,20,12,0,Math.PI*2,0,Math.PI/2),
+  hair
+ );
+ hairCap.position.y=2.48;
+ group.add(hairCap);
+
+ if(gender==='female'){
+  const hairBack=new THREE.Mesh(new THREE.BoxGeometry(.58,.75,.22),hair);
+  hairBack.position.set(0,2.15,-.2);
+  group.add(hairBack);
+ }
+
+ // Eyes
+ for(const side of [-1,1]){
+  const eye=new THREE.Mesh(new THREE.SphereGeometry(.035,8,8),mat(0x17202b));
+  eye.position.set(side*.13,2.38,.34);
+  group.add(eye);
+ }
+
+ // Name label
+ const canvas=document.createElement('canvas');
+ canvas.width=256;canvas.height=64;
+ const ctx=canvas.getContext('2d');
+ ctx.fillStyle='rgba(9,20,35,.88)';
+ ctx.fillRect(0,0,256,64);
+ ctx.fillStyle='#ffffff';
+ ctx.font='bold 30px Arial';
+ ctx.textAlign='center';
+ ctx.fillText(name,128,43);
+
+ const texture=new THREE.CanvasTexture(canvas);
+ const sprite=new THREE.Sprite(new THREE.SpriteMaterial({map:texture,transparent:true}));
+ sprite.position.set(0,3.25,0);
+ sprite.scale.set(2.3,.58,1);
+ group.add(sprite);
+
+ scene.add(group);
+
+ const character={name,gender,group,baseY:0,phase:Math.random()*6};
+ people.push(character);
+ return character;
 }
 
-// Manager is female
-const manager=createPerson('MANAGER','female',0x176da5,0xc98e69,0,5);
-manager.root.scale.setScalar(1.05);
+// Manager: one playable character
+const manager=person('MANAGER','female',0,5,0x1689c5,0x29202b,true);
 
-// Employee characters
-const characters={
- Aisha:createPerson('AISHA','female',0x2d9b86,0xb97b59,-15,-11),
- Rahul:createPerson('RAHUL','male',0x3f78a9,0x986444,-12,-14),
- Meera:createPerson('MEERA','female',0x9a5b9d,0xc98e69,2,-12),
- Arjun:createPerson('ARJUN','male',0xc17b3e,0x986444,-1,-15),
- Priya:createPerson('PRIYA','female',0x398baf,0xb97b59,-14,14),
- Kabir:createPerson('KABIR','male',0x527c54,0x986444,12,15)
-};
+// Employee pairs: separate character instances for every situation.
+// All five pairs are physically present at the same time.
 
-// Five open, independent situations. No sequence number is used.
 const situations=[
  {
-  id:'methods',names:['Aisha','Rahul'],title:'Different Methods, Lost Time',
-  principle:'SCIENCE, NOT RULE OF THUMB',
-  objective:'Study the task and introduce a scientifically tested standard method.',
-  x:-13,z:-12,
+  id:'machine',
+  title:'Machine Operations',
+  principle:'Science, Not Rule of Thumb',
+  x:-19,z:-13,
+  employees:[
+   {name:'Aisha',gender:'female',x:-20.3,z:-11.7,color:0x8c4cb5,hair:0x201820},
+   {name:'Rahul',gender:'male',x:-17.3,z:-14.3,color:0x287eae,hair:0x241b17}
+  ],
   lines:[
    ['Aisha','We are losing time because everyone follows a different method.'],
    ['Rahul','Nobody has studied which process is actually the most efficient.']
   ],
-  manager:'What do you think would help us identify the best working method?',
+  objective:'Study the task and introduce a scientifically tested standard method.',
   choices:[
-   {t:'Observe the task, compare methods and test the most efficient process.',p:12,q:3,m:2,c:5,b:-3000,feedback:'You studied the task and introduced a standard method based on evidence.'},
-   {t:'Allow every worker to continue using their personal method.',p:-5,q:0,m:0,c:-3,b:0,feedback:'The inconsistent methods continue to waste time.'},
-   {t:'Increase the speed target without studying the process.',p:-3,q:-5,m:-5,c:-2,b:-1000,feedback:'Higher pressure without process improvement creates further problems.'}
+   {text:'Observe the task, measure each step and establish the most efficient standard method.',impact:[15,8,3,5],feedback:'You introduced a measured and tested method instead of relying on guesswork.'},
+   {text:'Allow every worker to continue using their personal method.',impact:[-5,0,0,-5],feedback:'Different methods continue to create inconsistency.'},
+   {text:'Increase production targets without studying the process.',impact:[3,-8,-5,0],feedback:'Higher targets without process analysis increase pressure and errors.'}
   ]
  },
  {
-  id:'harmony',names:['Meera','Arjun'],title:'Targets and Workplace Disagreement',
-  principle:'HARMONY, NOT DISCORD',
-  objective:'Bring both employees together and resolve the workplace disagreement.',
-  x:0,z:-13,
+  id:'management',
+  title:'Management Office',
+  principle:'Harmony, Not Discord',
+  x:0,z:-15,
+  employees:[
+   {name:'Meera',gender:'female',x:-1.4,z:-13.5,color:0xc15c8c,hair:0x261b20},
+   {name:'Arjun',gender:'male',x:1.4,z:-16.5,color:0x398a72,hair:0x201b16}
+  ],
   lines:[
    ['Meera','The targets are unreasonable, and nobody listens to our concerns!'],
    ['Arjun','My department is being blamed for everything. We need a fair solution.']
   ],
-  manager:'How will you understand both sides and create a fair working arrangement?',
+  objective:'Bring both employees together and resolve the workplace disagreement.',
   choices:[
-   {t:'Hear both employees, review the targets and agree on a fair plan together.',p:4,q:2,m:13,c:8,b:-2000,feedback:'Both employees were heard, and a fair agreement improved workplace harmony.'},
-   {t:'Blame one department and demand immediate results.',p:-3,q:-2,m:-12,c:-8,b:0,feedback:'The disagreement becomes worse because neither side feels heard.'},
-   {t:'Ignore the disagreement and focus only on output.',p:-5,q:-2,m:-8,c:-7,b:0,feedback:'The conflict remains and continues to affect teamwork.'}
+   {text:'Listen to both sides, discuss the causes and agree on fair targets together.',impact:[5,2,15,8],feedback:'You encouraged mutual understanding and cooperation between workers and management.'},
+   {text:'Blame one department and demand immediate results.',impact:[-4,-4,-12,-6],feedback:'Blame increases disagreement and reduces morale.'},
+   {text:'Ignore the disagreement and continue production.',impact:[-5,0,-8,-8],feedback:'The conflict remains unresolved and affects performance.'}
   ]
  },
  {
-  id:'coordination',names:['Rahul','Meera'],title:'Assembly and Packaging Mismatch',
-  principle:'COOPERATION, NOT INDIVIDUALISM',
-  x:13,z:-11,
-  objective:'Coordinate the production and packaging departments.',
+  id:'assembly',
+  title:'Assembly & Packaging',
+  principle:'Cooperation, Not Individualism',
+  x:19,z:-13,
+  employees:[
+   {name:'Rahul',gender:'male',x:17.3,z:-11.7,color:0x287eae,hair:0x241b17},
+   {name:'Meera',gender:'female',x:20.7,z:-14.3,color:0xc15c8c,hair:0x261b20}
+  ],
   lines:[
    ['Rahul','Assembly is producing components, but packaging does not need this batch yet.'],
    ['Meera','My team is waiting for the correct products. We need one shared schedule.']
   ],
-  manager:'What can you introduce so that both departments work according to the same plan?',
+  objective:'Coordinate the production and packaging departments.',
   choices:[
-   {t:'Create one shared production schedule and coordinate batch requirements.',p:9,q:3,m:4,c:14,b:-2500,feedback:'Assembly and packaging now follow a shared schedule.'},
-   {t:'Tell assembly to continue producing without checking packaging needs.',p:-4,q:-2,m:-2,c:-10,b:0,feedback:'More products accumulate in the wrong place.'},
-   {t:'Ask packaging to solve the problem independently.',p:-3,q:0,m:-3,c:-8,b:-500,feedback:'The departments remain disconnected.'}
+   {text:'Create one shared production schedule and coordinate both departments.',impact:[8,5,6,16],feedback:'Assembly and packaging now work according to a common plan.'},
+   {text:'Allow both departments to plan independently.',impact:[-8,-2,-3,-12],feedback:'Independent planning continues to create delays.'},
+   {text:'Ask packaging to work faster without changing the schedule.',impact:[2,-5,-5,-6],feedback:'The underlying coordination problem remains.'}
   ]
  },
  {
-  id:'training',names:['Priya','Rahul'],title:'Updated Quality Inspection Training',
-  principle:'DEVELOPMENT OF EACH WORKER',
-  x:-13,z:13,
-  objective:'Assess employee skills and organise practical training.',
+  id:'training',
+  title:'Training & Quality',
+  principle:'Development of Each Worker',
+  x:-19,z:14,
+  employees:[
+   {name:'Priya',gender:'female',x:-20.5,z:12.7,color:0xb16d43,hair:0x241a16},
+   {name:'Rahul',gender:'male',x:-17.3,z:15.3,color:0x287eae,hair:0x241b17}
+  ],
   lines:[
    ['Priya','Rahul is capable, but he has not been trained on the new inspection method.'],
    ['Rahul','I want to do the job correctly. I just need proper guidance.']
   ],
-  manager:'How can we help Rahul gain the skills needed for the updated inspection process?',
+  objective:'Assess employee skills and organise practical training.',
   choices:[
-   {t:'Assess his skills and arrange practical demonstrations with supervised practice.',p:4,q:14,m:9,c:4,b:-4000,feedback:'Rahul receives practical guidance and can apply the updated inspection method.'},
-   {t:'Expect Rahul to learn the new method without assistance.',p:-3,q:-9,m:-7,c:-2,b:0,feedback:'Without training, mistakes may continue.'},
-   {t:'Move Rahul to another task without assessing his abilities.',p:-2,q:-4,m:-4,c:-3,b:-1000,feedback:'The underlying training need has not been addressed.'}
+   {text:'Assess Rahul’s skills and provide practical training with guidance.',impact:[7,16,12,5],feedback:'You invested in employee development and improved quality skills.'},
+   {text:'Replace Rahul instead of providing training.',impact:[-5,-2,-10,-3],feedback:'You lost an opportunity to develop an existing worker.'},
+   {text:'Ask Rahul to inspect products without training.',impact:[3,-15,-5,0],feedback:'Untrained inspection can allow defects to pass.'}
   ]
  },
  {
-  id:'dispatch',names:['Kabir','Arjun'],title:'Delayed Shipment and Customer Contract',
-  principle:'MAXIMUM OUTPUT, NOT RESTRICTED OUTPUT',
-  x:14,z:13,
-  objective:'Recover the delivery schedule while maintaining product quality.',
+  id:'warehouse',
+  title:'Warehouse & Dispatch',
+  principle:'Maximum Output, Not Restricted Output',
+  x:19,z:14,
+  employees:[
+   {name:'Kabir',gender:'male',x:17.3,z:12.7,color:0x9b7043,hair:0x211a16},
+   {name:'Arjun',gender:'male',x:20.7,z:15.3,color:0x398a72,hair:0x201b16}
+  ],
   lines:[
    ['Kabir','The delivery is already late. We need to recover the schedule.'],
    ['Arjun','But rushing the products without proper checks could create more defects.']
   ],
-  manager:'How will you recover the schedule without sacrificing product quality?',
+  objective:'Recover the delivery schedule while maintaining product quality.',
   choices:[
-   {t:'Review the bottleneck, organise dispatch priorities and retain quality checks.',p:12,q:8,m:3,c:7,b:-5000,feedback:'A recovery schedule improves output while protecting quality.'},
-   {t:'Skip quality checks to dispatch everything immediately.',p:9,q:-15,m:-5,c:-3,b:-1000,feedback:'Dispatch may become faster, but the risk of defective products increases.'},
-   {t:'Keep the current process unchanged and accept further delays.',p:-10,q:2,m:-2,c:-4,b:0,feedback:'The delivery delay continues.'}
+   {text:'Review workflow bottlenecks, organise resources and improve output without removing quality checks.',impact:[16,8,4,8],feedback:'You improved output through better organisation while protecting quality.'},
+   {text:'Rush every order and skip quality checks.',impact:[14,-18,-5,-2],feedback:'Output may rise temporarily, but product quality is at risk.'},
+   {text:'Restrict production to avoid all pressure.',impact:[-15,8,1,-3],feedback:'Production falls further and the delivery delay continues.'}
   ]
  }
 ];
 
-const completed=new Set();
-let stats={p:48,q:68,m:52,c:43,b:50000};
-let activeSituation=null;
-let locked=false;
-let running=false;
-let paused=false;
-let dialogueOpen=false;
-let mouseDown=false;
-let lastMouseX=0;
+situations.forEach(s=>{
+ s.actors=s.employees.map(e=>person(e.name,e.gender,e.x,e.z,e.color,e.hair));
+});
+
+// Department equipment details
+// Boxes and crates
+for(let i=0;i<7;i++){
+ const crate=box(1.2,1.2,1.2,mat(i%2?0xc38d4a:0xb8793e),13+i%3*2,.65,19+Math.floor(i/3)*2);
+ crate.rotation.y=.12*i;
+}
+
+// Additional machines and pipes
+for(let x=-24;x<=24;x+=12){
+ cylinder(.3,4,metalMat,x,2.5,0);
+ cylinder(.12,5,yellowMat,x+1,2.5,0);
+}
+
+// Player movement and camera
+const keys={};
 let yaw=0;
-let move={};
-let clock=new THREE.Clock();
+let pitch=.18;
+let dragging=false;
+let lastX=0,lastY=0;
+let paused=true;
+let activeSituation=null;
+let currentNearby=null;
+let dialogueOpen=false;
+let completed=new Set();
+
+let stats={
+ productivity:55,
+ quality:70,
+ morale:50,
+ coordination:45
+};
+
+const clamp=(v)=>Math.max(0,Math.min(100,v));
 
 function updateStats(){
- document.getElementById('prod').textContent=stats.p+'%';
- document.getElementById('quality').textContent=stats.q+'%';
- document.getElementById('morale').textContent=stats.m+'%';
- document.getElementById('coord').textContent=stats.c+'%';
- document.getElementById('budget').textContent='₹'+stats.b.toLocaleString('en-IN');
-}
-function clampStats(){
- for(const k of ['p','q','m','c'])stats[k]=Math.max(0,Math.min(100,stats[k]));
- stats.b=Math.max(0,stats.b);
- updateStats();
-}
-function toast(msg){
- const el=document.getElementById('toast');
- el.textContent=msg;el.style.display='block';
- clearTimeout(toast.timer);
- toast.timer=setTimeout(()=>el.style.display='none',2400);
-}
-function startGame(){
- document.getElementById('briefing').style.display='none';
- running=true;
- toast('Explore the factory. Every employee group is available.');
-}
-function openDialogue(s){
- if(dialogueOpen||completed.has(s.id))return;
- activeSituation=s;dialogueOpen=true;
- document.getElementById('dialogueTitle').textContent=s.title;
- document.getElementById('dialogueTag').textContent=s.principle;
- const conv=document.getElementById('conversation');
- conv.innerHTML='';
- s.lines.forEach(([name,line])=>{
-  const div=document.createElement('div');div.className='line';
-  div.innerHTML='<b>'+name+':</b> '+line;conv.appendChild(div);
- });
- const objective=document.createElement('div');objective.className='line';
- objective.innerHTML='<b>MANAGER OBJECTIVE:</b> '+s.objective;
- conv.appendChild(objective);
- document.getElementById('managerPrompt').innerHTML=
- '<h2>MANAGER JOINS THE DISCUSSION</h2><p><b>Manager:</b> '+s.manager+'</p><p class="small">Choose how you will handle the situation.</p>';
- const choices=document.getElementById('choices');choices.innerHTML='';
- s.choices.forEach((choice,i)=>{
-  const b=document.createElement('button');b.className='choice';
-  b.textContent=choice.t;b.onclick=()=>makeChoice(i);choices.appendChild(b);
- });
- document.getElementById('dialogue').style.display='flex';
-}
-function makeChoice(i){
- if(!activeSituation)return;
- const s=activeSituation;
- const choice=s.choices[i];
- stats.p+=choice.p;stats.q+=choice.q;stats.m+=choice.m;stats.c+=choice.c;
- stats.b+=choice.b;
- clampStats();
- completed.add(s.id);
- document.getElementById('conversation').innerHTML=
- '<div class="line"><b>MANAGER:</b> '+choice.feedback+'</div>';
- document.getElementById('managerPrompt').innerHTML=
- '<h2>DECISION RECORDED</h2><p>Your decision has affected the factory performance indicators.</p>';
- document.getElementById('choices').innerHTML=
- '<button onclick="finishConversation()">Continue exploring</button>';
- document.getElementById('closeDialogue').style.display='none';
- toast('Situation resolved: '+s.title);
-}
-function finishConversation(){
- document.getElementById('dialogue').style.display='none';
- document.getElementById('closeDialogue').style.display='inline-block';
- dialogueOpen=false;activeSituation=null;
- updateObjective();
-}
-function closeDialogue(){
- if(activeSituation&&completed.has(activeSituation.id)){
-  finishConversation();return;
+ for(const key of Object.keys(stats)){
+  stats[key]=clamp(stats[key]);
+  document.getElementById(key).textContent=stats[key];
+  document.getElementById(key+'Bar').style.width=stats[key]+'%';
  }
- document.getElementById('dialogue').style.display='none';
- dialogueOpen=false;activeSituation=null;
-}
-function updateObjective(){
- const left=situations.length-completed.size;
- document.getElementById('objective').innerHTML=
- '<h3>MANAGER STATUS</h3><p>'+completed.size+' of 5 workplace situations resolved.</p>'+
- '<p>'+left+' situation(s) remain. Explore freely and choose your next discussion.</p>'+
- '<p class="small">Press M to see the factory directory.</p>';
- if(completed.size===5)showReport();
-}
-function showReport(){
- const average=Math.round((stats.p+stats.q+stats.m+stats.c)/4);
- document.getElementById('reportText').textContent=
- 'You have investigated all five workplace situations. Your final performance score is '+average+'%. Your decisions demonstrate how scientific methods, harmony, cooperation, employee development and productive output influence a factory.';
- document.getElementById('reportStats').innerHTML=
- '<div class="line">Productivity: '+stats.p+'%</div>'+
- '<div class="line">Quality: '+stats.q+'%</div>'+
- '<div class="line">Worker morale: '+stats.m+'%</div>'+
- '<div class="line">Coordination: '+stats.c+'%</div>'+
- '<div class="line">Remaining budget: ₹'+stats.b.toLocaleString('en-IN')+'</div>';
- document.getElementById('report').style.display='flex';
-}
-function openMap(){
- if(dialogueOpen)return;
- paused=true;document.getElementById('mapPanel').style.display='flex';
- const list=document.getElementById('mapList');list.innerHTML='';
- situations.forEach(s=>{
-  const item=document.createElement('div');item.className='mapItem';
-  item.innerHTML='<b>'+s.names.join(' & ')+'</b><br>'+s.title+
-   '<br><span class="small">'+(completed.has(s.id)?'RESOLVED':'AVAILABLE TO VISIT')+'</span>';
-  list.appendChild(item);
- });
-}
-function closeMap(){
- document.getElementById('mapPanel').style.display='none';paused=false;
-}
-function resumeGame(){
- document.getElementById('pause').style.display='none';
- document.getElementById('report').style.display='none';
- paused=false;
-}
-function pauseGame(){
- if(dialogueOpen)return;
- paused=true;document.getElementById('pause').style.display='flex';
-}
-window.startGame=startGame;window.closeDialogue=closeDialogue;
-window.finishConversation=finishConversation;window.openMap=openMap;
-window.closeMap=closeMap;window.resumeGame=resumeGame;
-
-// Keyboard controls
-addEventListener('keydown',e=>{
- const key=e.key.toLowerCase();move[key]=true;
- if(key==='e'&&!dialogueOpen&&!paused)interact();
- if(key==='m'&&!dialogueOpen)openMap();
- if(key==='escape'&&!dialogueOpen&&!paused)pauseGame();
-});
-addEventListener('keyup',e=>move[e.key.toLowerCase()]=false);
-
-// Mouse camera
-renderer.domElement.addEventListener('mousedown',e=>{mouseDown=true;lastMouseX=e.clientX});
-addEventListener('mouseup',()=>mouseDown=false);
-addEventListener('mousemove',e=>{
- if(mouseDown&&!dialogueOpen&&!paused){
-  yaw-=(e.clientX-lastMouseX)*.004;
-  lastMouseX=e.clientX;
- }
-});
-
-// Touch/mouse interaction is keyboard based; camera movement remains available by drag.
-function interact(){
- let nearest=null,dist=3.4;
- for(const s of situations){
-  if(completed.has(s.id))continue;
-  const d=Math.hypot(manager.root.position.x-s.x,manager.root.position.z-s.z);
-  if(d<dist){nearest=s;dist=d;}
- }
- if(nearest)openDialogue(nearest);
- else toast('Move closer to an employee group to join their discussion.');
+ document.getElementById('resolved').textContent=completed.size+' / 5';
 }
 
-const clock2=new THREE.Clock();
-function updatePlayer(dt){
- if(!running||paused||dialogueOpen)return;
- let forward=0,side=0;
- if(move.w||move.arrowup)forward+=1;
- if(move.s||move.arrowdown)forward-=1;
- if(move.a||move.arrowleft)side-=1;
- if(move.d||move.arrowright)side+=1;
- const speed=(move.shift?8:4.5)*dt;
- const dx=(side*Math.cos(yaw)-forward*Math.sin(yaw))*speed;
- const dz=(side*Math.sin(yaw)+forward*Math.cos(yaw))*speed;
- manager.root.position.x=THREE.MathUtils.clamp(manager.root.position.x+dx,-21,21);
- manager.root.position.z=THREE.MathUtils.clamp(manager.root.position.z+dz,-21,21);
- if(side||forward){
-  manager.root.rotation.y=Math.atan2(dx,dz);
-  manager.armL.rotation.z=Math.sin(performance.now()*.009)*.5;
-  manager.armR.rotation.z=-Math.sin(performance.now()*.009)*.5;
- }
-}
-
-// Character idle movement and proximity prompts
-function updateCharacters(t){
- Object.values(characters).forEach((c,i)=>{
-  c.root.position.y=Math.sin(t*1.5+i)*.025;
-  c.head.rotation.y=Math.sin(t*.7+i)*.06;
-  c.armL.rotation.z=Math.sin(t*1.2+i)*.05;
-  c.armR.rotation.z=-Math.sin(t*1.2+i)*.05;
- });
- let nearest=null,dist=4;
- situations.forEach(s=>{
-  if(completed.has(s.id))return;
-  const d=Math.hypot(manager.root.position.x-s.x,manager.root.position.z-s.z);
-  if(d<dist){nearest=s;dist=d;}
- });
- document.getElementById('nearby').textContent=nearest?
- 'PRESS E TO JOIN '+nearest.names.join(' & ')+' — '+nearest.title:'';
-}
-
-// Camera follows behind manager
-function updateCamera(){
- const p=manager.root.position;
- const distance=7.5,height=4.1;
- const target=new THREE.Vector3(
+function cameraUpdate(){
+ const p=manager.group.position;
+ const distance=8;
+ camera.position.set(
   p.x+Math.sin(yaw)*distance,
-  height,
+  p.y+4.2+pitch*4,
   p.z+Math.cos(yaw)*distance
  );
- camera.position.lerp(target,.12);
- camera.lookAt(p.x,p.y+1.35,p.z);
+ camera.lookAt(p.x,p.y+1.5,p.z);
 }
 
-function animate(){
+function startGame(){
+ document.getElementById('briefing').style.display='none';
+ paused=false;
+ cameraUpdate();
+}
+
+function closeDialogue(){
+ document.getElementById('dialog').style.display='none';
+ dialogueOpen=false;
+ activeSituation=null;
+}
+
+function showToast(message){
+ const el=document.getElementById('toast');
+ el.textContent=message;
+ el.style.display='block';
+ setTimeout(()=>el.style.display='none',2300);
+}
+
+function openDialogue(s){
+ if(completed.has(s.id)){
+  showToast('This workplace situation has already been addressed.');
+  return;
+ }
+ activeSituation=s;
+ dialogueOpen=true;
+ paused=true;
+
+ document.getElementById('dialogTitle').textContent=s.title;
+ document.getElementById('dialogPrinciple').textContent='TAYLOR PRINCIPLE: '+s.principle;
+
+ const content=document.getElementById('dialogContent');
+ content.innerHTML='';
+
+ s.lines.forEach(line=>{
+  const div=document.createElement('div');
+  div.className='speech';
+  div.innerHTML='<b>'+line[0]+':</b> '+line[1];
+  content.appendChild(div);
+ });
+
+ document.getElementById('objective').innerHTML='<b>MANAGER OBJECTIVE</b><br>'+s.objective;
+
+ const choices=document.getElementById('choices');
+ choices.innerHTML='<p style="font-size:12px;color:#9ec9e6;font-weight:700">SELECT YOUR MANAGEMENT DECISION</p>';
+
+ s.choices.forEach((choice,index)=>{
+  const button=document.createElement('button');
+  button.className='choice';
+  button.textContent=(index+1)+'. '+choice.text;
+  button.onclick=()=>makeDecision(s,choice);
+  choices.appendChild(button);
+ });
+
+ document.getElementById('dialog').style.display='block';
+}
+
+function makeDecision(s,choice){
+ const keys=['productivity','quality','morale','coordination'];
+ keys.forEach((key,index)=>{
+  stats[key]+=choice.impact[index];
+ });
+ updateStats();
+
+ completed.add(s.id);
+ document.getElementById('choices').innerHTML=
+  '<div class="speech"><b>MANAGER DECISION</b><br>'+choice.feedback+'</div>'+
+  '<div class="objective">Department situation resolved. You may now explore another department.</div>';
+
+ document.getElementById('closeDialog').textContent='Continue exploring';
+
+ if(completed.size===5){
+  setTimeout(showReport,800);
+ }
+}
+
+function showReport(){
+ document.getElementById('dialog').style.display='none';
+ document.getElementById('report').style.display='flex';
+
+ document.getElementById('finalStats').innerHTML=
+  Object.entries(stats).map(([key,value])=>
+   '<div class="dept"><span>'+key.toUpperCase()+'</span> — '+value+'/100</div>'
+  ).join('');
+
+ const average=Object.values(stats).reduce((a,b)=>a+b,0)/4;
+ document.getElementById('finalMessage').textContent=
+  average>=75?
+  'Strong management performance. You applied the principles of Scientific Management effectively.':
+  average>=55?
+  'The factory has made progress. Some management decisions could be improved further.':
+  'The crisis has been addressed, but the factory needs stronger management decisions.';
+ paused=true;
+}
+
+function openDirectory(){
+ if(dialogueOpen)return;
+ paused=true;
+ document.getElementById('pause').style.display='none';
+ const list=document.getElementById('departmentList');
+ list.innerHTML='';
+
+ situations.forEach(s=>{
+  const div=document.createElement('div');
+  div.className='dept';
+  div.innerHTML='<span>'+s.title+'</span><br>'+
+   s.employees.map(e=>e.name).join(' + ')+
+   '<br><small style="color:#a8bfd1">'+
+   (completed.has(s.id)?'Situation resolved':'Available to explore')+
+   '</small>';
+  list.appendChild(div);
+ });
+ document.getElementById('directory').style.display='flex';
+}
+
+function closeDirectory(){
+ document.getElementById('directory').style.display='none';
+ paused=false;
+}
+
+function resumeGame(){
+ document.getElementById('pause').style.display='none';
+ paused=false;
+}
+
+function interact(){
+ if(currentNearby && !dialogueOpen){
+  openDialogue(currentNearby);
+ }
+}
+
+// Keyboard controls
+window.addEventListener('keydown',e=>{
+ const key=e.key.toLowerCase();
+ keys[key]=true;
+
+ if(key==='e' && !paused)interact();
+
+ if(key==='m' && !paused)openDirectory();
+
+ if(key==='escape'){
+  if(dialogueOpen)return;
+  if(document.getElementById('directory').style.display==='flex'){
+   closeDirectory();
+   return;
+  }
+  if(!paused){
+   paused=true;
+   document.getElementById('pause').style.display='flex';
+  }else{
+   resumeGame();
+  }
+ }
+});
+
+window.addEventListener('keyup',e=>{
+ keys[e.key.toLowerCase()]=false;
+});
+
+// Mouse camera control
+renderer.domElement.addEventListener('pointerdown',e=>{
+ dragging=true;
+ lastX=e.clientX;
+ lastY=e.clientY;
+});
+window.addEventListener('pointerup',()=>dragging=false);
+window.addEventListener('pointermove',e=>{
+ if(!dragging || paused)return;
+ yaw-=(e.clientX-lastX)*.005;
+ pitch=THREE.MathUtils.clamp(pitch+(e.clientY-lastY)*.002,-.5,.65);
+ lastX=e.clientX;
+ lastY=e.clientY;
+});
+
+// Movement
+function movePlayer(delta){
+ if(paused)return;
+
+ let forward=0,side=0;
+ if(keys['w']||keys['arrowup'])forward=1;
+ if(keys['s']||keys['arrowdown'])forward=-1;
+ if(keys['a']||keys['arrowleft'])side=-1;
+ if(keys['d']||keys['arrowright'])side=1;
+
+ const length=Math.hypot(forward,side);
+ if(length>0){
+  forward/=length;
+  side/=length;
+  const speed=keys['shift']?11:6.5;
+
+  const dx=(side*Math.cos(yaw)-forward*Math.sin(yaw))*speed*delta;
+  const dz=(side*Math.sin(yaw)+forward*Math.cos(yaw))*speed*delta;
+
+  manager.group.position.x+=dx;
+  manager.group.position.z+=dz;
+
+  manager.group.position.x=THREE.MathUtils.clamp(manager.group.position.x,-28,28);
+  manager.group.position.z=THREE.MathUtils.clamp(manager.group.position.z,-26,26);
+ }
+}
+
+// Interaction proximity
+function checkNearby(){
+ let nearest=null;
+ let nearestDistance=4.2;
+ const p=manager.group.position;
+
+ situations.forEach(s=>{
+  if(completed.has(s.id))return;
+  const dx=p.x-s.x;
+  const dz=p.z-s.z;
+  const distance=Math.hypot(dx,dz);
+  if(distance<nearestDistance){
+   nearestDistance=distance;
+   nearest=s;
+  }
+ });
+
+ currentNearby=nearest;
+ const prompt=document.getElementById('prompt');
+ prompt.style.display=nearest&&!paused?'block':'none';
+ if(nearest){
+  prompt.textContent='PRESS E TO INTERACT — '+nearest.title.toUpperCase();
+ }
+}
+
+// Idle character animation
+function animatePeople(time){
+ people.forEach(p=>{
+  p.group.position.y=Math.sin(time*.002+p.phase)*.035;
+ });
+}
+
+let previous=performance.now();
+
+function animate(now){
  requestAnimationFrame(animate);
- const dt=Math.min(clock2.getDelta(),.04);
- const t=clock2.elapsedTime;
- updatePlayer(dt);
- updateCharacters(t);
- updateCamera();
+ const delta=Math.min((now-previous)/1000,.04);
+ previous=now;
+
+ movePlayer(delta);
+ checkNearby();
+
+ if(!paused){
+  cameraUpdate();
+ }
+ animatePeople(now);
+
  renderer.render(scene,camera);
 }
-animate();
+cameraUpdate();
+animate(performance.now());
 
-addEventListener('resize',()=>{
- camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();
+// Resize
+window.addEventListener('resize',()=>{
+ camera.aspect=innerWidth/innerHeight;
+ camera.updateProjectionMatrix();
  renderer.setSize(innerWidth,innerHeight);
 });
 
 updateStats();
-document.getElementById('briefing').style.display='flex';
+requestAnimationFrame(animate);
+
 </script>
 </body>
 </html>
